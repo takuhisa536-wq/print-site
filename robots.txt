@@ -1,3 +1,12 @@
+# ============================================================
+# robots.txt ひな形（中学生プリント）
+# 使い方：GitHub Pagesで公開したら、このファイルをリポジトリの
+# ルート（一番上の階層）に robots.txt という名前で置いてください。
+# 下の YOUR-NAME.github.io/YOUR-REPO を、実際の公開URLに
+# 書き換えてから使ってください。
+# ============================================================
+
 User-agent: *
 Allow: /
+
 Sitemap: https://takuhisa536-wq.github.io/print-site/sitemap.xml
