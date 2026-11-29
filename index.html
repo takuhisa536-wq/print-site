@@ -41,7 +41,7 @@
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%230f3b4d'/%3E%3Ctext x='32' y='45' font-size='34' font-weight='900' fill='%23ffffff' text-anchor='middle' font-family='sans-serif'%3E%E3%83%97%3C/text%3E%3C/svg%3E">
 <!-- GitHub Issuesを受け口にする設定：ページ下部のスクリプト内にある GITHUB_REPO を、公開するリポジトリのユーザー名/リポジトリ名に書き換えてください。例は yourname/purintosaito です。書き換えると、お問い合わせフォームの GitHub Issues で送るボタンと Issues へのリンクが自動で有効になります。 -->
 <!-- 収益の目安メモ（運営用・ページには表示されません）：忍者AdMaxメイン＋Amazon（サイト最後のみ）の構成では、広告表示だけの収益は小さく、目安は月3,000PVで数百円程度、月1万PVで数百円〜2,000円程度、月3万PVで数千円程度。Amazonで参考書・用紙などが売れると月数百円〜数千円の上乗せ。合計の現実的な目標は、まず月1,000円、次に月5,000円（月1万〜3万PVが目安）。AdSenseが使えるようになると単価が上がりやすい。 -->
-<!-- 広告の設定：メイン広告は忍者AdMaxです。広告枠は全部で4か所あります（1トップ上部／2プリント一覧と単元確認テストの間／3単元確認テストとカバー表の間／4サイト下部）。問題の詳細画面とクイズ画面の中には入れていません。各枠は忍者AdMaxで広告枠を分けて発行し、各枠の中の案内文（ad-placeholder）と入れ替えて、その枠用のタグをそのまま貼ってください。Amazonリンクはサイト最後の「Amazonでそろえる学習グッズ」にまとめています。ページ下部のスクリプト内にある AMAZON_LINKS に、Amazonアソシエイトで作ったリンク先URLを入れると、ボタンが自動で有効になります。楽天などの他の広告は入れていません。電卓は専用ページ（assets/calculator.html）に分けてあり、そのページにも忍者AdMaxの枠（上部・中部・下部）とAmazonリンク欄があります。 -->
+<!-- 広告の設定：メイン広告は忍者AdMaxです。広告枠は全部で4か所あります（1トップ上部／2プリント一覧と単元確認テストの間／3サイト下部／4クイズ画面の問題の下）。問題の詳細画面の中には入れていません。ランダム問題ページと漢検ページにも広告枠を入れています（タグはトップ用・中部用・下部用を各ページで再利用）。各枠は忍者AdMaxで広告枠を分けて発行し、各枠の中の案内文（ad-placeholder）と入れ替えて、その枠用のタグをそのまま貼ってください。Amazonリンクはサイト最後の「Amazonでそろえる学習グッズ」にまとめています。ページ下部のスクリプト内にある AMAZON_LINKS に、Amazonアソシエイトで作ったリンク先URLを入れると、ボタンが自動で有効になります。楽天などの他の広告は入れていません。電卓は専用ページ（assets/calculator.html）に分けてあり、そのページにも忍者AdMaxの枠（上部・中部・下部）とAmazonリンク欄があります。 -->
 <!-- GitHub Pages公開後にやること（SEO仕上げ）：
 1) 公開URLが決まったら、次の3行のコメントを外して、URLを自分の公開URLに差し替えてください（canonical・og:url・og:image と twitter:image の絶対URL化）。
 <link rel="canonical" href="https://（GitHub PagesのURL）/">
@@ -685,7 +685,7 @@ body:has(#quizView:not([hidden])) .back-to-top,body:has(#flashView:not([hidden])
 .sitemap-box li{margin:5px 0}
 .sitemap-box a{color:var(--teal);font-weight:700;text-decoration:none}
 .sitemap-box a:hover{text-decoration:underline}
-/* ===== 広告（メイン：忍者AdMax／全部で4か所） ===== */
+/* ===== 広告（メイン：忍者AdMax／トップ側3か所＋クイズ画面1か所） ===== */
 .admax-slot{margin:16px 0 2px;background:var(--soft);border:1px dashed #b7ccd1;border-radius:14px;padding:12px;text-align:center;overflow:hidden;min-height:132px;display:flex;flex-direction:column;align-items:center;justify-content:center;position:static!important;float:none!important;clear:both}
 @media(max-width:700px){.admax-slot{min-height:110px}}
 .admax-slot .ad-label{display:block;font-size:11px;font-weight:800;letter-spacing:.1em;color:var(--muted)}
@@ -1258,7 +1258,7 @@ body:has(#quizView:not([hidden])) .mobile-bottom-nav,body:has(#flashView:not([hi
 <div class="guide" id="detailGuide" hidden><h4 style="margin:0 0 6px">要点解説（解く前に読もう）</h4><div id="guideBody"></div></div>
 <h4 style="margin:14px 0 4px">問題</h4><ol class="q-list" id="detailQs"></ol>
 <button type="button" class="q-more" id="detailQToggle" hidden aria-expanded="false" aria-controls="detailQs"><span id="detailQToggleLabel">問題をすべて表示</span><span class="q-more-arrow" aria-hidden="true">▾</span></button>
-<!-- 問題の詳細画面とクイズ画面の中には広告を入れません（解くことに集中できるように、広告は一覧ページの区切り4か所だけです） -->
+<!-- 問題の詳細画面の中には広告を入れません（広告は一覧ページの区切り3か所と、クイズ画面の問題の下1か所だけです） -->
 <button class="toggle" id="toggleAns">答えと解説を見る</button>
 <div class="answers" id="detailAns" hidden><h4 style="margin:0 0 6px">答え</h4><div id="ansBody"></div><h4 style="margin:14px 0 6px">解説</h4><div id="expBody"></div></div>
 <div class="pdf-btns" id="pdfBtns">
@@ -1310,13 +1310,6 @@ body:has(#quizView:not([hidden])) .mobile-bottom-nav,body:has(#flashView:not([hi
 <!-- admax -->
 </div>
 
-<!-- 忍者AdMax（メイン広告・中部2／単元確認テストの後）：下の案内文 <p class="ad-placeholder"> と入れ替えて、この枠用に発行されたタグをそのまま貼ってください -->
-<div class="admax-slot" data-admax="middle-tests" role="complementary" aria-label="広告（忍者AdMax）">
-<span class="ad-label">広告</span>
-<!-- admax -->
-<script src="https://adm.shinobi.jp/o/f20c7f1871b11e9ab00cadcce2f7231d"></script>
-<!-- admax -->
-</div>
 <section class="section" id="coverage"><div class="section-head"><h2>中学全単元カバー表｜中1〜中3・5教科の学習範囲一覧</h2><p>中学3年間・5教科の主な単元を、学年ごとにほぼすべてそろえています。各プリントは習う順番に並んでいます。各単元には（1）〜（4）の4枚の練習プリントと、仕上げの単元確認テスト（各10問）を用意しています。</p></div>
 <div class="usage-box">
 <h3 style="margin:0 0 8px">中学1年</h3>
@@ -1739,6 +1732,13 @@ var examState={value:"all"};
 <p class="note" style="margin:8px 0 0">Issues は誰でも見られる公開の場所です。住所・電話番号・学校名・メールアドレスなどの個人情報は書かないでください。</p>
 </div>
 </div>
+<!-- 忍者AdMax（クイズ広告／問題の下・答え合わせボタンの上）：広告のバランスを取るため、トップ中部2にあった枠をここへ移しました -->
+<div class="admax-slot" data-admax="quiz" role="complementary" aria-label="広告（忍者AdMax）">
+<span class="ad-label">広告</span>
+<!-- admax -->
+<script src="https://adm.shinobi.jp/o/f20c7f1871b11e9ab00cadcce2f7231d"></script>
+<!-- admax -->
+</div>
 <div class="quiz-footerbar">
 <button class="quiz-grade" id="quizGrade" type="button" disabled>答え合わせをする</button>
 <button class="quiz-retry" id="quizRetry" type="button" hidden>もう一度解く（選択肢をシャッフル）</button>
@@ -2125,7 +2125,7 @@ var examState={value:"all"};
 </div>
 <p class="amazon-note" id="amazonStatus">準備中：Amazonアソシエイトのリンクを設定すると、「Amazonで見る」ボタンが有効になります。設定はページ下部のスクリプト内の AMAZON_LINKS にリンク先URLを入れるだけです。</p>
 </section>
-<footer><div class="wrap">中学生プリント — 中学生のための無料学習プリントです。このサイトのプリントと単元確認テストは、ご家庭・学校・塾など、どこで使ってもらっても構いません。くわしくは上の「ご利用について」をご覧ください。問題の不備など、お気づきの点は<a href="#contact">お問い合わせ（GitHub Issues）</a>から報告できます。料金や利用方法は<a href="#faq">よくある質問</a>をご覧ください。直した内容は<a href="#/history">修正履歴</a>にまとめています。広告について：このサイトの広告は忍者AdMaxがメインで、表示場所はトップ上部・ページ中部2か所・サイト下部の4か所です。問題を解く画面の中には入れていません。Amazonアソシエイト・リンクはサイト最後の<a href="#amazon">「Amazonでそろえる学習グッズ」</a>にまとめています。<br>最終更新：2026年11月29日（トップページとハンバーガーメニュー、関数電卓を更新しました。古いページが表示されるときは、ブラウザの再読み込みをしてください）<br>最終確認：2026年11月26日（全694テーマ10913問＝通常プリント3095問＋反復ドリル7818問、単元確認テスト74本740問、合計11653問。PDFファイル900点のリンクと、検索エンジン向けのタイトル・説明文・構造化データ・SNSシェア用画像などのSEO設定を確認済みです。高校入試・受験対策ミニ模試60問（4セット）と英検対策の級別プリント80枚・800問（単語・文法・読解600問＋音声リスニング200問、PDF・3択クイズつき）を確認・拡充しました）</div></footer>
+<footer><div class="wrap">中学生プリント — 中学生のための無料学習プリントです。このサイトのプリントと単元確認テストは、ご家庭・学校・塾など、どこで使ってもらっても構いません。くわしくは上の「ご利用について」をご覧ください。問題の不備など、お気づきの点は<a href="#contact">お問い合わせ（GitHub Issues）</a>から報告できます。料金や利用方法は<a href="#faq">よくある質問</a>をご覧ください。直した内容は<a href="#/history">修正履歴</a>にまとめています。広告について：このサイトの広告は忍者AdMaxがメインで、表示場所はトップ上部・ページ中部・サイト下部の3か所と、クイズ画面の問題の下1か所で、ランダム問題・漢検の専用ページにも入れています。問題の詳細画面の中には入れていません。Amazonアソシエイト・リンクはサイト最後の<a href="#amazon">「Amazonでそろえる学習グッズ」</a>にまとめています。<br>最終更新：2026年11月29日（トップページとハンバーガーメニュー、関数電卓を更新しました。古いページが表示されるときは、ブラウザの再読み込みをしてください）<br>最終確認：2026年11月26日（全694テーマ10913問＝通常プリント3095問＋反復ドリル7818問、単元確認テスト74本740問、合計11653問。PDFファイル900点のリンクと、検索エンジン向けのタイトル・説明文・構造化データ・SNSシェア用画像などのSEO設定を確認済みです。高校入試・受験対策ミニ模試60問（4セット）と英検対策の級別プリント80枚・800問（単語・文法・読解600問＋音声リスニング200問、PDF・3択クイズつき）を確認・拡充しました）</div></footer>
 
 <div class="mobile-search-backdrop" id="mobileSearchBackdrop"></div>
 <div class="mobile-search-bar" id="mobileSearchBar" role="search" aria-label="プリント検索">
@@ -4705,6 +4705,7 @@ setSeo(title+'',lead.slice(0,120),ld);
 }
 /* ===== 修正履歴（新しい修正は、この配列の先頭に追加してください） ===== */
 var REVISION_HISTORY=[
+{date:'2026-11-29',target:'三択クイズ（単元ページからの開き方）と広告の配置',text:'単元ページの「3択クイズ」ボタンを押すと、トップページの詳細表示に戻ってしまい、クイズが開かない問題を直しました。ボタンを押すと、そのまま3択クイズの画面が開きます（単元ページのプリント名のリンクからは、今まで通り詳細が開きます）。あわせて広告の配置バランスを見直し、トップページ中部の広告枠1つをクイズ画面の問題の下に移し、ランダム問題ページと漢検ページにも広告枠を入れました（問題・答え・解説は変更していません）。'},
 {date:'2026-11-29',target:'トップページ・ハンバーガーメニュー・関数電卓',text:'トップページのデザインを更新しました（黒い帯のヘッダー、学年・教科から探すカード、スマホ用下メニュー）。ハンバーガーメニューから関数電卓が開けない問題を直し、電卓をトップページの中で開けるようにしました。スマホでメニューの一番下（修正履歴・お問い合わせ）が下メニューに隠れて押せない問題も直しました。あわせて、更新したページが古いまま表示されないよう、キャッシュを残さない設定を入れました（問題・答え・解説は変更していません）。'},
 {date:'2026-11-28',target:'単元一覧のカードと単元ページ',text:'単元一覧のカードで、プリント（1）〜（4）の説明を1つの文章にまとめていたのをやめ、プリント1枚ごとに番号とそのプリントだけの説明を分けて表示するようにしました。単元確認テストと反復ドリルも、それぞれ専用の区画に分けました。単元ページでも、反復ドリルを1枚ずつカードに分け、冒頭の説明は短くしました（問題・答え・解説は変更していません）。'},
 {date:'2026-11-28',target:'ランダム問題ページ',text:'ランダム問題の専用ページ（assets/random.html）を追加しました。学年・教科・単元を選んでから始めると、その範囲の問題だけが10問ランダムで出ます（選んだ学年以外の学年の問題は出ません）。問題と選択肢の順番は毎回シャッフルされ、ヒント・答え・解説つきの3択形式です。トップにはランダム問題ページへのボタン1つだけを追加しました。'},
@@ -4754,6 +4755,9 @@ window.addEventListener('hashchange',applyRoute);
 (function(){
 try{
 var q=new URLSearchParams(location.search);
+/* 単元ページの「3択クイズで解く」ボタン用：?quiz=print:ID / ?quiz=test:ID / ?quiz=eiken:ID で、詳細を挟まずにクイズ画面を直接開く（以前は ?open= の詳細表示にしか行かず、トップに戻されたように見えた） */
+var qz=q.get('quiz');
+if(qz){var pz=qz.split(':'); var qcoll=pz[0]==='test'?TESTS:(pz[0]==='eiken'?EIKEN:PRINTS); for(var qzi=0;qzi<qcoll.length;qzi++){if(String(qcoll[qzi].id)===pz[1]){gotoQuiz(qcoll[qzi]); return;}}}
 var op=q.get('open');
 if(op){var pp2=op.split(':'); var coll=pp2[0]==='test'?TESTS:(pp2[0]==='eiken'?EIKEN:PRINTS); for(var oi=0;oi<coll.length;oi++){if(String(coll[oi].id)===pp2[1]){gotoDetail(coll[oi]); return;}}}
 var u=q.get('unit');

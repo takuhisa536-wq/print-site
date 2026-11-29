@@ -60,6 +60,11 @@ h1{font-size:24px;color:var(--navy);margin:6px 0 8px;line-height:1.4}
 .note{font-size:13px;color:var(--muted)}
 footer{border-top:2px solid var(--line);margin-top:32px;padding:14px 16px;font-size:13px;color:var(--muted);text-align:center}
 [hidden]{display:none!important}
+.admax-slot{margin:16px 0;background:var(--soft);border:1px dashed #b7ccd1;border-radius:14px;padding:12px;text-align:center;overflow:hidden;min-height:110px;display:flex;flex-direction:column;align-items:center;justify-content:center;position:static!important;float:none!important;clear:both}
+.admax-slot .ad-label{display:block;font-size:11px;font-weight:800;letter-spacing:.1em;color:var(--muted)}
+.admax-slot *{position:static!important;float:none!important}
+.admax-slot iframe,.admax-slot img,.admax-slot a,.admax-slot div{max-width:100%}
+@media print{.admax-slot{display:none!important}}
 </style>
 </head>
 <body>
@@ -100,6 +105,13 @@ footer{border-top:2px solid var(--line);margin-top:32px;padding:14px 16px;font-s
     <p class="note" id="loadError" hidden>問題を読み込めませんでした。通信状態を確認して、ページを開き直してください。<a href="../index.html">トップに戻る</a></p>
   </div>
   <p class="note">出題範囲は、通常プリント（1）〜（4）と単元確認テストの問題です。反復ドリルと英検の問題は含まれません。</p>
+  <!-- 忍者AdMax（ランダム問題・設定画面の下） -->
+  <div class="admax-slot" data-admax="random-setup" role="complementary" aria-label="広告（忍者AdMax）">
+  <span class="ad-label">広告</span>
+  <!-- admax -->
+  <script src="https://adm.shinobi.jp/o/a68f4b5de54a86288c3cbb54a958d060"></script>
+  <!-- admax -->
+  </div>
 </section>
 
 <section id="quizView" hidden>
@@ -115,6 +127,13 @@ footer{border-top:2px solid var(--line);margin-top:32px;padding:14px 16px;font-s
   <div class="actions" id="afterActions" hidden>
     <button type="button" class="btn" id="retryBtn">もう一度ランダムで出題</button>
     <button type="button" class="btn sub" id="changeBtn">条件を変える</button>
+  </div>
+  <!-- 忍者AdMax（ランダム問題・クイズの下） -->
+  <div class="admax-slot" data-admax="random-quiz" role="complementary" aria-label="広告（忍者AdMax）">
+  <span class="ad-label">広告</span>
+  <!-- admax -->
+  <script src="https://adm.shinobi.jp/o/557409589b9762368d2250914c9e435c"></script>
+  <!-- admax -->
   </div>
 </section>
 </main>
