@@ -65,6 +65,78 @@ footer{border-top:2px solid var(--line);margin-top:32px;padding:14px 16px;font-s
 .admax-slot *{position:static!important;float:none!important}
 .admax-slot iframe,.admax-slot img,.admax-slot a,.admax-slot div{max-width:100%}
 @media print{.admax-slot{display:none!important}}
+/* ===== ランダム問題専用：カフート風ゲーム画面（このページだけに適用。通常クイズ・他ページには影響しません） ===== */
+.kgame{background:#46178f;border-radius:18px;padding:16px 14px 20px;color:#fff;margin:0 0 16px;box-shadow:0 10px 28px rgba(70,23,143,.35)}
+.k-hud{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.k-qcount{font-weight:900;font-size:15px;background:rgba(255,255,255,.16);border-radius:999px;padding:4px 12px}
+.k-score{font-weight:900;font-size:17px;background:#ffd23f;color:#46178f;border-radius:999px;padding:4px 14px;margin-left:auto}
+.k-iconbtn{border:2px solid rgba(255,255,255,.65);background:rgba(255,255,255,.12);color:#fff;font-weight:800;font-size:13px;border-radius:999px;padding:6px 12px;cursor:pointer;font-family:inherit;min-height:40px}
+.k-iconbtn:active{transform:scale(.97)}
+.k-combo{display:inline-block;margin-top:10px;background:#e21b3c;color:#fff;font-weight:900;font-size:16px;border-radius:999px;padding:6px 16px;box-shadow:0 4px 0 rgba(0,0,0,.25)}
+.k-combo.pop{animation:kpop .45s cubic-bezier(.2,2.2,.4,1)}
+@keyframes kpop{0%{transform:scale(.4);opacity:0}100%{transform:scale(1);opacity:1}}
+.k-timewrap{height:14px;background:rgba(255,255,255,.25);border-radius:999px;overflow:hidden;margin-top:12px}
+.k-timebar{height:100%;width:100%;background:#26890c;border-radius:999px;transition:width .1s linear,background-color .3s}
+.k-meta{margin:10px 0 0}
+.k-meta .pill{background:rgba(255,255,255,.16);border-color:rgba(255,255,255,.3);color:#fff}
+.k-meta .pill.orange{background:#ffd23f;border-color:#ffd23f;color:#46178f}
+.k-qcard{background:#fff;color:var(--ink);border-radius:14px;padding:20px 16px;margin-top:12px;text-align:center}
+.k-qcard.flash-ok{animation:kflashok .5s}
+.k-qcard.flash-ng{animation:kflashng .5s}
+@keyframes kflashok{0%{box-shadow:0 0 0 0 rgba(38,137,12,.9)}100%{box-shadow:0 0 0 22px rgba(38,137,12,0)}}
+@keyframes kflashng{0%{box-shadow:0 0 0 0 rgba(226,27,60,.9)}100%{box-shadow:0 0 0 22px rgba(226,27,60,0)}}
+.k-qtext{font-size:21px;font-weight:900;line-height:1.6;margin:10px 0 4px;white-space:pre-line;color:var(--navy)}
+.k-src .pill{background:var(--soft)}
+.k-choices{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:14px}
+.k-tile{display:flex;align-items:center;gap:10px;min-height:78px;border:0;border-radius:12px;color:#fff;font-weight:900;font-size:17px;line-height:1.45;padding:12px 14px;cursor:pointer;font-family:inherit;text-align:left;box-shadow:0 5px 0 rgba(0,0,0,.28);transition:transform .06s,opacity .2s,filter .2s;word-break:break-word}
+.k-tile svg{width:26px;height:26px;flex:0 0 26px}
+.k-tile:active{transform:scale(.97)}
+.k-tile.t0{background:#e21b3c}.k-tile.t1{background:#1368ce}.k-tile.t2{background:#d89e00}.k-tile.t3{background:#26890c}
+.k-tile.dim{opacity:.38}
+.k-tile.correct{filter:brightness(1.12);outline:4px solid #fff;opacity:1}
+.k-tile.wrong{animation:kshake .4s;opacity:.75}
+@keyframes kshake{0%,100%{transform:translateX(0)}25%{transform:translateX(-6px)}75%{transform:translateX(6px)}}
+.k-banner{margin-top:14px;border-radius:12px;padding:14px;font-weight:900;font-size:19px;text-align:center;color:#fff;animation:kpop .35s cubic-bezier(.2,2.2,.4,1)}
+.k-banner.ok{background:#26890c}
+.k-banner.ng{background:#e21b3c}
+.k-expbox{margin-top:12px;text-align:left;background:var(--soft);border-radius:12px;padding:12px 14px;font-size:15px}
+.k-expbox .ansline{font-weight:900;margin:0 0 6px}
+.k-expbox .exp{white-space:pre-line}
+.k-next{width:100%;margin-top:14px;min-height:58px;border:0;border-radius:12px;background:#ff6b35;color:#fff;font-weight:900;font-size:19px;cursor:pointer;font-family:inherit;box-shadow:0 5px 0 rgba(0,0,0,.25)}
+.k-next:active{transform:scale(.97)}
+.k-result{position:relative;overflow:hidden;border:3px solid #46178f;border-radius:18px;padding:26px 16px 20px;background:linear-gradient(180deg,#f3efff,#fff);text-align:center;margin:18px 0}
+.k-rankbadge{width:96px;height:96px;margin:0 auto;border-radius:50%;background:#46178f;color:#ffd23f;font-size:52px;font-weight:900;display:flex;align-items:center;justify-content:center;box-shadow:0 8px 0 rgba(70,23,143,.25)}
+.k-ranktitle{font-size:24px;font-weight:900;color:#46178f;margin-top:10px}
+.k-result .score{font-size:34px;font-weight:900;color:var(--navy);margin-top:4px}
+.k-confetti{position:absolute;inset:0;pointer-events:none;overflow:hidden}
+.k-confetti i{position:absolute;top:-18px;width:10px;height:16px;border-radius:2px;animation:kfall linear forwards}
+@keyframes kfall{to{transform:translateY(560px) rotate(720deg);opacity:.9}}
+.k-podium{display:flex;align-items:flex-end;justify-content:center;gap:10px;margin:20px 0 4px}
+.k-podium .pod{flex:1;max-width:150px;border-radius:10px 10px 0 0;color:#fff;font-weight:900;padding:10px 6px;font-size:13px;line-height:1.5;word-break:break-word}
+.k-podium .pod small{display:block;font-size:15px}
+.k-podium .p1{background:#d89e00;height:118px}
+.k-podium .p2{background:#8a9ba5;height:88px}
+.k-podium .p3{background:#b0763a;height:68px}
+.k-rankreg{margin:18px 0 0;border-top:2px dashed var(--line);padding-top:14px}
+.k-rankreg-title{font-weight:900;color:#46178f;font-size:17px;margin:0 0 4px}
+.k-names{display:flex;gap:8px;flex-wrap:wrap;justify-content:center;margin:10px 0}
+.k-name{border:2px solid var(--line);background:#fff;border-radius:999px;padding:9px 14px;font-weight:800;font-size:14px;cursor:pointer;font-family:inherit;color:var(--ink);min-height:44px}
+.k-name.sel{border-color:#46178f;background:#46178f;color:#fff}
+.k-ranking{margin:18px 0 0;text-align:left;background:#fff;border:2px solid #46178f;border-radius:14px;padding:14px 16px}
+.k-ranking h3{margin:0 0 8px;color:#46178f;font-size:17px;text-align:center}
+.k-ranking ol{margin:0;padding-left:26px}
+.k-ranking li{padding:5px 0;border-bottom:1px dashed var(--line);font-weight:700}
+.k-ranking li:last-child{border-bottom:0}
+.k-ranking .pts{float:right;font-weight:900;color:#46178f}
+.k-myrank{font-weight:900;color:#e21b3c;text-align:center;margin:10px 0 0;font-size:16px}
+.k-share{display:flex;gap:8px;flex-wrap:wrap;justify-content:center;margin:16px 0 0}
+.k-share a,.k-share button{display:inline-flex;align-items:center;min-height:46px;border-radius:10px;padding:10px 16px;font-weight:900;font-size:14px;text-decoration:none;cursor:pointer;font-family:inherit;border:0}
+.k-share .sx{background:#000;color:#fff}
+.k-share .sl{background:#06c755;color:#fff}
+.k-share .si{background:#1368ce;color:#fff}
+@media (max-width:520px){.k-qtext{font-size:19px}.k-tile{font-size:16px;min-height:76px}.k-score{margin-left:0}}
+@media (prefers-reduced-motion: reduce){.k-combo.pop,.k-banner,.k-qcard.flash-ok,.k-qcard.flash-ng,.k-tile.wrong{animation:none}.k-confetti{display:none}}
+
 </style>
 </head>
 <body>
@@ -100,8 +172,17 @@ footer{border-top:2px solid var(--line);margin-top:32px;padding:14px 16px;font-s
       <label for="selUnit">単元</label>
       <select id="selUnit"><option value="all">すべての単元</option></select>
     </div>
+    <div class="field">
+      <label for="selTimer">制限時間（1問ごと）</label>
+      <select id="selTimer">
+        <option value="20" selected>20秒（おすすめ）</option>
+        <option value="10">10秒（上級）</option>
+        <option value="30">30秒（じっくり）</option>
+        <option value="off">タイマーなし</option>
+      </select>
+    </div>
     <p class="count" id="poolCount">問題を読み込んでいます…</p>
-    <button type="button" class="btn" id="startBtn" disabled>10問ランダムで始める</button>
+    <button type="button" class="btn" id="startBtn" disabled>🎮 10問ランダムで始める</button>
     <p class="note" id="loadError" hidden>問題を読み込めませんでした。通信状態を確認して、ページを開き直してください。<a href="../index.html">トップに戻る</a></p>
   </div>
   <p class="note">出題範囲は、通常プリント（1）〜（4）と単元確認テストの問題です。反復ドリルと英検の問題は含まれません。</p>
@@ -115,18 +196,51 @@ footer{border-top:2px solid var(--line);margin-top:32px;padding:14px 16px;font-s
 </section>
 
 <section id="quizView" hidden>
-  <p id="quizMeta"></p>
-  <div id="quizList"></div>
-  <div class="actions">
-    <button type="button" class="btn" id="gradeBtn">答え合わせをする</button>
+  <div class="kgame" id="gameRoot">
+    <div class="k-hud">
+      <span class="k-qcount" id="kQCount">第1問</span>
+      <button type="button" class="k-iconbtn" id="soundBtn" aria-pressed="true">🔊 効果音 ON</button>
+      <button type="button" class="k-iconbtn" id="bgmBtn" aria-pressed="false">🎵 BGM OFF</button>
+      <span class="k-score" id="kScore">0 pt</span>
+    </div>
+    <div><span class="k-combo" id="kCombo" hidden></span></div>
+    <div class="k-timewrap" id="kTimeWrap" hidden><div class="k-timebar" id="kTimeBar"></div></div>
+    <p id="quizMeta" class="k-meta"></p>
+    <div id="kStage"></div>
   </div>
-  <div class="result" id="resultBox" hidden>
+
+  <div class="k-result" id="resultBox" hidden>
+    <div class="k-confetti" id="kConfetti" aria-hidden="true"></div>
+    <div class="k-rankbadge" id="rankBadge">S</div>
+    <div class="k-ranktitle" id="rankTitle"></div>
     <div class="score" id="scoreText"></div>
     <p id="scoreMsg" style="margin:6px 0 0"></p>
-  </div>
-  <div class="actions" id="afterActions" hidden>
-    <button type="button" class="btn" id="retryBtn">もう一度ランダムで出題</button>
-    <button type="button" class="btn sub" id="changeBtn">条件を変える</button>
+    <div class="k-podium" id="kPodium" hidden>
+      <div class="pod p2"><small>2位</small><span data-pod="1">―</span></div>
+      <div class="pod p1"><small>👑 1位</small><span data-pod="0">―</span></div>
+      <div class="pod p3"><small>3位</small><span data-pod="2">―</span></div>
+    </div>
+    <div class="k-rankreg" id="rankReg">
+      <p class="k-rankreg-title">🏆 全国ポイントランキングに登録</p>
+      <p class="note" id="rankStatus">ニックネームは、候補の中から選ぶだけです（自由に入力はできません）。</p>
+      <div class="k-names" id="kNames" role="radiogroup" aria-label="ニックネーム候補"></div>
+      <button type="button" class="btn" id="rankSaveBtn">この名前でランキングに登録する</button>
+    </div>
+    <div class="k-ranking" id="kRanking" hidden>
+      <h3>🏆 ポイントランキング TOP10</h3>
+      <ol id="kRankList"></ol>
+      <p class="k-myrank" id="kMyRank"></p>
+    </div>
+    <div class="k-share">
+      <a class="sx" id="shareX" href="#" target="_blank" rel="noopener">Xでシェア</a>
+      <a class="sl" id="shareLine" href="#" target="_blank" rel="noopener">LINEでシェア</a>
+      <button type="button" class="si" id="shareImg">画像で保存</button>
+    </div>
+    <div class="actions" id="afterActions">
+      <button type="button" class="btn" id="retryWrongBtn">間違えた問題だけもう一度</button>
+      <button type="button" class="btn sub" id="retryBtn">もう一度ランダムで出題</button>
+      <button type="button" class="btn sub" id="changeBtn">条件を変える</button>
+    </div>
   </div>
   <!-- 忍者AdMax（ランダム問題・クイズの下） -->
   <div class="admax-slot" data-admax="random-quiz" role="complementary" aria-label="広告（忍者AdMax）">
@@ -407,118 +521,436 @@ function filterLabel() {
   return g + '・' + s + '・' + u;
 }
 
+/* ============================================================
+   ランダム問題専用：カフート風ゲームエンジン
+   （通常の選択式クイズ・5分ドリル・暗記カードとは無関係です）
+   ============================================================ */
+
+/* ▼▼▼ 全国ポイントランキング用 Firebase 設定 ▼▼▼
+   以前使っていた自分の Firebase プロジェクトの値を、ここに入れてください。
+   値がプレースホルダー（YOUR_〜）のままだと、ランキング登録は無効になり、
+   リザルト画面にその旨が表示されます（スコア表示やゲームはそのまま遊べます）。
+   ランキングは専用コレクション「random_ranking_v1」にだけ保存します。
+   他のデータ保存とはキー名・コレクション名を分けているので競合しません。 */
+var FIREBASE_CONFIG = {// Import the functions you need from the SDKs you need
+import { initializeApp } from "firebase/app";
+import { getAnalytics } from "firebase/analytics";
+// TODO: Add SDKs for Firebase products that you want to use
+// https://firebase.google.com/docs/web/setup#available-libraries
+
+// Your web app's Firebase configuration
+// For Firebase JS SDK v7.20.0 and later, measurementId is optional
+const firebaseConfig = {
+  apiKey: "AIzaSyDXd1Z0Puyoco3avf7Yw7mty-vYs4QbN7s",
+  authDomain: "chugaku-print.firebaseapp.com",
+  projectId: "chugaku-print",
+  storageBucket: "chugaku-print.firebasestorage.app",
+  messagingSenderId: "558780974620",
+  appId: "1:558780974620:web:fecb56531b373d6b9b41d9",
+  measurementId: "G-3Z29HR0T7R"
+};
+
+// Initialize Firebase
+const app = initializeApp(firebaseConfig);
+const analytics = getAnalytics(app);
+};
+/* ▲▲▲ Firebase 設定ここまで ▲▲▲ */
+
+var game = null;        /* {drawn, idx, score, streak, bestStreak, results, answered, timerId, qStart, duration} */
+var sfxOn = true;
+var bgmOn = false;
+var audioCtx = null;
+var bgmTimer = null;
+var bgmStep = 0;
+var selectedName = "";
+var rankSaved = false;
+
+function firebaseReady() {
+  try {
+    return typeof firebase !== "undefined" && FIREBASE_CONFIG.apiKey.indexOf("YOUR_") !== 0 && FIREBASE_CONFIG.projectId.indexOf("YOUR_") !== 0;
+  } catch (e) { return false; }
+}
+var fbDb = null;
+function fbInit() {
+  if (!firebaseReady()) return null;
+  if (fbDb) return fbDb;
+  try {
+    if (!firebase.apps.length) firebase.initializeApp(FIREBASE_CONFIG);
+    fbDb = firebase.firestore();
+  } catch (e) { fbDb = null; }
+  return fbDb;
+}
+
+/* ---------- 効果音・BGM（Web Audio APIの軽量な電子音／外部音源ファイル不要） ---------- */
+function ensureAudio() {
+  if (!audioCtx) {
+    try { audioCtx = new (window.AudioContext || window.webkitAudioContext)(); } catch (e) { audioCtx = null; }
+  }
+  if (audioCtx && audioCtx.state === "suspended") audioCtx.resume();
+  return audioCtx;
+}
+function tone(freq, dur, type, vol, delay, slideTo) {
+  var ctx = ensureAudio(); if (!ctx) return;
+  var t0 = ctx.currentTime + (delay || 0);
+  var o = ctx.createOscillator(), g = ctx.createGain();
+  o.type = type || "sine"; o.frequency.setValueAtTime(freq, t0);
+  if (slideTo) o.frequency.exponentialRampToValueAtTime(slideTo, t0 + dur);
+  g.gain.setValueAtTime(0.0001, t0);
+  g.gain.exponentialRampToValueAtTime(vol || 0.12, t0 + 0.02);
+  g.gain.exponentialRampToValueAtTime(0.0001, t0 + dur);
+  o.connect(g); g.connect(ctx.destination);
+  o.start(t0); o.stop(t0 + dur + 0.05);
+}
+function sfxCorrect() { if (!sfxOn) return; tone(1318, 0.12, "sine", 0.14, 0); tone(1760, 0.22, "sine", 0.14, 0.1); }
+function sfxWrong() { if (!sfxOn) return; tone(220, 0.28, "sawtooth", 0.07, 0, 130); tone(160, 0.3, "sawtooth", 0.06, 0.05, 110); }
+function sfxClick() { if (!sfxOn) return; tone(880, 0.06, "triangle", 0.08, 0); }
+function sfxFanfare() { if (!sfxOn) return; var n = [523, 659, 784, 1047]; for (var i = 0; i < n.length; i++) tone(n[i], 0.22, "triangle", 0.12, i * 0.13); }
+var BGM_MELODY = [523, 659, 784, 659, 880, 784, 659, 587, 523, 659, 784, 880, 784, 659, 587, 659];
+var BGM_BASS = [262, 262, 330, 330, 349, 349, 392, 330];
+function bgmTick() {
+  if (!bgmOn || !audioCtx) return;
+  var m = BGM_MELODY[bgmStep % BGM_MELODY.length];
+  tone(m, 0.2, "square", 0.018, 0);
+  if (bgmStep % 2 === 0) tone(BGM_BASS[(bgmStep / 2) % BGM_BASS.length], 0.4, "triangle", 0.028, 0);
+  bgmStep++;
+}
+function bgmStart() { if (!bgmOn) return; ensureAudio(); if (bgmTimer) return; bgmStep = 0; bgmTimer = setInterval(bgmTick, 230); }
+function bgmStop() { if (bgmTimer) { clearInterval(bgmTimer); bgmTimer = null; } }
+
+/* ---------- ゲーム進行 ---------- */
+function timerSeconds() { var v = document.getElementById("selTimer").value; return v === "off" ? 0 : parseInt(v, 10); }
+
 function startQuiz() {
-  var drawn = drawQuestions();
-  state = { drawn: drawn, selected: drawn.map(function () { return -1; }), graded: false };
-  document.getElementById('setupView').hidden = true;
-  document.getElementById('quizView').hidden = false;
-  document.getElementById('resultBox').hidden = true;
-  document.getElementById('afterActions').hidden = true;
-  document.getElementById('gradeBtn').hidden = false;
-  var meta = document.getElementById('quizMeta');
-  meta.innerHTML = '';
-  [filterLabel(), 'ランダム10問', '3択クイズ'].forEach(function (t, i) {
-    var sp = document.createElement('span'); sp.className = 'pill' + (i === 1 ? ' orange' : ''); sp.textContent = t; meta.appendChild(sp);
+  ensureAudio(); sfxClick();
+  startGame(drawQuestions());
+}
+function startGame(drawn) {
+  stopQuestionTimer(); bgmStop();
+  game = { drawn: drawn, idx: 0, score: 0, streak: 0, bestStreak: 0, results: [], answered: false, timerId: null, qStart: 0, duration: 0 };
+  rankSaved = false; selectedName = "";
+  document.getElementById("setupView").hidden = true;
+  document.getElementById("quizView").hidden = false;
+  document.getElementById("resultBox").hidden = true;
+  document.getElementById("gameRoot").hidden = false;
+  var meta = document.getElementById("quizMeta");
+  meta.innerHTML = "";
+  [filterLabel(), "ランダム" + drawn.length + "問", "スピード勝負"].forEach(function (t, i) {
+    var sp = document.createElement("span"); sp.className = "pill" + (i === 1 ? " orange" : ""); sp.textContent = t; meta.appendChild(sp);
   });
-  renderQuestions();
-  /* 問題が新しくなったら、ページの一番上ではなく1問目のカードが見える位置に合わせる */
-  var firstCard = document.querySelector('#quizList .qcard');
-  if (firstCard) {
-    var reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-    firstCard.scrollIntoView({ behavior: reduceMotion ? 'auto' : 'smooth', block: 'start' });
+  updateScoreHud(); updateComboBadge();
+  showQuestion();
+  var root = document.getElementById("gameRoot");
+  root.scrollIntoView({ behavior: window.matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth", block: "start" });
+  if (bgmOn) bgmStart();
+}
+function updateScoreHud() { document.getElementById("kScore").textContent = (game ? game.score : 0).toLocaleString() + " pt"; }
+function updateComboBadge() {
+  var b = document.getElementById("kCombo");
+  if (game && game.streak >= 2) {
+    b.hidden = false;
+    b.textContent = game.streak === 2 ? "🔥 2連続正解！" : "🔥 " + game.streak + " COMBO!";
+    b.classList.remove("pop"); void b.offsetWidth; b.classList.add("pop");
+  } else { b.hidden = true; }
+}
+function stopQuestionTimer() { if (game && game.timerId) { clearInterval(game.timerId); game.timerId = null; } }
+
+var TILE_SHAPES = [
+  '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4 L22 20 L2 20 Z" fill="#fff"/></svg>',
+  '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2 L22 12 L12 22 L2 12 Z" fill="#fff"/></svg>',
+  '<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9" fill="#fff"/></svg>',
+  '<svg viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="4" width="16" height="16" fill="#fff"/></svg>'
+];
+
+function showQuestion() {
+  var d = game.drawn[game.idx];
+  game.answered = false;
+  document.getElementById("kQCount").textContent = "第" + (game.idx + 1) + "問 / " + game.drawn.length + "問";
+  var stage = document.getElementById("kStage");
+  stage.innerHTML = "";
+  var card = document.createElement("article"); card.className = "k-qcard"; card.id = "kCard";
+  var src = document.createElement("div"); src.className = "k-src";
+  ["中学" + d.grade + "年", d.subject, d.unit].forEach(function (t) {
+    var p = document.createElement("span"); p.className = "pill"; p.textContent = t; src.appendChild(p);
+  });
+  card.appendChild(src);
+  var qt = document.createElement("p"); qt.className = "k-qtext"; qt.textContent = d.question; card.appendChild(qt);
+  var hb = document.createElement("button"); hb.type = "button"; hb.className = "hintbtn"; hb.textContent = "ヒントを見る";
+  var hbox = document.createElement("div"); hbox.className = "hintbox"; hbox.hidden = true; hbox.textContent = d.hint;
+  hb.onclick = function () { hbox.hidden = !hbox.hidden; hb.textContent = hbox.hidden ? "ヒントを見る" : "ヒントを閉じる"; };
+  card.appendChild(hb); card.appendChild(hbox);
+  stage.appendChild(card);
+
+  var grid = document.createElement("div"); grid.className = "k-choices"; grid.setAttribute("role", "group"); grid.setAttribute("aria-label", "選択肢");
+  d.choices.forEach(function (ct, ci) {
+    var b = document.createElement("button"); b.type = "button"; b.className = "k-tile t" + (ci % 4); b.id = "ktile-" + ci;
+    b.innerHTML = TILE_SHAPES[ci % 4];
+    var sp = document.createElement("span"); sp.textContent = ct; b.appendChild(sp);
+    b.onclick = function () { answerQuestion(ci, false); };
+    grid.appendChild(b);
+  });
+  stage.appendChild(grid);
+
+  var banner = document.createElement("div"); banner.className = "k-banner"; banner.id = "kBanner"; banner.hidden = true; stage.appendChild(banner);
+  var exp = document.createElement("div"); exp.className = "k-expbox"; exp.id = "kExp"; exp.hidden = true; stage.appendChild(exp);
+  var next = document.createElement("button"); next.type = "button"; next.className = "k-next"; next.id = "kNext"; next.hidden = true;
+  next.textContent = game.idx < game.drawn.length - 1 ? "次の問題へ ➔" : "結果を見る ➔";
+  next.onclick = function () { sfxClick(); game.idx++; if (game.idx >= game.drawn.length) finishGame(); else { showQuestion(); document.getElementById("gameRoot").scrollIntoView({ block: "start" }); } };
+  stage.appendChild(next);
+
+  /* カウントダウン・タイムバー（タイマーオフ時は非表示） */
+  var secs = timerSeconds();
+  var wrap = document.getElementById("kTimeWrap"), bar = document.getElementById("kTimeBar");
+  game.duration = secs * 1000;
+  game.qStart = performance.now();
+  if (secs > 0) {
+    wrap.hidden = false; bar.style.width = "100%"; bar.style.backgroundColor = "#26890c";
+    game.timerId = setInterval(function () {
+      var remain = Math.max(0, game.duration - (performance.now() - game.qStart));
+      var ratio = game.duration ? remain / game.duration : 0;
+      bar.style.width = (ratio * 100) + "%";
+      bar.style.backgroundColor = ratio > 0.5 ? "#26890c" : (ratio > 0.25 ? "#d89e00" : "#e21b3c");
+      if (remain <= 0) answerQuestion(-1, true);
+    }, 100);
+  } else { wrap.hidden = true; }
+}
+
+function calcPoints(elapsedMs) {
+  /* 早く答えるほど高得点：1問500〜1,000pt × コンボ倍率（最大1.5倍） */
+  var windowMs = game.duration > 0 ? game.duration : 20000;
+  var ratio = Math.max(0, 1 - elapsedMs / windowMs);
+  var base = Math.round(500 + 500 * ratio);
+  var mult = 1 + Math.min(0.5, Math.max(0, game.streak - 1) * 0.1);
+  return Math.round(base * mult);
+}
+
+function answerQuestion(ci, timedOut) {
+  if (!game || game.answered) return;
+  game.answered = true;
+  stopQuestionTimer();
+  var d = game.drawn[game.idx];
+  var elapsed = performance.now() - game.qStart;
+  var ok = !timedOut && ci === d.correctIndex;
+  var pts = 0;
+  if (ok) { game.streak++; game.bestStreak = Math.max(game.bestStreak, game.streak); pts = calcPoints(elapsed); game.score += pts; sfxCorrect(); }
+  else { game.streak = 0; sfxWrong(); }
+  game.results.push({ d: d, ok: ok, pts: pts, selected: ci, timedOut: !!timedOut });
+  updateScoreHud(); updateComboBadge();
+
+  var card = document.getElementById("kCard");
+  card.classList.add(ok ? "flash-ok" : "flash-ng");
+  d.choices.forEach(function (_, cj) {
+    var b = document.getElementById("ktile-" + cj); if (!b) return;
+    b.disabled = true;
+    if (cj === d.correctIndex) b.classList.add("correct");
+    else if (cj === ci) b.classList.add("wrong");
+    else b.classList.add("dim");
+  });
+  var banner = document.getElementById("kBanner");
+  banner.hidden = false;
+  banner.className = "k-banner " + (ok ? "ok" : "ng");
+  banner.textContent = ok ? ("⭕ 正解！ +" + pts.toLocaleString() + "pt") : (timedOut ? "⏰ 時間切れ！ 正解は「" + d.answer + "」" : "❌ ざんねん！ 正解は「" + d.answer + "」");
+  var exp = document.getElementById("kExp");
+  exp.hidden = false; exp.innerHTML = "";
+  var al = document.createElement("p"); al.className = "ansline"; al.textContent = "答え：" + d.answer;
+  var ex = document.createElement("div"); ex.className = "exp"; ex.textContent = d.exp || "（解説はありません）";
+  exp.appendChild(al); exp.appendChild(ex);
+  var next = document.getElementById("kNext");
+  next.hidden = false; next.focus();
+}
+
+/* ---------- リザルト ---------- */
+function rankOf(score, correct, total) {
+  var ratio = total ? score / (total * 1000) : 0;
+  if (correct === total && ratio >= 0.75) return { grade: "S", title: "ランダム王！" };
+  if (ratio >= 0.62) return { grade: "A", title: "あと少しで完璧！" };
+  if (ratio >= 0.45) return { grade: "B", title: "好調！その調子！" };
+  if (ratio >= 0.28) return { grade: "C", title: "よくがんばった！" };
+  return { grade: "D", title: "次はもっと速く・正確に！" };
+}
+function spawnConfetti() {
+  if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+  var box = document.getElementById("kConfetti"); box.innerHTML = "";
+  var colors = ["#e21b3c", "#1368ce", "#d89e00", "#26890c", "#46178f", "#ff6b35"];
+  for (var i = 0; i < 60; i++) {
+    var p = document.createElement("i");
+    p.style.left = Math.random() * 100 + "%";
+    p.style.background = colors[i % colors.length];
+    p.style.animationDuration = (2.2 + Math.random() * 1.8) + "s";
+    p.style.animationDelay = (Math.random() * 0.7) + "s";
+    p.style.transform = "rotate(" + Math.floor(Math.random() * 360) + "deg)";
+    box.appendChild(p);
+  }
+  setTimeout(function () { box.innerHTML = ""; }, 5200);
+}
+function genNicknames() {
+  var pre = ["疾風の", "電光の", "無敵の", "ひらめきの", "努力の", "集中の", "笑顔の", "真剣な", "不屈の", "俊足の"];
+  var suf = ["数学マスター", "英語チャンピオン", "理科博士", "国語の達人", "社会ハンター", "暗記キング", "計算マスター", "テストファイター", "プリント戦士", "入試ランナー", "クイズ番長", "スピードスター"];
+  var out = [], guard = 0;
+  while (out.length < 3 && guard < 60) {
+    guard++;
+    var n = pre[Math.floor(Math.random() * pre.length)] + suf[Math.floor(Math.random() * suf.length)];
+    if (out.indexOf(n) < 0) out.push(n);
+  }
+  return out;
+}
+function renderNicknameChoices() {
+  var box = document.getElementById("kNames"); box.innerHTML = ""; selectedName = "";
+  genNicknames().forEach(function (n) {
+    var b = document.createElement("button"); b.type = "button"; b.className = "k-name"; b.textContent = n; b.setAttribute("role", "radio"); b.setAttribute("aria-checked", "false");
+    b.onclick = function () {
+      selectedName = n;
+      var all = box.querySelectorAll(".k-name");
+      for (var i = 0; i < all.length; i++) { all[i].classList.toggle("sel", all[i] === b); all[i].setAttribute("aria-checked", all[i] === b ? "true" : "false"); }
+    };
+    box.appendChild(b);
+  });
+}
+function finishGame() {
+  stopQuestionTimer(); bgmStop();
+  var total = game.drawn.length;
+  var correct = 0;
+  game.results.forEach(function (r) { if (r.ok) correct++; });
+  var rk = rankOf(game.score, correct, total);
+  document.getElementById("gameRoot").hidden = true;
+  var rb = document.getElementById("resultBox"); rb.hidden = false;
+  document.getElementById("rankBadge").textContent = rk.grade;
+  document.getElementById("rankTitle").textContent = rk.title;
+  document.getElementById("scoreText").textContent = game.score.toLocaleString() + " pt";
+  document.getElementById("scoreMsg").textContent = total + "問中 " + correct + "問 正解（正解率 " + Math.round(correct / total * 100) + "%）／ 最大コンボ " + game.bestStreak + "連続";
+  document.getElementById("retryWrongBtn").hidden = correct === total;
+  if (rk.grade === "S" || rk.grade === "A") { spawnConfetti(); sfxFanfare(); }
+  /* シェアリンク */
+  var shareText = "ランダム問題" + total + "問で " + game.score.toLocaleString() + "pt（" + rk.grade + "ランク・" + correct + "問正解）！ #中学生プリント";
+  var pageUrl = "https://takuhisa536-wq.github.io/print-site/assets/random.html";
+  document.getElementById("shareX").href = "https://twitter.com/intent/tweet?text=" + encodeURIComponent(shareText) + "&url=" + encodeURIComponent(pageUrl);
+  document.getElementById("shareLine").href = "https://social-plugins.line.me/lineit/share?url=" + encodeURIComponent(pageUrl) + "&text=" + encodeURIComponent(shareText);
+  /* ランキング登録まわり */
+  renderNicknameChoices();
+  var st = document.getElementById("rankStatus");
+  var saveBtn = document.getElementById("rankSaveBtn");
+  if (firebaseReady()) {
+    st.textContent = "ニックネームは、候補の中から選ぶだけです（自由に入力はできません）。登録すると全国ランキングに表示されます。";
+    saveBtn.disabled = false;
+    loadRanking(null);
   } else {
-    window.scrollTo(0, 0);
+    st.textContent = "ランキングは準備中です（サイト運営者が Firebase の設定を入れると、全国ランキングが使えるようになります）。今回のスコアは上の表示で確認できます。";
+    saveBtn.disabled = true;
+    document.getElementById("kRanking").hidden = true;
+    document.getElementById("kPodium").hidden = true;
   }
+  rb.scrollIntoView({ behavior: window.matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth", block: "start" });
 }
-
-function renderQuestions() {
-  var list = document.getElementById('quizList');
-  list.innerHTML = '';
-  var labels = ['ア', 'イ', 'ウ'];
-  state.drawn.forEach(function (d, qi) {
-    var card = document.createElement('article'); card.className = 'qcard';
-    var head = document.createElement('div'); head.className = 'qhead';
-    var num = document.createElement('span'); num.className = 'qnum'; num.textContent = '問' + (qi + 1);
-    var badge = document.createElement('span'); badge.className = 'badge'; badge.id = 'badge-' + qi; badge.hidden = true;
-    head.appendChild(num); head.appendChild(badge); card.appendChild(head);
-    var src = document.createElement('div');
-    var p1 = document.createElement('span'); p1.className = 'pill'; p1.textContent = '中学' + d.grade + '年';
-    var p2 = document.createElement('span'); p2.className = 'pill'; p2.textContent = d.subject;
-    var p3 = document.createElement('span'); p3.className = 'pill'; p3.textContent = d.unit;
-    src.appendChild(p1); src.appendChild(p2); src.appendChild(p3); card.appendChild(src);
-    var qt = document.createElement('p'); qt.className = 'qtext'; qt.textContent = d.question; card.appendChild(qt);
-    var ch = document.createElement('div'); ch.className = 'choices'; ch.setAttribute('role', 'radiogroup'); ch.setAttribute('aria-label', '問' + (qi + 1) + 'の選択肢');
-    d.choices.forEach(function (ct, ci) {
-      var b = document.createElement('button'); b.type = 'button'; b.className = 'choice'; b.id = 'choice-' + qi + '-' + ci;
-      var lab = document.createElement('span'); lab.className = 'lab'; lab.textContent = labels[ci];
-      b.appendChild(lab); b.appendChild(document.createTextNode(ct));
-      b.onclick = function () { selectChoice(qi, ci); };
-      ch.appendChild(b);
-    });
-    card.appendChild(ch);
-    var hb = document.createElement('button'); hb.type = 'button'; hb.className = 'hintbtn'; hb.textContent = 'ヒントを見る';
-    var hbox = document.createElement('div'); hbox.className = 'hintbox'; hbox.hidden = true; hbox.textContent = d.hint;
-    hb.onclick = function () { hbox.hidden = !hbox.hidden; hb.textContent = hbox.hidden ? 'ヒントを見る' : 'ヒントを閉じる'; };
-    card.appendChild(hb); card.appendChild(hbox);
-    var exp = document.createElement('div'); exp.className = 'expbox'; exp.id = 'exp-' + qi; exp.hidden = true;
-    var al = document.createElement('p'); al.className = 'ansline'; al.textContent = '答え：' + d.answer;
-    var ex = document.createElement('div'); ex.className = 'exp'; ex.textContent = d.exp || '（解説はありません）';
-    exp.appendChild(al); exp.appendChild(ex); card.appendChild(exp);
-    list.appendChild(card);
+function fillRanking(docs) {
+  var list = document.getElementById("kRankList"); list.innerHTML = "";
+  docs.forEach(function (doc) {
+    var li = document.createElement("li");
+    var nm = document.createElement("span"); nm.textContent = doc.name;
+    var pt = document.createElement("span"); pt.className = "pts"; pt.textContent = Number(doc.score || 0).toLocaleString() + " pt";
+    li.appendChild(nm); li.appendChild(pt); list.appendChild(li);
+  });
+  document.getElementById("kRanking").hidden = docs.length === 0;
+  var pod = document.getElementById("kPodium");
+  if (docs.length >= 3) {
+    pod.hidden = false;
+    var spans = pod.querySelectorAll("[data-pod]");
+    for (var i = 0; i < spans.length; i++) {
+      var idx = Number(spans[i].getAttribute("data-pod"));
+      spans[i].textContent = docs[idx] ? (docs[idx].name + "／" + Number(docs[idx].score || 0).toLocaleString() + "pt") : "―";
+    }
+  } else { pod.hidden = true; }
+}
+function loadRanking(myScore) {
+  var db = fbInit(); if (!db) return;
+  db.collection("random_ranking_v1").orderBy("score", "desc").limit(10).get().then(function (snap) {
+    var docs = [];
+    snap.forEach(function (doc) { docs.push(doc.data()); });
+    fillRanking(docs);
+    if (myScore != null) {
+      db.collection("random_ranking_v1").where("score", ">", myScore).get().then(function (s2) {
+        document.getElementById("kMyRank").textContent = "あなたの順位：第 " + (s2.size + 1) + " 位";
+      }).catch(function () {});
+    }
+  }).catch(function () {
+    document.getElementById("rankStatus").textContent = "ランキングを読み込めませんでした。通信状態を確認してください。";
   });
 }
-
-function selectChoice(qi, ci) {
-  if (!state || state.graded) return;
-  state.selected[qi] = ci;
-  state.drawn[qi].choices.forEach(function (_, cj) {
-    document.getElementById('choice-' + qi + '-' + cj).classList.toggle('sel', cj === ci);
+function saveScoreToRanking() {
+  var st = document.getElementById("rankStatus");
+  if (!selectedName) { st.textContent = "まず、ニックネーム候補の中から1つ選んでください。"; return; }
+  var db = fbInit(); if (!db) return;
+  var saveBtn = document.getElementById("rankSaveBtn");
+  saveBtn.disabled = true; st.textContent = "登録しています…";
+  var correct = 0; game.results.forEach(function (r) { if (r.ok) correct++; });
+  db.collection("random_ranking_v1").add({
+    name: selectedName,
+    score: game.score,
+    correct: correct,
+    total: game.drawn.length,
+    createdAt: firebase.firestore.FieldValue.serverTimestamp()
+  }).then(function () {
+    rankSaved = true;
+    st.textContent = "登録しました！「" + selectedName + "」でランキングに載っています。";
+    loadRanking(game.score);
+  }).catch(function () {
+    saveBtn.disabled = false;
+    st.textContent = "登録できませんでした。通信状態を確認して、もう一度お試しください。";
   });
 }
-
-function gradeQuiz() {
-  if (!state || state.graded) return;
-  var unanswered = state.selected.indexOf(-1);
-  if (unanswered >= 0) {
-    var el = document.getElementById('choice-' + unanswered + '-0');
-    if (el) el.scrollIntoView({ behavior: 'smooth', block: 'center' });
-    document.getElementById('scoreMsg').textContent = '';
-    var rb = document.getElementById('resultBox'); rb.hidden = false;
-    document.getElementById('scoreText').textContent = 'まだ答えていない問題があります';
-    document.getElementById('scoreMsg').textContent = '問' + (unanswered + 1) + 'が未回答です。全部の問に答えてから、もう一度「答え合わせをする」を押してください。';
-    document.getElementById('afterActions').hidden = true;
-    return;
-  }
-  state.graded = true;
-  var score = 0;
-  state.drawn.forEach(function (d, qi) {
-    var ok = state.selected[qi] === d.correctIndex;
-    if (ok) score++;
-    var badge = document.getElementById('badge-' + qi);
-    badge.hidden = false; badge.textContent = ok ? '正解' : '不正解'; badge.className = 'badge ' + (ok ? 'ok' : 'ng');
-    d.choices.forEach(function (_, cj) {
-      var b = document.getElementById('choice-' + qi + '-' + cj);
-      b.disabled = true; b.classList.remove('sel');
-      if (cj === d.correctIndex) b.classList.add('right');
-      else if (cj === state.selected[qi]) b.classList.add('wrong');
-    });
-    document.getElementById('exp-' + qi).hidden = false;
+function saveResultImage() {
+  var total = game.drawn.length, correct = 0;
+  game.results.forEach(function (r) { if (r.ok) correct++; });
+  var rk = rankOf(game.score, correct, total);
+  var cv = document.createElement("canvas"); cv.width = 1200; cv.height = 630;
+  var c = cv.getContext("2d");
+  c.fillStyle = "#46178f"; c.fillRect(0, 0, 1200, 630);
+  c.fillStyle = "#ffd23f"; c.beginPath(); c.arc(600, 190, 95, 0, Math.PI * 2); c.fill();
+  c.fillStyle = "#46178f"; c.font = "900 110px sans-serif"; c.textAlign = "center"; c.fillText(rk.grade, 600, 232);
+  c.fillStyle = "#ffffff"; c.font = "900 54px sans-serif"; c.fillText(rk.title, 600, 360);
+  c.font = "900 84px sans-serif"; c.fillText(game.score.toLocaleString() + " pt", 600, 470);
+  c.font = "700 36px sans-serif"; c.fillText("ランダム問題 " + total + "問中 " + correct + "問正解｜中学生プリント", 600, 550);
+  cv.toBlob(function (blob) {
+    if (!blob) return;
+    var a = document.createElement("a");
+    a.href = URL.createObjectURL(blob); a.download = "random-result.png"; a.click();
+    setTimeout(function () { URL.revokeObjectURL(a.href); }, 4000);
   });
-  document.getElementById('gradeBtn').hidden = true;
-  var rb2 = document.getElementById('resultBox'); rb2.hidden = false;
-  document.getElementById('scoreText').textContent = score + ' / ' + state.drawn.length + ' 問 正解';
-  document.getElementById('scoreMsg').textContent = score === state.drawn.length ? '全問正解です。この調子で続けましょう。' : '間違えた問題は、下の解説を読んでから解き直すと力になります。';
-  document.getElementById('afterActions').hidden = false;
-  rb2.scrollIntoView({ behavior: 'smooth', block: 'center' });
+}
+function retryWrong() {
+  var wrongs = [];
+  game.results.forEach(function (r) { if (!r.ok) wrongs.push(r.d); });
+  if (!wrongs.length) return;
+  var rnd = makeRng((Date.now() % 2147483647) + Math.floor(Math.random() * 1000000) + 29);
+  wrongs.forEach(function (d) {
+    var bc = buildChoices(d.item, d.answers, d.qi, rnd);
+    d.choices = bc.choices; d.correctIndex = bc.correctIndex;
+  });
+  ensureAudio();
+  startGame(shuffledArr(wrongs, rnd));
 }
 
 document.getElementById('selGrade').addEventListener('change', refreshUnits);
 document.getElementById('selSubject').addEventListener('change', refreshUnits);
 document.getElementById('selUnit').addEventListener('change', refreshCount);
 document.getElementById('startBtn').addEventListener('click', startQuiz);
-document.getElementById('gradeBtn').addEventListener('click', gradeQuiz);
+document.getElementById('soundBtn').addEventListener('click', function () {
+  sfxOn = !sfxOn;
+  this.textContent = sfxOn ? '🔊 効果音 ON' : '🔇 効果音 OFF';
+  this.setAttribute('aria-pressed', sfxOn ? 'true' : 'false');
+  if (sfxOn) sfxClick();
+});
+document.getElementById('bgmBtn').addEventListener('click', function () {
+  bgmOn = !bgmOn;
+  this.textContent = bgmOn ? '🎵 BGM ON' : '🎵 BGM OFF';
+  this.setAttribute('aria-pressed', bgmOn ? 'true' : 'false');
+  if (bgmOn) { ensureAudio(); if (game && !document.getElementById('gameRoot').hidden) bgmStart(); }
+  else bgmStop();
+});
 document.getElementById('retryBtn').addEventListener('click', startQuiz);
+document.getElementById('retryWrongBtn').addEventListener('click', retryWrong);
+document.getElementById('rankSaveBtn').addEventListener('click', saveScoreToRanking);
+document.getElementById('shareImg').addEventListener('click', saveResultImage);
 document.getElementById('changeBtn').addEventListener('click', function () {
+  stopQuestionTimer(); bgmStop();
   document.getElementById('quizView').hidden = true;
   document.getElementById('setupView').hidden = false;
   window.scrollTo(0, 0);
@@ -538,5 +970,8 @@ fetch('../index.html').then(function (res) {
   document.getElementById('loadError').hidden = false;
 });
 </script>
+<!-- 全国ポイントランキング用 Firebase SDK（compat版・クラシックスクリプト）。設定値は上のスクリプト内 FIREBASE_CONFIG に入れてください。 -->
+<script src="https://www.gstatic.com/firebasejs/10.12.5/firebase-app-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.12.5/firebase-firestore-compat.js"></script>
 </body>
 </html>

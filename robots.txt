@@ -1,11 +1,54 @@
-# ============================================================
-# robots.txt ひな形（中学生プリント）
-# 使い方：GitHub Pagesで公開したら、このファイルをリポジトリの
-# ルート（一番上の階層）に robots.txt という名前で置いてください。
-# 下の YOUR-NAME.github.io/YOUR-REPO を、実際の公開URLに
-# 書き換えてから使ってください。
-# ============================================================
+# robots.txt — 中学生プリント（https://takuhisa536-wq.github.io/print-site/）
+# AIクローラー・AI検索エンジンのクロールを歓迎します。
 
+# OpenAI（ChatGPT / ChatGPT Search）
+User-agent: GPTBot
+Allow: /
+
+User-agent: OAI-SearchBot
+Allow: /
+
+User-agent: ChatGPT-User
+Allow: /
+
+# Google AI（AI Overviews / Gemini）
+User-agent: Google-Extended
+Allow: /
+
+# Perplexity
+User-agent: PerplexityBot
+Allow: /
+
+User-agent: Perplexity-User
+Allow: /
+
+# Anthropic（Claude）
+User-agent: ClaudeBot
+Allow: /
+
+User-agent: Claude-User
+Allow: /
+
+User-agent: anthropic-ai
+Allow: /
+
+# その他のAIクローラー
+User-agent: CCBot
+Allow: /
+
+User-agent: Applebot-Extended
+Allow: /
+
+User-agent: Meta-ExternalAgent
+Allow: /
+
+User-agent: cohere-ai
+Allow: /
+
+User-agent: Bytespider
+Allow: /
+
+# すべてのクローラー
 User-agent: *
 Allow: /
 
