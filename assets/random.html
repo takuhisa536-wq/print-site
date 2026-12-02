@@ -533,7 +533,6 @@ function filterLabel() {
    ランキングは専用コレクション「random_ranking_v1」にだけ保存します。
    他のデータ保存とはキー名・コレクション名を分けているので競合しません。 */
 var FIREBASE_CONFIG = {// Import the functions you need from the SDKs you need
-import { initializeApp } from "firebase/app";
 import { getAnalytics } from "firebase/analytics";
 // TODO: Add SDKs for Firebase products that you want to use
 // https://firebase.google.com/docs/web/setup#available-libraries
@@ -551,7 +550,6 @@ const firebaseConfig = {
 };
 
 // Initialize Firebase
-const app = initializeApp(firebaseConfig);
 const analytics = getAnalytics(app);
 };
 /* ▲▲▲ Firebase 設定ここまで ▲▲▲ */
