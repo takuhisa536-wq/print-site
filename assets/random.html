@@ -14,7 +14,7 @@
 <meta property="og:description" content="学年・教科・単元を選ぶと、その範囲から10問をランダムで出題します。答え・解説・ヒントつきの3択クイズ形式で、毎回ちがう問題に挑戦できます。">
 <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"中学生プリント（トップ）","item":"https://takuhisa536-wq.github.io/print-site/"},{"@type":"ListItem","position":2,"name":"ランダム問題","item":"https://takuhisa536-wq.github.io/print-site/assets/random.html"}]},{"@type":"WebPage","name":"ランダム問題10問｜学年・教科・単元を選んで挑戦｜中学生プリント","description":"中1・中2・中3の数学・英語・理科・国語・社会から、学年・教科・単元を選んで10問をランダム出題する無料ページです。問題と選択肢の順番は毎回シャッフル、答え・解説・ヒントつきの3択クイズ形式です。","inLanguage":"ja","isPartOf":{"@type":"WebSite","name":"中学生プリント","url":"https://takuhisa536-wq.github.io/print-site/"},"audience":{"@type":"EducationalAudience","educationalRole":"student"}}]}</script>
 <style>
-:root{--ink:#1a2a2e;--muted:#5b6b6e;--line:#dde6ea;--navy:#0f3b4d;--teal:#0e7c6b;--orange:#ff6b35;--soft:#f2f7f5;--soft2:#fff6ec;--ok:#0e7c6b;--ng:#c0392b}
+:root{--ok:#0e7c6b;--ng:#c0392b;--bg:#ffffff;--paper:#fff;--ink:#1a2a2e;--muted:#5b6b6e;--line:#dde6ea;--navy:#0f3b4d;--teal:#0e7c6b;--orange:#ff6b35;--yellow:#ffd23f;--soft:#f2f7f5;--soft2:#fff6ec;--radius:18px;--math:#2b6cb0;--eng:#dd6b20;--sci:#2f855a;--jpn:#b7791f;--soc:#3a7ca5;--g1:#e4572e;--g2:#2b8aef;--g3:#38a169}
 *{box-sizing:border-box}
 body{margin:0;font-family:"Hiragino Kaku Gothic ProN","Hiragino Sans","Noto Sans JP",sans-serif;color:var(--ink);background:#fff;line-height:1.7}
 .wrap{max-width:760px;margin:0 auto;padding:16px}
@@ -51,6 +51,7 @@ h1{font-size:24px;color:var(--navy);margin:6px 0 8px;line-height:1.4}
 .choice.wrong{border-color:var(--ng);background:#fdecea}
 .choice:disabled{cursor:default;opacity:.92}
 .hintbtn{margin-top:12px;background:none;border:0;color:var(--teal);font-weight:800;font-size:14px;cursor:pointer;padding:4px 0;font-family:inherit}
+.hintbtn:disabled{color:var(--muted);cursor:default;opacity:.55}
 .hintbox{background:var(--soft2);border-radius:10px;padding:10px 12px;font-size:14px;margin-top:8px;white-space:pre-line}
 .expbox{border-top:1px dashed var(--line);margin-top:12px;padding-top:10px;font-size:14px}
 .expbox .ansline{font-weight:800;margin:0 0 6px}
@@ -99,7 +100,7 @@ footer{border-top:2px solid var(--line);margin-top:32px;padding:14px 16px;font-s
 .k-banner{margin-top:14px;border-radius:12px;padding:14px;font-weight:900;font-size:19px;text-align:center;color:#fff;animation:kpop .35s cubic-bezier(.2,2.2,.4,1)}
 .k-banner.ok{background:#26890c}
 .k-banner.ng{background:#e21b3c}
-.k-expbox{margin-top:12px;text-align:left;background:var(--soft);border-radius:12px;padding:12px 14px;font-size:15px;color:var(--ink)}}
+.k-expbox{margin-top:12px;text-align:left;background:var(--soft);border-radius:12px;padding:12px 14px;font-size:15px}
 .k-expbox .ansline{font-weight:900;margin:0 0 6px}
 .k-expbox .exp{white-space:pre-line}
 .k-next{width:100%;margin-top:14px;min-height:58px;border:0;border-radius:12px;background:#ff6b35;color:#fff;font-weight:900;font-size:19px;cursor:pointer;font-family:inherit;box-shadow:0 5px 0 rgba(0,0,0,.25)}
@@ -137,6 +138,29 @@ footer{border-top:2px solid var(--line);margin-top:32px;padding:14px 16px;font-s
 @media (max-width:520px){.k-qtext{font-size:19px}.k-tile{font-size:16px;min-height:76px}.k-score{margin-left:0}}
 @media (prefers-reduced-motion: reduce){.k-combo.pop,.k-banner,.k-qcard.flash-ok,.k-qcard.flash-ng,.k-tile.wrong{animation:none}.k-confetti{display:none}}
 
+
+/* 土台:トップページ(index.html)と統一 */
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:"Hiragino Kaku Gothic ProN","Hiragino Sans","Yu Gothic UI","Yu Gothic",Meiryo,system-ui,sans-serif;line-height:1.7;overflow-x:clip;-webkit-tap-highlight-color:transparent}
+h1,h2,h3{font-family:"Hiragino Kaku Gothic ProN","Hiragino Sans","Yu Gothic UI","Yu Gothic",Meiryo,system-ui,sans-serif;line-height:1.3;margin:0}
+button{font:inherit;cursor:pointer;min-height:44px}
+.wrap{max-width:1080px;margin:0 auto;padding:0 18px}
+.topbar{position:sticky;top:0;z-index:20;background:color-mix(in srgb,var(--bg) 92%,transparent);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+.topbar-in{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:10px 0;flex-wrap:nowrap}
+.logo{font-weight:900;font-size:18px;text-decoration:none;display:flex;gap:8px;align-items:center;font-family:"Hiragino Kaku Gothic ProN","Hiragino Sans","Yu Gothic UI","Yu Gothic",Meiryo,system-ui,sans-serif;flex:none;white-space:nowrap}
+.logo span{background:var(--navy);color:#fff;padding:4px 8px;border-radius:8px;font-size:13px;flex:none;white-space:nowrap}
+.nav{display:flex;gap:6px;flex-wrap:wrap}
+.nav a{text-decoration:none;font-weight:700;font-size:14px;padding:10px 12px;border-radius:999px;background:var(--paper);border:1px solid var(--line);min-height:40px;display:inline-flex;align-items:center}
+.section-head{margin-bottom:12px}
+.section-head h2{font-size:24px}
+.section-head p{margin:4px 0 0;color:var(--muted);font-size:14px}
+footer{padding:28px 0 40px;color:var(--muted);font-size:13px;border-top:1px solid var(--line);margin-top:20px}
+.card{background:var(--paper);border:2px solid var(--line);border-top:10px solid var(--teal);border-radius:var(--radius);padding:18px;display:flex;flex-direction:column;gap:8px;box-shadow:0 3px 0 rgba(15,59,77,.08);min-width:0;max-width:100%;height:100%;content-visibility:auto;contain-intrinsic-size:auto 340px}
+.card h3{font-size:18px}
+.card p{margin:0;color:var(--muted);font-size:14px;flex:1}
+.pill{font-size:12px;font-weight:800;padding:4px 8px;border-radius:999px;background:var(--soft);color:var(--teal)}
+.pill.orange{background:#ffe8dd;color:#9a3a12}
+.pill.gray{background:#eef1f1;color:#5b6b6e}
 </style>
 </head>
 <body>
@@ -144,7 +168,7 @@ footer{border-top:2px solid var(--line);margin-top:32px;padding:14px 16px;font-s
 <main class="wrap">
 <nav class="crumbs"><a href="../index.html">トップ</a> › ランダム問題</nav>
 <h1>ランダム問題｜学年・教科・単元を選んで10問</h1>
-<p class="lead">学年・教科・単元を選んで始めると、その範囲から10問をランダムで出します。選んだ学年以外の学年の問題は出ません。問題の順番と選択肢の並びは、毎回シャッフルされます。</p>
+<p class="lead">学年・教科・単元・難易度を選んで始めると、その範囲から10問をランダムで出します。選んだ学年以外の学年の問題は出ません。問題の順番と選択肢の並びは、毎回シャッフルされます。</p>
 
 <section id="setupView">
   <div class="panel">
@@ -155,6 +179,7 @@ footer{border-top:2px solid var(--line);margin-top:32px;padding:14px 16px;font-s
         <option value="1">中学1年</option>
         <option value="2">中学2年</option>
         <option value="3">中学3年</option>
+        <option value="exam">受験対策（入試頻出）</option>
       </select>
     </div>
     <div class="field">
@@ -173,6 +198,15 @@ footer{border-top:2px solid var(--line);margin-top:32px;padding:14px 16px;font-s
       <select id="selUnit"><option value="all">すべての単元</option></select>
     </div>
     <div class="field">
+      <label for="selDiff">難易度</label>
+      <select id="selDiff">
+        <option value="all">すべて</option>
+        <option value="easy">やさしい（基礎）</option>
+        <option value="normal">ふつう</option>
+        <option value="hard">むずかしい（応用）</option>
+      </select>
+    </div>
+    <div class="field">
       <label for="selTimer">制限時間（1問ごと）</label>
       <select id="selTimer">
         <option value="20" selected>20秒（おすすめ）</option>
@@ -185,7 +219,7 @@ footer{border-top:2px solid var(--line);margin-top:32px;padding:14px 16px;font-s
     <button type="button" class="btn" id="startBtn" disabled>🎮 10問ランダムで始める</button>
     <p class="note" id="loadError" hidden>問題を読み込めませんでした。通信状態を確認して、ページを開き直してください。<a href="../index.html">トップに戻る</a></p>
   </div>
-  <p class="note">出題範囲は、通常プリント（1）〜（4）と単元確認テストの問題です。反復ドリルと英検の問題は含まれません。</p>
+  <p class="note">出題範囲は、通常プリント（1）〜（4）と単元確認テストの問題です。反復ドリルと英検の問題は含まれません。難易度はプリント番号で決まります（(1)がやさしい、(2)(3)がふつう、(4)がむずかしい。確認テストはふつうです）。学年で「受験対策」を選ぶと、入試ミニ模試の頻出問題（60問）から出します。</p>
   <!-- 忍者AdMax（ランダム問題・設定画面の下） -->
   <div class="admax-slot" data-admax="random-setup" role="complementary" aria-label="広告（忍者AdMax）">
   <span class="ad-label">広告</span>
@@ -307,8 +341,80 @@ var m=t.match(/^[+-]?\d+(\.\d+)?([^\d]*)$/);
 if(m&&m[2]) return 'numu:'+m[2].replace(/\s/g,'');
 return 'text';
 }
+/* まちがいの選択肢の質：人物問題と英語の形問題だけ整える（それ以外は従来通り） */
+var NON_PERSON_WORDS=['幕府','時代','文化','制度','法律','条約','事件','戦争','戦い','動乱','改革','政治','経済','憲法','内閣','議会','同盟','軍隊','学校','寺院','神社','城下','都市','産業','貿易','外交','宗教','仏教','芸術','文学','様式','運動','革命','会議','政党','法令','条例','官職','地方','王朝','朝廷','領地','商人','武士','農民','町人','将軍','政府','国家','社会','教育','学問','思想','科学','技術','医療','金閣','銀閣','寺','城','奉還','置県','改正','交代','京','宮','都','県','国','令','制','官','殖産','興業','文明','開化','富国','強兵','廃仏','毀釈','四民','平等','市場','徴兵','律令','班田','荘園','守護','地頭','御家','執権','連署','評定','侍所','政所','管領','租税','財政','金融','貨幣','度量衡'];
+var PERSON_2KANJI=['空海','最澄','法然','道元','親鸞','日蓮','栄西','円仁','円珍','行基','鑑真','道昭','玄昉','良弁','頼朝','義経','尊氏','信長','秀吉','家康','道長','清盛','時宗','泰時','貞時','義仲','義朝','頼義','義家'];
+function isPersonName(v){
+v=String(v).replace(/^\s+|\s+$/g,'');
+if(!v) return false;
+if(v.length===2){
+for(var i=0;i<PERSON_2KANJI.length;i++){ if(v===PERSON_2KANJI[i]) return true; }
+return false;
+}
+if(v.length>8) return false;
+if(/[、。・\s]/.test(v)) return false;
+if(/の|を|は|が|に|へ|と|で|や|も|する|した|される|です|ます|こと|もの|ため/.test(v)) return false;
+for(var i=0;i<NON_PERSON_WORDS.length;i++){ if(v.indexOf(NON_PERSON_WORDS[i])>=0) return false; }
+if(!/[一-龥]{2,}/.test(v)&&!/[ぁ-ん]{2,}/.test(v)) return false;
+return true;
+}
+function personChoices(item,answers,qi,q,rnd){
+if(!/将軍|天皇|人物|誰|名前/.test(q)) return null;
+var correct=answers[qi];
+if(!isPersonName(correct)) return null;
+var found=[];
+function addP(v){
+if(v==null) return;
+v=String(v).replace(/^\s+|\s+$/g,'');
+if(!v||v===correct||found.indexOf(v)>=0) return;
+if(isPersonName(v)) found.push(v);
+}
+var others=[];
+for(var i=0;i<answers.length;i++){ if(i!==qi) others.push(answers[i]); }
+others=shuffledArr(others,rnd);
+for(var j=0;j<others.length&&found.length<2;j++) addP(others[j]);
+if(found.length<2){
+var pool=subjectPool(item.subject);
+var tries=0;
+while(found.length<2&&tries<400){ tries++; addP(pool[Math.floor(rnd()*pool.length)]); }
+}
+if(found.length<2) return null;
+var choices=shuffledArr([correct].concat(found),rnd);
+return {choices:choices,correctIndex:choices.indexOf(correct)};
+}
+var IRREG_FORMS={good:['good','better','best'],bad:['bad','worse','worst'],far:['far','farther','farthest'],little:['little','less','least'],many:['many','more','most'],much:['much','more','most']};
+function adjForms(w){
+w=String(w).toLowerCase();
+if(IRREG_FORMS[w]) return IRREG_FORMS[w].slice();
+if(/ful$|less$|ous$|ive$|al$|ic$|ing$|ed$/.test(w)) return [w,'more '+w,'most '+w];
+var vg=(w.match(/[aeiou]+/g)||[]).length;
+if(vg>=3) return [w,'more '+w,'most '+w];
+if(/([^aeiou])([aeiou])([^aeiouwx y])$/.test(w)&&w.length<=5){ var d=w+w.charAt(w.length-1); return [w,d+'er',d+'est']; }
+if(/e$/.test(w)) return [w,w+'r',w+'st'];
+if(/[^aeiou]y$/.test(w)) return [w,w.slice(0,-1)+'ier',w.slice(0,-1)+'iest'];
+return [w,w+'er',w+'est'];
+}
+function formChoices(q,correct,rnd){
+if(q.indexOf('を正しい形にしなさい')<0) return null;
+var m=q.match(/\(([A-Za-z]+)\)/);
+if(!m) return null;
+var forms=adjForms(m[1]);
+var cl=String(correct).toLowerCase().replace(/^\s+|\s+$/g,'');
+var hit=false;
+for(var i=0;i<forms.length;i++){ if(forms[i]===cl) hit=true; }
+if(!hit) return null;
+var out=[];
+for(var j=0;j<forms.length;j++){ out.push(forms[j]===cl?correct:forms[j]); }
+var choices=shuffledArr(out,rnd);
+return {choices:choices,correctIndex:choices.indexOf(correct)};
+}
 function buildChoices(item,answers,qi,rnd){
 var correct=answers[qi];
+var qq=item.questions[qi]||'';
+var pc=personChoices(item,answers,qi,qq,rnd);
+if(pc) return pc;
+var fc=formChoices(qq,correct,rnd);
+if(fc) return fc;
 var distract=[];
 function tryAdd(v){
 if(v==null) return;
@@ -351,7 +457,11 @@ function makeHint(item,qi,answer){
 var q=item.questions[qi];
 var unit=item.unit||'';
 var subj=item.subject;
+var a=String(answer||'');
 var hint='';
+/* 答えの形から分かること（問題文だけでは型が決まらない場合の手がかり） */
+var aIsYear=/^\d{3,4}年?$/.test(a);
+var aIsPerson=/(天皇|上皇|法皇|将軍|執権)$/.test(a);
 if(subj==='数学'){
 if(q.indexOf('絶対値')>=0) hint='絶対値は、数直線で0からの距離のことです。符号を外した大きさで考えてみよう。';
 else if(q.indexOf('乗')>=0||q.indexOf('累乗')>=0) hint='同じ数を何回かけ算するかを確認しよう。マイナスの数をかける回数が偶数回か奇数回かで、答えの符号が変わります。';
@@ -367,10 +477,22 @@ else hint='問題文の数字を抜き出して、まず式を立ててみよう
 }else if(subj==='英語'){
 if(q.indexOf('否定文')>=0) hint='否定文は、be動詞や助動詞のすぐ後ろに not を置いて作ります。一般動詞の文では do を使う形を思い出そう。';
 else if(q.indexOf('疑問文')>=0) hint='疑問文は、be動詞や助動詞を文の頭に出して作ります。一般動詞の文では文頭に置く言葉が変わることと、文の終わりの記号に注意しよう。';
-else if(q.indexOf('___')>=0||q.indexOf('am / is / are')>=0||q.indexOf('空所')>=0||q.indexOf('適する')>=0) hint='まず主語をチェックしよう。主語が誰（何）で、単数か複数か、時制はどうかで、空所に入る言葉が決まります。';
-else if(q.indexOf('書きかえ')>=0||q.indexOf('並べかえ')>=0||q.indexOf('並びかえ')>=0) hint='文の骨組み（主語→動詞→その後）の順番と時制を確認しながら組み立てよう。疑問詞や助動詞があるときは文の頭に来ます。';
-else if(q.indexOf('日本語に')>=0||q.indexOf('意味')>=0) hint='知っている単語を手がかりに、文全体の大まかな意味をつかもう。代名詞が何を指しているかも確認して。';
+else if(q.indexOf('正しい形')>=0){
+if(/as\s+___\s+as/.test(q)) hint='「as〜as」の間には、そのままの形（原級）が入ります。-er や -est をつけた形にはしないで、もとの形を思い出そう。';
+else if(q.indexOf('than')>=0||q.indexOf('比較級')>=0) hint='比べる相手（than の後ろ）があるときは、比較級の形です。-er をつける形か、more をつける形かを、かっこの中の単語の長さで見分けよう。';
+else if(q.indexOf('最上級')>=0||q.indexOf('一番')>=0||/the\s+___/.test(q)) hint='「一番〜」や the の後ろは、最上級の形です。-est をつける形か、most をつける形かを、かっこの中の単語の長さで見分けよう。';
+else if(q.indexOf('過去')>=0||q.indexOf('yesterday')>=0||q.indexOf('ago')>=0||q.indexOf('時制')>=0) hint='動詞の形を変えるときは、文の中の時を表す言葉（yesterday など）を見て、過去形かどうかを決めよう。不規則に変化する動詞も思い出そう。';
+else if((q.match(/\(\s*([A-Za-z]+)\s*\)/)||[])[1]==='be') hint='be動詞の形は主語で決まります。I なら am、he・she・it なら is、それ以外（複数）なら are です。';
+else if(/^to\s/.test(a)) hint='「〜すること」や「〜するために」の文では、to ＋ 動詞の原形（不定詞）の形です。want の後ろや、目的を表す文に注目しよう。';
+else if(/ing$/.test(a)) hint='「今していること」を表すときは、be動詞＋動詞の -ing の形です。be動詞の形は主語に合わせよう。';
+else if(/am\s+___|is\s+___|are\s+___/.test(q)) hint='be動詞の後ろは、気持ちや状態を表す言葉が入ります。-ed の形と -ing の形のどちらかを、主語が感じる側かどうかで見分けよう。';
+else if(/ed$/.test(a)||/^(went|came|saw|took|gave|bought|thought|brought|said|did|had|ran|ate|drank|wrote|spoke|began|broke|chose|drove|fell|flew|forgot|got|grew|hid|kept|knew|left|lost|made|met|paid|rode|rang|rose|sang|sat|slept|spent|stood|swam|told|understood|woke|won|were|was|found|heard|held|shook|shot|sold|sent|felt|fought|caught|taught|built|lent|meant)$/.test(a)) hint='動詞の形を変えるときは、文の中の時を表す言葉（yesterday など）を見て、過去形かどうかを決めよう。不規則に変化する動詞も思い出そう。';
+else hint='動詞の形を変えるときは、まず主語をチェックしよう。主語が三人称単数（he・she・it や一人の人）のときは、動詞に -s や -es をつけます。';
+}
 else if(q.indexOf('過去形')>=0||unit.indexOf('過去')>=0) hint='過去の文かどうかは、動詞の形と、過去を表す言葉（yesterday など）が手がかりです。不規則に変化する動詞も思い出そう。';
+else if(q.indexOf('書きかえ')>=0||q.indexOf('並べかえ')>=0||q.indexOf('並びかえ')>=0) hint='文の骨組み（主語→動詞→その後）の順番と時制を確認しながら組み立てよう。疑問詞や助動詞があるときは文の頭に来ます。';
+else if(q.indexOf('___')>=0||q.indexOf('am / is / are')>=0||q.indexOf('空所')>=0||q.indexOf('適する')>=0) hint='まず主語をチェックしよう。主語が誰（何）で、単数か複数か、時制はどうかで、空所に入る言葉が決まります。';
+else if(q.indexOf('日本語に')>=0||q.indexOf('意味')>=0) hint='知っている単語を手がかりに、文全体の大まかな意味をつかもう。代名詞が何を指しているかも確認して。';
 else hint='まず主語と動詞を見つけよう。時制（現在・過去・未来）と、文が肯定・否定・疑問のどれかを確認すると、動詞の形が決まります。';
 }else if(subj==='理科'){
 if(q.indexOf('密度')>=0||q.indexOf('何A')>=0||q.indexOf('何V')>=0||q.indexOf('計算')>=0) hint='使う公式をまず書き出して、単位をそろえてから数字を当てはめよう。答えにも単位をつけるのを忘れずに。';
@@ -388,8 +510,9 @@ else if(unit.indexOf('古文')>=0||q.indexOf('古文')>=0||q.indexOf('現代語'
 else if(unit.indexOf('読解')>=0||q.indexOf('本文')>=0||q.indexOf('なぜ')>=0||q.indexOf('どうして')>=0) hint='答えの手がかりは本文の中にあります。質問に出てくる言葉の前後の文を読み直して、理由や気持ちを表す部分を探そう。';
 else hint='まず文を音読して、主語と述語を確認しよう。分からない言葉は、前後の文から意味を予想してみて。';
 }else{
-if((q.indexOf('年')>=0&&q.indexOf('答えなさい')>=0)||q.indexOf('何年')>=0||q.indexOf('いつ')>=0) hint='その出来事を時代の流れの中に置いて思い出そう。前後の大きな出来事とセットで覚えた年号が手がかりになります。';
-else if(q.indexOf('誰')>=0||q.indexOf('人物')>=0||q.indexOf('何氏')>=0) hint='その人物や一族が「何をしたか」と「どの時代に活躍したか」をセットで思い出そう。';
+var asksRole=q.indexOf('役職')>=0||q.indexOf('官職')>=0||q.indexOf('役名')>=0||q.indexOf('とは何ですか')>=0||q.indexOf('とは何か')>=0;
+if(!asksRole&&(q.indexOf('将軍を答えなさい')>=0||q.indexOf('天皇を答えなさい')>=0||q.indexOf('執権を答えなさい')>=0||((q.indexOf('将軍')>=0||q.indexOf('天皇')>=0||q.indexOf('執権')>=0)&&q.indexOf('名前')>=0)||q.indexOf('人物')>=0||q.indexOf('誰')>=0||q.indexOf('何氏')>=0||q.indexOf('その人')>=0||aIsPerson)) hint='その人物や一族が「何をしたか」と「どの時代に活躍したか」をセットで思い出そう。';
+else if(q.indexOf('何年')>=0||q.indexOf('いつ')>=0||aIsYear||(q.indexOf('年')>=0&&q.indexOf('答えなさい')>=0)) hint='その出来事を時代の流れの中に置いて思い出そう。前後の大きな出来事とセットで覚えた年号が手がかりになります。';
 else if(unit.indexOf('憲法')>=0||unit.indexOf('政治')>=0||unit.indexOf('選挙')>=0) hint='そのしくみが「誰のために」「何を守るために」あるのかを考えると、言葉を思い出しやすくなります。';
 else if(unit.indexOf('経済')>=0||unit.indexOf('金融')>=0) hint='お金や商品が「誰から誰へ」どう流れるかをイメージしよう。買いたい量と売りたい量の関係もポイントです。';
 else if(unit.indexOf('地域')>=0||unit.indexOf('地形')>=0||unit.indexOf('産業')>=0) hint='その地域の気候と地形が、産業や人々のくらしにどう結びついているかを考えよう。';
@@ -407,6 +530,8 @@ return hint;
 var PRINTS = [];
 var TESTS = [];
 var POOL = [];       /* 1問ずつに分けた出題プール */
+var EXAM = [];       /* 入試ミニ模試60問（assets/exam.html から読む） */
+var EXAM_LOADED = false; /* exam.html から読めたら true。読めなければ中3の問題を使う */
 var state = null;    /* {drawn:[...], selected:[...], graded:bool} */
 
 function extractArray(text, varName) {
@@ -455,22 +580,103 @@ function buildPool() {
   }
 }
 
+/* ===== 受験対策：入試ミニ模試（assets/exam.html）の問題を読み込む =====
+   exam.html は静的なHTMLで、ミニ模試カード（5教科×4セット×3問＝60問）に
+   問題・答え・解説が入っている。ここではそのままの形で読み取る。
+   難易度はセット番号で決める（第1セット＝やさしい、第2・3セット＝ふつう、第4セット＝むずかしい）。
+   exam.html が読めなかった場合は EXAM_LOADED が false のままで、
+   受験対策モードは中3の問題を使う（examSource 参照）。 ===== */
+function buildExamPool(html) {
+  EXAM = [];
+  EXAM_LOADED = false;
+  if (!html) return;
+  var doc = new DOMParser().parseFromString(html, 'text/html');
+  var cards = doc.querySelectorAll('article[data-exam-subject]');
+  for (var i = 0; i < cards.length; i++) {
+    var card = cards[i];
+    var h3 = card.querySelector('h3');
+    if (!h3 || h3.textContent.indexOf('ミニ模試') < 0) continue;
+    var subject = card.getAttribute('data-exam-subject') || '';
+    var setM = h3.textContent.match(/第([1-4])セット/);
+    if (!setM) continue;
+    var setNo = parseInt(setM[1], 10);
+    var diff = setNo === 1 ? 'easy' : (setNo === 4 ? 'hard' : 'normal');
+    var qs = card.querySelectorAll('.q-list li');
+    if (!qs.length) continue;
+    var pre = card.querySelector('.static-pre');
+    if (!pre) continue;
+    var txt = pre.textContent;
+    var ai = txt.indexOf('答え');
+    var ei = txt.indexOf('解説');
+    if (ai < 0 || ei < 0 || ei <= ai) continue;
+    var answers = parseAnswers(txt.slice(ai + 2, ei).replace(/^\s+|\s+$/g, ''), qs.length);
+    var exps = txt.slice(ei + 2).split('\n');
+    var qTexts = [];
+    for (var qi2 = 0; qi2 < qs.length; qi2++) qTexts.push(qs[qi2].textContent.replace(/^\s+|\s+$/g, ''));
+    var examItem = { grade: 'exam', subject: subject, unit: '入試ミニ模試 第' + setNo + 'セット', questions: qTexts };
+    for (var q = 0; q < qs.length; q++) {
+      if (!answers[q]) continue;
+      var exp = (exps[q] || '').replace(/^\s+|\s+$/g, '').replace(/^\d+\)\s*/, '');
+      EXAM.push({
+        grade: 'exam', subject: subject, unit: examItem.unit,
+        question: qTexts[q], answer: answers[q],
+        exp: exp, item: examItem,
+        qi: q, answers: answers, diff: diff
+      });
+    }
+  }
+  EXAM_LOADED = EXAM.length > 0;
+}
+
+/* 受験対策モードの出題もと。ミニ模試が読めていればそれを使い、
+   読めていなければ中3（受験学年）の問題を使う。 */
+function examSource() {
+  if (EXAM_LOADED) return EXAM;
+  var out = [];
+  for (var i = 0; i < POOL.length; i++) if (String(POOL[i].grade) === '3') out.push(POOL[i]);
+  return out;
+}
+
 function currentFilter() {
   return {
     grade: document.getElementById('selGrade').value,
     subject: document.getElementById('selSubject').value,
-    unit: document.getElementById('selUnit').value
+    unit: document.getElementById('selUnit').value,
+    diff: document.getElementById('selDiff').value
   };
+}
+/* 難易度はトップページと同じ決め方：プリント番号 (1)=やさしい、(2)(3)=ふつう、(4)=むずかしい。
+   番号のないもの（単元確認テストなど）は全範囲の内容なので「ふつう」とする。 */
+function difficultyOf(e) {
+  if (e.diff) return e.diff; /* 入試ミニ模試はセット番号で決めた難易度を使う */
+  var m = String((e.item && e.item.unit) || '').match(/（([1-4])）$/);
+  if (!m) return 'normal';
+  if (m[1] === '1') return 'easy';
+  if (m[1] === '4') return 'hard';
+  return 'normal';
 }
 function matchFilter(e, f) {
   if (f.grade !== 'all' && String(e.grade) !== f.grade) return false;
   if (f.subject !== 'all' && e.subject !== f.subject) return false;
   if (f.unit !== 'all' && e.unit !== f.unit) return false;
+  if (f.diff !== 'all' && difficultyOf(e) !== f.diff) return false;
   return true;
 }
 function filteredPool() {
   var f = currentFilter();
   var out = [];
+  if (f.grade === 'exam') {
+    /* 受験対策モード：ミニ模試（読めなければ中3）から出す。学年の絞り込みはここでは不要。 */
+    var src = examSource();
+    for (var j = 0; j < src.length; j++) {
+      var e = src[j];
+      if (f.subject !== 'all' && e.subject !== f.subject) continue;
+      if (f.unit !== 'all' && e.unit !== f.unit) continue;
+      if (f.diff !== 'all' && difficultyOf(e) !== f.diff) continue;
+      out.push(e);
+    }
+    return out;
+  }
   for (var i = 0; i < POOL.length; i++) if (matchFilter(POOL[i], f)) out.push(POOL[i]);
   return out;
 }
@@ -479,9 +685,10 @@ function refreshUnits() {
   var g = document.getElementById('selGrade').value;
   var s = document.getElementById('selSubject').value;
   var seen = {}, units = [];
-  for (var i = 0; i < POOL.length; i++) {
-    var e = POOL[i];
-    if (g !== 'all' && String(e.grade) !== g) continue;
+  var src = g === 'exam' ? examSource() : POOL;
+  for (var i = 0; i < src.length; i++) {
+    var e = src[i];
+    if (g !== 'all' && g !== 'exam' && String(e.grade) !== g) continue;
     if (s !== 'all' && e.subject !== s) continue;
     if (!seen[e.unit]) { seen[e.unit] = true; units.push(e.unit); }
   }
@@ -515,7 +722,7 @@ function drawQuestions() {
 
 function filterLabel() {
   var f = currentFilter();
-  var g = f.grade === 'all' ? '全学年' : '中学' + f.grade + '年';
+  var g = f.grade === 'all' ? '全学年' : (f.grade === 'exam' ? '受験対策' : '中学' + f.grade + '年');
   var s = f.subject === 'all' ? '全教科' : f.subject;
   var u = f.unit === 'all' ? 'すべての単元' : f.unit;
   return g + '・' + s + '・' + u;
@@ -532,7 +739,7 @@ function filterLabel() {
    リザルト画面にその旨が表示されます（スコア表示やゲームはそのまま遊べます）。
    ランキングは専用コレクション「random_ranking_v1」にだけ保存します。
    他のデータ保存とはキー名・コレクション名を分けているので競合しません。 */
-var FIREBASE_CONFIG = {
+var FIREBASE_CONFIG = {npm install firebase
 };
 /* ▲▲▲ Firebase 設定ここまで ▲▲▲ */
 
@@ -649,14 +856,14 @@ function showQuestion() {
   stage.innerHTML = "";
   var card = document.createElement("article"); card.className = "k-qcard"; card.id = "kCard";
   var src = document.createElement("div"); src.className = "k-src";
-  ["中学" + d.grade + "年", d.subject, d.unit].forEach(function (t) {
+  [(d.grade === 'exam' ? '受験対策' : '中学' + d.grade + '年'), d.subject, d.unit].forEach(function (t) {
     var p = document.createElement("span"); p.className = "pill"; p.textContent = t; src.appendChild(p);
   });
   card.appendChild(src);
   var qt = document.createElement("p"); qt.className = "k-qtext"; qt.textContent = d.question; card.appendChild(qt);
-  var hb = document.createElement("button"); hb.type = "button"; hb.className = "hintbtn"; hb.textContent = "ヒントを見る";
+  var hb = document.createElement("button"); hb.type = "button"; hb.className = "hintbtn"; hb.id = "kHintBtn"; hb.textContent = "ヒントを見る";
   var hbox = document.createElement("div"); hbox.className = "hintbox"; hbox.hidden = true; hbox.textContent = d.hint;
-  hb.onclick = function () { hbox.hidden = !hbox.hidden; hb.textContent = hbox.hidden ? "ヒントを見る" : "ヒントを閉じる"; };
+  hb.onclick = function () { if (game && game.answered) return; hbox.hidden = !hbox.hidden; hb.textContent = hbox.hidden ? "ヒントを見る" : "ヒントを閉じる"; };
   card.appendChild(hb); card.appendChild(hbox);
   stage.appendChild(card);
 
@@ -725,6 +932,9 @@ function answerQuestion(ci, timedOut) {
     else if (cj === ci) b.classList.add("wrong");
     else b.classList.add("dim");
   });
+  /* 答えたあとはヒントボタンを押せないようにする（開いていたヒントはそのまま見える） */
+  var hintBtn = document.getElementById("kHintBtn");
+  if (hintBtn) { hintBtn.disabled = true; hintBtn.textContent = "ヒント（回答後は押せません）"; }
   var banner = document.getElementById("kBanner");
   banner.hidden = false;
   banner.className = "k-banner " + (ok ? "ok" : "ng");
@@ -911,6 +1121,7 @@ function retryWrong() {
 document.getElementById('selGrade').addEventListener('change', refreshUnits);
 document.getElementById('selSubject').addEventListener('change', refreshUnits);
 document.getElementById('selUnit').addEventListener('change', refreshCount);
+document.getElementById('selDiff').addEventListener('change', refreshCount);
 document.getElementById('startBtn').addEventListener('click', startQuiz);
 document.getElementById('soundBtn').addEventListener('click', function () {
   sfxOn = !sfxOn;
@@ -936,14 +1147,22 @@ document.getElementById('changeBtn').addEventListener('click', function () {
   window.scrollTo(0, 0);
 });
 
-fetch('../index.html').then(function (res) {
-  if (!res.ok) throw new Error('fetch failed');
-  return res.text();
-}).then(function (text) {
-  var allPrints = extractArray(text, 'PRINTS');
+/* トップページの問題データと、受験対策のミニ模試（exam.html）を一緒に読み込む。
+   exam.html が読めなくても、トップページが読めればランダム問題は動く（受験対策は中3の問題を使う）。 */
+Promise.all([
+  fetch('../index.html').then(function (res) {
+    if (!res.ok) throw new Error('fetch failed');
+    return res.text();
+  }),
+  fetch('exam.html').then(function (res) {
+    return res.ok ? res.text() : '';
+  }).catch(function () { return ''; })
+]).then(function (texts) {
+  var allPrints = extractArray(texts[0], 'PRINTS');
   PRINTS = allPrints.filter(function (p) { return (p.kind || 'print') === 'print'; });
-  TESTS = extractArray(text, 'TESTS');
+  TESTS = extractArray(texts[0], 'TESTS');
   buildPool();
+  buildExamPool(texts[1]);
   refreshUnits();
 }).catch(function () {
   document.getElementById('poolCount').textContent = '';

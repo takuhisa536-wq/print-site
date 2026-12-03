@@ -30,7 +30,7 @@
 <link rel="canonical" href="https://takuhisa536-wq.github.io/print-site/assets/calculator.html">
 <!-- 広告の設定（電卓専用ページ）：忍者AdMaxの枠が3か所あります（1上部／2中部／3下部）。上部と下部には当面、トップページと同じ枠のタグを入れています。電卓ページ用に新しい枠を発行したら、各枠の中身をそのタグに差し替えてください。Amazonリンクはこのページ下部の CALC_AMAZON_LINKS に、Amazonアソシエイトで作ったリンク先URLを入れるとボタンが有効になります。 -->
 <style>
-:root{color-scheme:light;--bg:#ffffff;--paper:#fff;--ink:#1a2a2e;--muted:#5b6b6e;--line:#dde6ea;--navy:#0f3b4d;--teal:#0e7c6b;--orange:#ff6b35;--yellow:#ffd23f;--soft:#f2f7f5;--soft2:#fff6ec}
+:root{color-scheme:light;--bg:#ffffff;--paper:#fff;--ink:#1a2a2e;--muted:#5b6b6e;--line:#dde6ea;--navy:#0f3b4d;--teal:#0e7c6b;--orange:#ff6b35;--yellow:#ffd23f;--soft:#f2f7f5;--soft2:#fff6ec;--radius:18px;--math:#2b6cb0;--eng:#dd6b20;--sci:#2f855a;--jpn:#b7791f;--soc:#3a7ca5;--g1:#e4572e;--g2:#2b8aef;--g3:#38a169}
 @media (prefers-color-scheme: dark){:root{color-scheme:dark;--bg:#0b181f;--paper:#13242e;--ink:#e9f2f3;--muted:#a5bcc3;--line:#2b454f;--navy:#8fd0e6;--teal:#35c3a5;--orange:#ff8a5c;--soft:#173039;--soft2:#33241a}}
 *{box-sizing:border-box}
 body{margin:0;background:var(--bg);color:var(--ink);font-family:"Hiragino Kaku Gothic ProN","Hiragino Sans","Yu Gothic UI","Yu Gothic",Meiryo,system-ui,sans-serif;line-height:1.7}
@@ -113,8 +113,29 @@ footer a{text-decoration:none}
 .calc-guide a{font-weight:800}
 @media(max-width:700px){.calc-pads{flex-direction:column}.calc-sci,.calc-main{width:100%}.calc-pads button{min-height:52px;font-size:16px}.calc-guide{grid-template-columns:1fr}.calc-shell{padding:12px}}
 @media print{.calc-pads,.calc-tools{display:none}}
+
+/* 土台:トップページ(index.html)と統一 */
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:"Hiragino Kaku Gothic ProN","Hiragino Sans","Yu Gothic UI","Yu Gothic",Meiryo,system-ui,sans-serif;line-height:1.7;overflow-x:clip;-webkit-tap-highlight-color:transparent}
+h1,h2,h3{font-family:"Hiragino Kaku Gothic ProN","Hiragino Sans","Yu Gothic UI","Yu Gothic",Meiryo,system-ui,sans-serif;line-height:1.3;margin:0}
+.topbar-in{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:10px 0;flex-wrap:nowrap}
+.logo{font-weight:900;font-size:18px;text-decoration:none;display:flex;gap:8px;align-items:center;font-family:"Hiragino Kaku Gothic ProN","Hiragino Sans","Yu Gothic UI","Yu Gothic",Meiryo,system-ui,sans-serif;flex:none;white-space:nowrap}
+.logo span{background:var(--navy);color:#fff;padding:4px 8px;border-radius:8px;font-size:13px;flex:none;white-space:nowrap}
+.nav{display:flex;gap:6px;flex-wrap:wrap}
+.nav a{text-decoration:none;font-weight:700;font-size:14px;padding:10px 12px;border-radius:999px;background:var(--paper);border:1px solid var(--line);min-height:40px;display:inline-flex;align-items:center}
+.section-head{margin-bottom:12px}
+.section-head h2{font-size:24px}
+.section-head p{margin:4px 0 0;color:var(--muted);font-size:14px}
+footer{padding:28px 0 40px;color:var(--muted);font-size:13px;border-top:1px solid var(--line);margin-top:20px}
+.card{background:var(--paper);border:2px solid var(--line);border-top:10px solid var(--teal);border-radius:var(--radius);padding:18px;display:flex;flex-direction:column;gap:8px;box-shadow:0 3px 0 rgba(15,59,77,.08);min-width:0;max-width:100%;height:100%;content-visibility:auto;contain-intrinsic-size:auto 340px}
+.card h3{font-size:18px}
+.card p{margin:0;color:var(--muted);font-size:14px;flex:1}
+.pill{font-size:12px;font-weight:800;padding:4px 8px;border-radius:999px;background:var(--soft);color:var(--teal)}
+.pill.orange{background:#ffe8dd;color:#9a3a12}
+.pill.gray{background:#eef1f1;color:#5b6b6e}
 </style>
 <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"WebApplication","name":"中学生プリント 無料電卓（関数電卓）","url":"https://takuhisa536-wq.github.io/print-site/assets/calculator.html","alternateName":["オンライン電卓","関数電卓","電卓"],"applicationCategory":"UtilitiesApplication","operatingSystem":"Any (Web browser)","browserRequirements":"JavaScript対応ブラウザ","inLanguage":"ja","isAccessibleForFree":true,"offers":{"@type":"Offer","price":"0","priceCurrency":"JPY"},"featureList":"四則計算,かっこ計算,平方根,累乗,三角関数,逆三角関数,対数,円周率,階乗,パーセント,消費税計算（税込・税抜）,メモリー機能,計算履歴,キーボード入力","description":"登録不要・無料のオンライン関数電卓。平方根・累乗・三角関数・対数・消費税計算に対応し、スマホでも使えます。中学生の学習プリントサイト「中学生プリント」の電卓専用ページです。"},{"@type":"FAQPage","mainEntity":[{"@type":"Question","name":"この電卓は無料ですか？","acceptedAnswer":{"@type":"Answer","text":"はい、完全無料です。会員登録もアプリのインストールも不要で、ブラウザですぐに使えます。"}},{"@type":"Question","name":"関数電卓として何が計算できますか？","acceptedAnswer":{"@type":"Answer","text":"平方根（√）、累乗（x²・x^y）、三角関数（sin・cos・tan）と逆三角関数、対数（ln・log）、円周率π、階乗、パーセント、消費税（税込・税抜）の計算ができます。DEG（度）とRAD（弧度法）の切り替えもできます。"}},{"@type":"Question","name":"スマホでも電卓は使えますか？","acceptedAnswer":{"@type":"Answer","text":"はい。スマホ・タブレット・パソコンで使えます。ボタンは大きめで押しやすく、計算履歴も残ります。履歴はページを開いている間だけ有効です。"}}]}]}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"トップ","item":"https://takuhisa536-wq.github.io/print-site/"},{"@type":"ListItem","position":2,"name":"オンライン関数電卓","item":"https://takuhisa536-wq.github.io/print-site/assets/calculator.html"}]}</script>
 </head>
 <body>
 <header class="topbar"><div class="wrap topbar-in">
@@ -122,6 +143,7 @@ footer a{text-decoration:none}
 <nav class="nav" aria-label="メニュー"><a href="../index.html#prints">プリント一覧</a><a href="calculator.html" aria-current="page">電卓</a><a href="../index.html#tests">単元確認テスト</a><a href="../index.html#exam">受験対策</a><a href="../index.html#eiken">英検対策</a><a href="../index.html#contact">お問い合わせ</a></nav>
 </div></header>
 <main class="wrap">
+<nav class="crumbs"><a href="../index.html">トップ</a> › オンライン関数電卓</nav>
 <p class="crumb"><a href="../index.html">中学生プリント トップ</a> ＞ 電卓</p>
 <div class="page-head"><h1>電卓｜無料オンライン電卓・関数電卓（登録不要）</h1><p>アプリのインストールも会員登録も不要で、スマホ・タブレット・パソコンですぐに使えます。ふつうの四則計算はもちろん、平方根（√）、累乗、三角関数（sin・cos・tan）、対数、円周率π、階乗、パーセント、消費税の計算までできる高性能な関数電卓です。宿題やプリントの検算、買い物の計算などに使ってください。計算履歴も残るので、続けて計算するときにも便利です。</p></div>
 
