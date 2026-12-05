@@ -7,12 +7,12 @@
 <meta http-equiv="Expires" content="0">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>ランダム問題10問｜学年・教科・単元を選んで挑戦｜中学生プリント</title>
-<meta name="description" content="中1・中2・中3の数学・英語・理科・国語・社会から、学年・教科・単元を選んで10問をランダム出題する無料ページです。自分の学年の範囲だけが出るので、中1に中3の問題は出ません。問題と選択肢の順番は毎回シャッフル、答え・解説・ヒントつきの3択クイズ形式です。">
+<meta name="description" content="中1・中2・中3の数学・英語・理科・国語・社会から、学年・教科・単元を選んで10問をランダム出題する無料ページです。自分の学年の範囲だけが出るので、中1に中3の問題は出ません。問題と選択肢の順番は毎回シャッフル、答え・解説・ヒントつきの4択クイズ形式です。">
 <link rel="canonical" href="https://takuhisa536-wq.github.io/print-site/assets/random.html">
 <meta property="og:type" content="website">
 <meta property="og:title" content="ランダム問題10問｜学年・教科・単元を選んで挑戦｜中学生プリント">
-<meta property="og:description" content="学年・教科・単元を選ぶと、その範囲から10問をランダムで出題します。答え・解説・ヒントつきの3択クイズ形式で、毎回ちがう問題に挑戦できます。">
-<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"中学生プリント（トップ）","item":"https://takuhisa536-wq.github.io/print-site/"},{"@type":"ListItem","position":2,"name":"ランダム問題","item":"https://takuhisa536-wq.github.io/print-site/assets/random.html"}]},{"@type":"WebPage","name":"ランダム問題10問｜学年・教科・単元を選んで挑戦｜中学生プリント","description":"中1・中2・中3の数学・英語・理科・国語・社会から、学年・教科・単元を選んで10問をランダム出題する無料ページです。問題と選択肢の順番は毎回シャッフル、答え・解説・ヒントつきの3択クイズ形式です。","inLanguage":"ja","isPartOf":{"@type":"WebSite","name":"中学生プリント","url":"https://takuhisa536-wq.github.io/print-site/"},"audience":{"@type":"EducationalAudience","educationalRole":"student"}}]}</script>
+<meta property="og:description" content="学年・教科・単元を選ぶと、その範囲から10問をランダムで出題します。答え・解説・ヒントつきの4択クイズ形式で、毎回ちがう問題に挑戦できます。">
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"中学生プリント（トップ）","item":"https://takuhisa536-wq.github.io/print-site/"},{"@type":"ListItem","position":2,"name":"ランダム問題","item":"https://takuhisa536-wq.github.io/print-site/assets/random.html"}]},{"@type":"WebPage","name":"ランダム問題10問｜学年・教科・単元を選んで挑戦｜中学生プリント","description":"中1・中2・中3の数学・英語・理科・国語・社会から、学年・教科・単元を選んで10問をランダム出題する無料ページです。問題と選択肢の順番は毎回シャッフル、答え・解説・ヒントつきの4択クイズ形式です。","inLanguage":"ja","isPartOf":{"@type":"WebSite","name":"中学生プリント","url":"https://takuhisa536-wq.github.io/print-site/"},"audience":{"@type":"EducationalAudience","educationalRole":"student"}}]}</script>
 <style>
 :root{--ok:#0e7c6b;--ng:#c0392b;--bg:#ffffff;--paper:#fff;--ink:#1a2a2e;--muted:#5b6b6e;--line:#dde6ea;--navy:#0f3b4d;--teal:#0e7c6b;--orange:#ff6b35;--yellow:#ffd23f;--soft:#f2f7f5;--soft2:#fff6ec;--radius:18px;--math:#2b6cb0;--eng:#dd6b20;--sci:#2f855a;--jpn:#b7791f;--soc:#3a7ca5;--g1:#e4572e;--g2:#2b8aef;--g3:#38a169}
 *{box-sizing:border-box}
@@ -97,6 +97,15 @@ footer{border-top:2px solid var(--line);margin-top:32px;padding:14px 16px;font-s
 .k-tile.correct{filter:brightness(1.12);outline:4px solid #fff;opacity:1}
 .k-tile.wrong{animation:kshake .4s;opacity:.75}
 @keyframes kshake{0%,100%{transform:translateX(0)}25%{transform:translateX(-6px)}75%{transform:translateX(6px)}}
+/* ○×問題：文の表示と、○と×の2つの大きなボタン */
+.k-oxstmt{margin-top:12px;background:#f3efff;border:2px solid #46178f;border-radius:12px;padding:14px;text-align:center}
+.k-oxstmt small{display:block;font-size:14px;font-weight:700;color:var(--muted);margin-bottom:4px}
+.k-oxtext{font-size:20px;font-weight:900;color:#46178f;word-break:break-word}
+.k-tile.ox{flex-direction:column;gap:2px;justify-content:center;min-height:110px;text-align:center}
+.k-tile.ox .ox-mark{font-size:46px;line-height:1.1}
+.k-tile.ox .ox-label{font-size:15px;font-weight:900}
+.k-tile.ox-o{background:#26890c}
+.k-tile.ox-x{background:#e21b3c}
 .k-banner{margin-top:14px;border-radius:12px;padding:14px;font-weight:900;font-size:19px;text-align:center;color:#fff;animation:kpop .35s cubic-bezier(.2,2.2,.4,1)}
 .k-banner.ok{background:#26890c}
 .k-banner.ng{background:#e21b3c}
@@ -206,6 +215,7 @@ footer{padding:28px 0 40px;color:var(--muted);font-size:13px;border-top:1px soli
         <option value="hard">むずかしい（応用）</option>
       </select>
     </div>
+    <p class="note">難易度「やさしい」では、約3分の1の問題が○×形式（文が正しいか間違っているかを答える問題）で出ます。</p>
     <div class="field">
       <label for="selTimer">制限時間（1問ごと）</label>
       <select id="selTimer">
@@ -219,7 +229,7 @@ footer{padding:28px 0 40px;color:var(--muted);font-size:13px;border-top:1px soli
     <button type="button" class="btn" id="startBtn" disabled>🎮 10問ランダムで始める</button>
     <p class="note" id="loadError" hidden>問題を読み込めませんでした。通信状態を確認して、ページを開き直してください。<a href="../index.html">トップに戻る</a></p>
   </div>
-  <p class="note">出題範囲は、通常プリント（1）〜（4）と単元確認テストの問題です。反復ドリルと英検の問題は含まれません。難易度はプリント番号で決まります（(1)がやさしい、(2)(3)がふつう、(4)がむずかしい。確認テストはふつうです）。学年で「受験対策」を選ぶと、入試ミニ模試の頻出問題（60問）から出します。</p>
+  <p class="note">出題範囲は、通常プリント（1）〜（4）と単元確認テストの問題です。数検・漢検・英検（単語・文法）の問題も含まれます。難易度はプリント番号で決まります（(1)がやさしい、(2)(3)がふつう、(4)がむずかしい。確認テストはふつうです）。学年で「受験対策」を選ぶと、入試ミニ模試の頻出問題（60問）から出します。</p>
   <!-- 忍者AdMax（ランダム問題・設定画面の下） -->
   <div class="admax-slot" data-admax="random-setup" role="complementary" aria-label="広告（忍者AdMax）">
   <span class="ad-label">広告</span>
@@ -341,8 +351,22 @@ return out;
 function shapeOf(v){
 var t=String(v);
 if(/^[+-]?\d+(\.\d+)?$/.test(t)) return 'num';
+/* 分数（25/2 など）は数値。√で始まる数（√3/3 など）も数値。係数つきの根号（3√2 など）も数値。 */
+if(/^[+-]?\d+\/\d+$/.test(t)) return 'num';
+if(/^√\d/.test(t)) return 'num';
+if(/^[+-]?\d+√\d/.test(t)) return 'num';
 var m=t.match(/^[+-]?\d+(\.\d+)?([^\d]*)$/);
-if(m&&m[2]) return 'numu:'+m[2].replace(/\s/g,'');
+if(m&&m[2]){
+var suf=m[2].replace(/\s/g,'');
+/* 数字で始まっても、語尾が長い文言なら数値ではなく文言として扱う。
+   例：「3組の辺がそれぞれ等しい」「2回（二度読む）」は文言（合同条件・
+   読み方の説明）で、数値のハズレ（19.6 m・6・7個など）は型違いになる。
+   短い単位（cm・Pa・個・回・時間など）は数値のまま。 */
+if(suf.length>5) return 'text';
+if(/[（）]/.test(suf)) return 'text';
+if(/[のはがをにへとでやも]/.test(suf)) return 'text';
+return 'numu:'+suf;
+}
 return 'text';
 }
 /* まちがいの選択肢の質：人物問題と英語の形問題だけ整える（それ以外は従来通り） */
@@ -375,6 +399,29 @@ return best;
 }
 /* 人物問題の最後の手段：教科書によく出る人物（同じ単元・同じ教科に人物が足りないときだけ使う） */
 var PERSON_FALLBACK=['徳川家康','徳川家光','徳川慶喜','徳川吉宗','織田信長','豊臣秀吉','武田信玄','上杉謙信','伊達政宗','明智光秀','真田幸村','源頼朝','源義経','足利尊氏','足利義満','聖徳太子','中大兄皇子','空海','最澄','紫式部','清少納言','藤原道長','平清盛','北条時宗','後醍醐天皇','明治天皇','昭和天皇','伊藤博文','大久保利通','木戸孝允','西郷隆盛','坂本龍馬','福沢諭吉','夏目漱石','森鴎外','芥川龍之介','樋口一葉','与謝野晶子','宮沢賢治','太宰治','川端康成','野口英世','北里柴三郎','平賀源内','杉田玄白','本居宣長','新井白石','松尾芭蕉','小林一茶','葛飾北斎','歌川広重','井原西鶴','近松門左衛門','千利休','ペリー','ハリス','リンカーン','ワシントン','ナポレオン','コロンブス','マゼラン','ガリレオ','ニュートン','ダーウィン','エジソン','キュリー夫人','アインシュタイン','ベートーベン','モーツァルト','ゴッホ','ピカソ','シェイクスピア','ヘレンケラー','ナイチンゲール','ガンジー','キング牧師','マンデラ'];
+/* isPersonName は「漢字2〜8字なら人名」と広く判定するため、地名・用語・
+   数値つきの語（太平洋・立方体・1時間・東経135度など）も人名と誤判定する。
+   その誤判定が buildChoices の人物限定の絞り込みを働かせ、人物でない答えに
+   人名しかハズレに使えなくなり、最後の手段が型違いのハズレを拾う原因になる。
+   ここでは「確実に人物」と言えるものだけを判定する：既知の人物一覧か、
+   人物を表す語尾（天皇・上皇・法皇・将軍・執権・皇子・女王）で終わるもの。 */
+function isKnownPerson(v){
+v=String(v).replace(/^\s+|\s+$/g,'');
+if(!v) return false;
+for(var i=0;i<PERSON_2KANJI.length;i++){ if(v===PERSON_2KANJI[i]) return true; }
+for(var j=0;j<PERSON_FALLBACK.length;j++){ if(v===PERSON_FALLBACK[j]) return true; }
+if(/(天皇|上皇|法皇|将軍|執権|皇子|女王)$/.test(v)) return true;
+return false;
+}
+/* 数値として同じ値かどうか（空白と小数の表記の違いを無視する）。
+   「6πcm」と「6π cm」、「2g」と「2.0g」は同じ値なので、ハズレに使えない。
+   「4πr²」と「4」は先頭の数字は同じだが単位（πr²）が違うので、同じ値ではない。 */
+function numEqualValue(a,b){
+function pn(s){ s=String(s).replace(/\s+/g,''); var m=s.match(/^([+-]?\d+(?:\.\d+)?)(.*)$/); if(!m) return null; return {n:parseFloat(m[1]),u:m[2]}; }
+var pa=pn(a), pb=pn(b);
+if(!pa||!pb) return false;
+return pa.n===pb.n && pa.u===pb.u;
+}
 
 function personChoices(item,answers,qi,q,rnd){
 if(!/将軍|天皇|人物|誰|名前/.test(q)) return null;
@@ -386,22 +433,22 @@ if(v==null) return;
 v=String(v).replace(/^\s+|\s+$/g,'');
 if(!v||v===correct||found.indexOf(v)>=0) return;
 if(v.length>=2&&(correct.indexOf(v)>=0||v.indexOf(correct)>=0||q.indexOf(v)>=0)) return;
-if(isPersonName(v)) found.push(v);
+if(isKnownPerson(v)) found.push(v);
 }
 var others=[];
 for(var i=0;i<answers.length;i++){ if(i!==qi) others.push(answers[i]); }
 others=shuffledArr(others,rnd);
-for(var j=0;j<others.length&&found.length<2;j++) addP(others[j]);
-if(found.length<2){
+for(var j=0;j<others.length&&found.length<3;j++) addP(others[j]);
+if(found.length<3){
 var pool=subjectPool(item.subject);
 var tries=0;
-while(found.length<2&&tries<400){ tries++; addP(pool[Math.floor(rnd()*pool.length)]); }
+while(found.length<3&&tries<400){ tries++; addP(pool[Math.floor(rnd()*pool.length)]); }
 }
-if(found.length<2){
+if(found.length<3){
 var fb=shuffledArr(PERSON_FALLBACK,rnd);
-for(var f=0;f<fb.length&&found.length<2;f++) addP(fb[f]);
+for(var f=0;f<fb.length&&found.length<3;f++) addP(fb[f]);
 }
-if(found.length<2) return null;
+if(found.length<3) return null;
 var choices=shuffledArr([correct].concat(found),rnd);
 return {choices:choices,correctIndex:choices.indexOf(correct)};
 }
@@ -428,6 +475,19 @@ for(var i=0;i<forms.length;i++){ if(forms[i]===cl) hit=true; }
 if(!hit) return null;
 var out=[];
 for(var j=0;j<forms.length;j++){ out.push(forms[j]===cl?correct:forms[j]); }
+/* 4択化：形のまちがいとしてあり得る4つ目を足す（正しい形ではないもの）。
+   more型（long形容詞）なら -er形、-er型（short／不規則）なら more＋原形が、学習者の典型的なまちがい。 */
+var base=m[1].toLowerCase();
+var cands=(forms[1].indexOf('more ')===0)?[base+'er',base+'est']:['more '+base,'most '+base];
+var fourth=null;
+for(var k=0;k<cands.length;k++){
+var cand=cands[k];
+var dup=false;
+for(var n=0;n<forms.length;n++){ if(forms[n]===cand) dup=true; }
+if(!dup&&cand!==cl){ fourth=cand; break; }
+}
+if(!fourth) return null;
+out.push(fourth);
 var choices=shuffledArr(out,rnd);
 return {choices:choices,correctIndex:choices.indexOf(correct)};
 }
@@ -442,7 +502,11 @@ var c=String(correct).replace(/^\s+|\s+$/g,'');
 var cShape=shapeOf(c);
 var cNum=cShape.indexOf('num')===0;
 var cYear=/^\d{3,4}年$/.test(c);
-var cPerson=isPersonName(c);
+/* 人物かどうかは、答えの形だけでは決めない。isPersonName は地名・用語・
+   数値つきの語も人名と誤判定するため、問題文が人物を問うもの（将軍・天皇・
+   人物・誰・名前）であることも条件にする。問題文が人物を問わないのに
+   人物限定の絞り込みが働くと、型違いのハズレが増える。 */
+var cPerson=isPersonName(c)&&/将軍|天皇|人物|誰|名前/.test(qq);
 var cSuffix=kindSuffix(c);
 var distract=[];
 function badPair(v){
@@ -461,6 +525,9 @@ if(!v||v===c) return;
 if(distract.indexOf(v)>=0) return;
 if(cShape==='text'&&v.length>Math.max(12,c.length*2)) return;
 if(badPair(v)) return;
+/* 数値として同じ値のものは、表記が違っても正解と区別できないので使わない
+   （例：「6πcm」と「6π cm」、「2g」と「2.0g」）。 */
+if(cNum&&numEqualValue(v,c)) return;
 distract.push(v);
 }
 var others=[];
@@ -469,57 +536,69 @@ others=shuffledArr(others,rnd);
 var pool=shuffledArr(subjectPool(item.subject),rnd);
 if(cYear||cNum){
 var nv=shuffledArr(numericVariants(c),rnd);
-for(var a=0;a<nv.length&&distract.length<2;a++) tryAdd(nv[a]);
+for(var a=0;a<nv.length&&distract.length<3;a++) tryAdd(nv[a]);
 }
-if(distract.length<2&&cPerson){
-for(var j=0;j<others.length&&distract.length<2;j++){ if(isPersonName(others[j])) tryAdd(others[j]); }
-for(var k=0;k<pool.length&&distract.length<2;k++){ if(isPersonName(pool[k])) tryAdd(pool[k]); }
+if(distract.length<3&&cPerson){
+for(var j=0;j<others.length&&distract.length<3;j++){ if(isKnownPerson(others[j])) tryAdd(others[j]); }
+for(var k=0;k<pool.length&&distract.length<3;k++){ if(isKnownPerson(pool[k])) tryAdd(pool[k]); }
 var fb=shuffledArr(PERSON_FALLBACK,rnd);
-for(var f=0;f<fb.length&&distract.length<2;f++) tryAdd(fb[f]);
+for(var f=0;f<fb.length&&distract.length<3;f++) tryAdd(fb[f]);
 }
-if(distract.length<2&&cSuffix){
-for(var s1=0;s1<others.length&&distract.length<2;s1++){ if(kindSuffix(others[s1])===cSuffix) tryAdd(others[s1]); }
-for(var s2=0;s2<pool.length&&distract.length<2;s2++){ if(kindSuffix(pool[s2])===cSuffix) tryAdd(pool[s2]); }
+if(distract.length<3&&cSuffix){
+/* 語尾が同じでも、数値と文言を混ぜない。「香川県」（地名・文言）と「8県」
+   （県の数・数値）は語尾が同じ「県」だが種類が違うので、ハズレに使えない。 */
+for(var s1=0;s1<others.length&&distract.length<3;s1++){ if(kindSuffix(others[s1])===cSuffix&&(shapeOf(others[s1]).indexOf('num')===0)===cNum) tryAdd(others[s1]); }
+for(var s2=0;s2<pool.length&&distract.length<3;s2++){ if(kindSuffix(pool[s2])===cSuffix&&(shapeOf(pool[s2]).indexOf('num')===0)===cNum) tryAdd(pool[s2]); }
 }
-if(distract.length<2){
-for(var t1=0;t1<others.length&&distract.length<2;t1++){
+if(distract.length<3){
+for(var t1=0;t1<others.length&&distract.length<3;t1++){
 var o1=others[t1];
 if(shapeOf(o1)!==cShape) continue;
 if(cShape==='text'&&o1.length>Math.max(12,c.length*2)) continue;
 tryAdd(o1);
 }
-for(var t2=0;t2<pool.length&&distract.length<2;t2++){
+for(var t2=0;t2<pool.length&&distract.length<3;t2++){
 var o2=pool[t2];
 if(shapeOf(o2)!==cShape) continue;
 if(cShape==='text'&&o2.length>Math.max(12,c.length*2)) continue;
 tryAdd(o2);
 }
 }
-if(distract.length<2){
-for(var u=0;u<pool.length&&distract.length<2;u++){
+if(distract.length<3){
+for(var u=0;u<pool.length&&distract.length<3;u++){
 var o3=pool[u];
 if(cShape==='text'&&o3.length>Math.max(12,c.length*2)) continue;
 if((shapeOf(o3).indexOf('num')===0)!==cNum) continue;
-if(cPerson&&!isPersonName(o3)) continue;
-if(!cPerson&&cShape==='text'&&isPersonName(o3)) continue;
+if(cPerson&&!isKnownPerson(o3)) continue;
+if(!cPerson&&cShape==='text'&&isKnownPerson(o3)) continue;
 tryAdd(o3);
 }
 }
-if(distract.length<2){
-for(var v=0;v<others.length&&distract.length<2;v++) tryAdd(others[v]);
+if(distract.length<3){
+for(var v=0;v<others.length&&distract.length<3;v++) tryAdd(others[v]);
 }
 var choices=shuffledArr([c].concat(distract),rnd);
 return {choices:choices,correctIndex:choices.indexOf(c)};
 }
-/* 数検3級の5問だけ、数検ページの作り込み済み選択肢を使う。
-   buildChoices の生成ダミーがこの5問では弱かった（x＝6 のダミーに 3√2 が混ざる等）ため、
-   SUKEN データの choices（数検ページの3択クイズと同じもの）をそのまま使う。
+/* 作り込み済み選択肢（数検5問・漢検60問・英検400問）は3択のまま使う。
+   4択化のため、作り込みの3つはそのまま残し、4つ目だけ buildChoices で作った
+   ハズレから、作り込みの3つに重ならないものを1つもらって追加する。
+   （数検ページの3択クイズと同じもの。buildChoices の生成ダミーがこの5問では
+   弱かった（x＝6 のダミーに 3√2 が混ざる等）ため、作り込みを使う。）
+   万が一3つとも重なったら、buildChoices の4択をそのまま使う。
    choices が無い問題は buildChoices のまま。安全のため、作り込み選択肢が
    3択・すべて異なる・答えを含む、のいずれかを満たさない場合は buildChoices に戻る。 */
 function buildChoicesFor(d,rnd){
 var ch=d.item&&d.item.choices?d.item.choices[d.qi]:null;
 if(ch&&ch.length===3&&ch.indexOf(d.answer)>=0&&ch[0]!==ch[1]&&ch[0]!==ch[2]&&ch[1]!==ch[2]){
-var choices=shuffledArr(ch.slice(),rnd);
+var bc=buildChoices(d.item,d.answers,d.qi,rnd);
+var fourth=null;
+for(var i=0;i<bc.choices.length;i++){
+var cand=bc.choices[i];
+if(cand!==d.answer&&ch.indexOf(cand)<0){ fourth=cand; break; }
+}
+if(!fourth) return bc;
+var choices=shuffledArr(ch.slice().concat([fourth]),rnd);
 return {choices:choices,correctIndex:choices.indexOf(d.answer)};
 }
 return buildChoices(d.item,d.answers,d.qi,rnd);
@@ -759,6 +838,42 @@ function refreshCount() {
   document.getElementById('startBtn').disabled = n < 1;
 }
 
+function assignOx(drawn, isEasy, rnd) {
+  /* 難易度「やさしい」のときだけ、約1/3の問題を○×形式にする。
+     0にも全部にもならないよう、件数を決めてからランダムに選ぶ。
+     ○×は文（答えの候補）を示して、○（正しい）か×（間違っている）かで答える。
+     ○の文は問題＋正解、×の文は問題＋ハズレ選択肢（4択のハズレから選ぶ）で作る。
+     ○と×が偏らないよう、oxCount>=2 のときは半分ずつにする。 */
+  if (!isEasy || drawn.length < 2) return;
+  var n = drawn.length;
+  var oxCount = Math.min(n - 1, Math.max(1, Math.round(n / 3)));
+  var idxs = [];
+  for (var i = 0; i < n; i++) idxs.push(i);
+  idxs = shuffledArr(idxs, rnd);
+  var flags = [];
+  if (oxCount === 1) { flags.push(rnd() < 0.5); }
+  else {
+    var nTrue = Math.ceil(oxCount / 2);
+    for (var f = 0; f < oxCount; f++) flags.push(f < nTrue);
+    flags = shuffledArr(flags, rnd);
+  }
+  for (var k = 0; k < oxCount; k++) {
+    var d = drawn[idxs[k]];
+    var isTrue = flags[k];
+    var proposed;
+    if (isTrue) { proposed = d.answer; }
+    else {
+      var wrongs = [];
+      for (var w = 0; w < d.choices.length; w++) { if (w !== d.correctIndex) wrongs.push(d.choices[w]); }
+      if (!wrongs.length) { proposed = d.answer; isTrue = true; }
+      else { proposed = wrongs[Math.floor(rnd() * wrongs.length)]; }
+    }
+    d.ox = { proposed: proposed, isTrue: isTrue };
+    d.choices = ["○", "×"];
+    d.correctIndex = isTrue ? 0 : 1;
+  }
+}
+
 function drawQuestions() {
   var pool = filteredPool();
   var rnd = makeRng((Date.now() % 2147483647) + Math.floor(Math.random() * 1000000) + 11);
@@ -768,7 +883,9 @@ function drawQuestions() {
     var bc = buildChoicesFor(d, rnd);
     d.choices = bc.choices; d.correctIndex = bc.correctIndex;
     d.hint = makeHint(d.item, d.qi, d.answer);
+    d.ox = null;
   });
+  assignOx(drawn, currentFilter().diff === 'easy', rnd);
   return drawn;
 }
 
@@ -786,12 +903,9 @@ function filterLabel() {
    ============================================================ */
 
 /* ▼▼▼ 全国ポイントランキング用 Firebase 設定 ▼▼▼
-   以前使っていた自分の Firebase プロジェクトの値を、ここに入れてください。
-   値がプレースホルダー（YOUR_〜）のままだと、ランキング登録は無効になり、
-   リザルト画面にその旨が表示されます（スコア表示やゲームはそのまま遊べます）。
-   ランキングは専用コレクション「random_ranking_v1」にだけ保存します。
-   他のデータ保存とはキー名・コレクション名を分けているので競合しません。 */
-var FIREBASE_CONFIG = {
+   ★★★ ここに入力して！ ★★★
+   Firebaseコンソール → プロジェクトの設定 →「Config」タブの短いほうのコードから、apiKey〜appIdの値だけをここの YOUR_〜 と入れ替えてください。
+   「npm install firebase」「import ...」の行と、「const firebaseConfig = {」の行は入れないでください（var FIREBASE_CONFIG = {
  // For Firebase JS SDK v7.20.0 and later, measurementId is optional
   apiKey: "AIzaSyDXd1Z0Puyoco3avf7Yw7mty-vYs4QbN7s",
   authDomain: "chugaku-print.firebaseapp.com",
@@ -927,15 +1041,35 @@ function showQuestion() {
   card.appendChild(hb); card.appendChild(hbox);
   stage.appendChild(card);
 
-  var grid = document.createElement("div"); grid.className = "k-choices"; grid.setAttribute("role", "group"); grid.setAttribute("aria-label", "選択肢");
-  d.choices.forEach(function (ct, ci) {
-    var b = document.createElement("button"); b.type = "button"; b.className = "k-tile t" + (ci % 4); b.id = "ktile-" + ci;
-    b.innerHTML = TILE_SHAPES[ci % 4];
-    var sp = document.createElement("span"); sp.textContent = ct; b.appendChild(sp);
-    b.onclick = function () { answerQuestion(ci, false); };
-    grid.appendChild(b);
-  });
-  stage.appendChild(grid);
+  var grid;
+  if (d.ox) {
+    /* ○×問題：文（答えの候補）を示して、○か×の2つの大きなボタンで答える */
+    var stmt = document.createElement("div"); stmt.className = "k-oxstmt";
+    var sm = document.createElement("small"); sm.textContent = "この文は正しい？";
+    var st = document.createElement("div"); st.className = "k-oxtext"; st.textContent = "答えは「" + d.ox.proposed + "」です";
+    stmt.appendChild(sm); stmt.appendChild(st);
+    stage.appendChild(stmt);
+    grid = document.createElement("div"); grid.className = "k-choices ox"; grid.setAttribute("role", "group"); grid.setAttribute("aria-label", "○×で答える");
+    [["○", "正しい", "ox-o", 0], ["×", "間違っている", "ox-x", 1]].forEach(function (ob) {
+      var b = document.createElement("button"); b.type = "button"; b.className = "k-tile ox " + ob[2]; b.id = "ktile-" + ob[3];
+      var mk = document.createElement("span"); mk.className = "ox-mark"; mk.textContent = ob[0];
+      var lb = document.createElement("span"); lb.className = "ox-label"; lb.textContent = ob[1];
+      b.appendChild(mk); b.appendChild(lb);
+      b.onclick = function () { answerQuestion(ob[3], false); };
+      grid.appendChild(b);
+    });
+    stage.appendChild(grid);
+  } else {
+    grid = document.createElement("div"); grid.className = "k-choices"; grid.setAttribute("role", "group"); grid.setAttribute("aria-label", "選択肢");
+    d.choices.forEach(function (ct, ci) {
+      var b = document.createElement("button"); b.type = "button"; b.className = "k-tile t" + (ci % 4); b.id = "ktile-" + ci;
+      b.innerHTML = TILE_SHAPES[ci % 4];
+      var sp = document.createElement("span"); sp.textContent = ct; b.appendChild(sp);
+      b.onclick = function () { answerQuestion(ci, false); };
+      grid.appendChild(b);
+    });
+    stage.appendChild(grid);
+  }
 
   var banner = document.createElement("div"); banner.className = "k-banner"; banner.id = "kBanner"; banner.hidden = true; stage.appendChild(banner);
   var exp = document.createElement("div"); exp.className = "k-expbox"; exp.id = "kExp"; exp.hidden = true; stage.appendChild(exp);
@@ -1001,6 +1135,11 @@ function answerQuestion(ci, timedOut) {
   banner.textContent = ok ? ("⭕ 正解！ +" + pts.toLocaleString() + "pt") : (timedOut ? "⏰ 時間切れ！ 正解は「" + d.answer + "」" : "❌ ざんねん！ 正解は「" + d.answer + "」");
   var exp = document.getElementById("kExp");
   exp.hidden = false; exp.innerHTML = "";
+  if (d.ox) {
+    var oxl = document.createElement("p"); oxl.className = "ansline";
+    oxl.textContent = "○×の文：答えは「" + d.ox.proposed + "」です → " + (d.ox.isTrue ? "正しい（○）" : "間違い（×）");
+    exp.appendChild(oxl);
+  }
   var al = document.createElement("p"); al.className = "ansline"; al.textContent = "答え：" + d.answer;
   var ex = document.createElement("div"); ex.className = "exp"; ex.textContent = d.exp || "（解説はありません）";
   exp.appendChild(al); exp.appendChild(ex);
@@ -1171,6 +1310,7 @@ function retryWrong() {
   if (!wrongs.length) return;
   var rnd = makeRng((Date.now() % 2147483647) + Math.floor(Math.random() * 1000000) + 29);
   wrongs.forEach(function (d) {
+    if (d.ox) { return; } /* ○×問題は同じ文・同じ○×で復習する */
     var bc = buildChoicesFor(d, rnd);
     d.choices = bc.choices; d.correctIndex = bc.correctIndex;
   });
