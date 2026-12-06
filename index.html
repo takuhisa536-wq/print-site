@@ -944,13 +944,14 @@ body.pp-off .card .pdf-preview{display:none!important}
 .pg-note ul{margin:6px 0 0;padding-left:20px}
 .pg-note li{font-size:14px;line-height:1.75;margin:3px 0}
 
-/* 説明文の折りたたみ：単元カード・プリントカードの説明文だけを閉じた状態にする */
-details.desc,details.up-desc{border:0;margin:2px 0 0;padding:0}
-details.desc summary,details.up-desc summary{cursor:pointer;font-weight:800;color:var(--teal);font-size:13px;list-style:none;display:block;min-height:0;padding:0}
-details.desc summary::-webkit-details-marker,details.up-desc summary::-webkit-details-marker{display:none}
-details.desc summary::after,details.up-desc summary::after{content:" \25be";color:var(--teal)}
-details.desc[open] summary::after,details.up-desc[open] summary::after{content:" \25b4"}
-details.desc p{margin:6px 0 0}
+/* （5）〜（20）の折りたたみ：単元カードの（5）〜（20）を1つのアコーディオンにまとめる（初期は閉じた状態） */
+details.up-more{border:1px solid var(--line);border-radius:12px;background:var(--soft);margin:10px 0 0;padding:0}
+details.up-more summary{cursor:pointer;font-weight:800;color:var(--navy);font-size:14px;list-style:none;display:block;min-height:44px;padding:12px 14px}
+details.up-more summary::-webkit-details-marker{display:none}
+details.up-more summary::after{content:" \25be";color:var(--teal)}
+details.up-more[open] summary::after{content:" \25b4"}
+details.up-more[open] summary{border-bottom:1px solid var(--line)}
+details.up-more .unit-grid2{padding:8px 12px 2px}
 </style>
 <script>/* ダークモードの初期値はオフ（明るい表示）。スイッチでオンにしたときだけ切り替わります。 */document.documentElement.setAttribute('data-theme','light');</script>
 <style>
@@ -2376,18 +2377,19 @@ var grp=g.items.slice().sort(function(a,b){return unitNum(a.unit)-unitNum(b.unit
 if(!grp.length)return;
 shownUnits++;
 var sc=SUBJCLS[g.subject]||"";
-var printParts='';
+var printParts='',moreParts='';
 grp.forEach(function(p,ix){
-printParts+='<div class="unit-part"><span class="up-side"><span class="up-num">'+(ix+1)+'</span><span class="up-cnt">'+(p.questions?p.questions.length:0)+'問</span></span><details class="up-desc"><summary>説明を見る</summary><p class="up-text">'+sentOf(p)+'</p></details></div>';
+var part='<div class="unit-part"><span class="up-side"><span class="up-num">'+(ix+1)+'</span><span class="up-cnt">'+(p.questions?p.questions.length:0)+'問</span></span><p class="up-text">'+sentOf(p)+'</p></div>';
+if(ix<4){printParts+=part;}else{moreParts+=part;}
 });
 var parts='';
 var testItem=null;
 if(typeof TESTS!=='undefined'){for(var ti=0;ti<TESTS.length;ti++){var tt=TESTS[ti]; if(tt.grade===g.grade&&tt.subject===g.subject&&String(tt.unit).replace(/\s*確認テスト\s*$/,'')===g.base){testItem=tt;break;}}}
-if(testItem){var ts=String(testItem.description||''); var tix=ts.indexOf('。'); var tFirst=tix>=0?ts.slice(0,tix+1):ts; parts+='<div class="unit-part"><span class="up-side"><span class="pill">確認テスト</span></span><details class="up-desc"><summary>説明を見る</summary><p class="up-text">'+tFirst+'</p></details></div>';}
+if(testItem){var ts=String(testItem.description||''); var tix=ts.indexOf('。'); var tFirst=tix>=0?ts.slice(0,tix+1):ts; parts+='<div class="unit-part"><span class="up-side"><span class="pill">確認テスト</span></span><p class="up-text">'+tFirst+'</p></div>';}
 if(g.repeats.length){var rq=0; g.repeats.forEach(function(r){rq+=(r.questions?r.questions.length:0);}); parts+='<div class="unit-part"><span class="up-side"><span class="pill orange">反復ドリル</span></span><p class="up-text">数字を変えた類題です。全'+g.repeats.length+'枚・合計'+rq+'問あります。</p></div>';}
 var route='#/unit/'+g.grade+'/'+encodeURIComponent(g.subject)+'/'+encodeURIComponent(g.base);
 var d=document.createElement('article'); d.className='card s-'+sc+' unit-dir-card';
-d.innerHTML='<div style="display:flex;gap:6px;flex-wrap:wrap"><span class="pill">中学'+g.grade+'年</span><span class="pill '+sc+'">'+g.subject+'</span><span class="pill">プリント'+grp.length+'枚＋確認テスト</span>'+(g.repeats.length?'<span class="pill orange">反復ドリル'+g.repeats.length+'枚</span>':'')+'</div><h3>中'+g.grade+g.subject+'｜'+g.base+'</h3><div class="unit-parts"><div class="unit-grid2">'+printParts+'</div>'+parts+'</div>';
+d.innerHTML='<div style="display:flex;gap:6px;flex-wrap:wrap"><span class="pill">中学'+g.grade+'年</span><span class="pill '+sc+'">'+g.subject+'</span><span class="pill">プリント'+grp.length+'枚＋確認テスト</span>'+(g.repeats.length?'<span class="pill orange">反復ドリル'+g.repeats.length+'枚</span>':'')+'</div><h3>中'+g.grade+g.subject+'｜'+g.base+'</h3><div class="unit-parts"><div class="unit-grid2">'+printParts+'</div>'+(moreParts?'<details class="up-more"><summary>（5）〜（'+grp.length+'）をもっと見る</summary><div class="unit-grid2">'+moreParts+'</div></details>':'')+parts+'</div>';
 var row=document.createElement('div'); row.className='card-btns';
 var a=document.createElement('a'); a.className='view'; a.textContent='単元ページを開く'; a.href='assets/units/'+encodeURIComponent(unitFileName(g));
 row.appendChild(a); d.appendChild(row); list.appendChild(d);
@@ -2445,7 +2447,7 @@ var list=document.getElementById('testList'); if(!list) return; list.innerHTML="
 TESTS.filter(function(p){return (curTGrade==="all"||p.grade==curTGrade)&&(curTSubj==="all"||p.subject===curTSubj)}).forEach(function(p){
 var sc=SUBJCLS[p.subject]||"";
 var d=document.createElement('article'); d.className='card s-'+sc;
-d.innerHTML='<div style="display:flex;gap:6px;flex-wrap:wrap"><span class="pill">中学'+p.grade+'年</span><span class="pill '+sc+'">'+p.subject+'</span><span class="pill orange">単元確認テスト</span></div><h3>'+p.title+'</h3><p>'+p.level+'</p><details class="desc"><summary>説明を見る</summary><p>'+p.description+'</p></details>';
+d.innerHTML='<div style="display:flex;gap:6px;flex-wrap:wrap"><span class="pill">中学'+p.grade+'年</span><span class="pill '+sc+'">'+p.subject+'</span><span class="pill orange">単元確認テスト</span></div><h3>'+p.title+'</h3><p>'+p.level+'<br>'+p.description+'</p>';
 var row=document.createElement('div'); row.className='card-btns';
 var b=document.createElement('button'); b.className='view'; b.textContent="テストを開く"; b.onclick=function(){showDetail(p)}; row.appendChild(b);
 var a=document.createElement('a'); a.className='pdf'; a.href='assets/pdf/test-'+p.id+'.pdf'; a.setAttribute('download',''); a.innerHTML='<span class="tag">PDF</span>ダウンロード'; row.appendChild(a);
@@ -2913,7 +2915,7 @@ var d=document.createElement('article'); d.className='card s-'+sc;
 var pills=(p.kind==='eiken')
 ?'<span class="pill">英検対策</span><span class="pill eng">英検'+p.eikenLevel+'</span><span class="pill">'+p.eikenField+'</span><span class="pill">'+p.unit+'</span>'
 :'<span class="pill">中学'+p.grade+'年</span><span class="pill '+sc+'">'+p.subject+'</span><span class="pill">'+p.unit+'</span>'+(p.kind==='test'?'<span class="pill orange">単元確認テスト</span>':'');
-d.innerHTML='<div style="display:flex;gap:6px;flex-wrap:wrap">'+pills+'<span class="pill '+diffPillClass(dd)+'">難易度：'+diffLabel(dd)+'</span><span class="pill orange">'+p.status+'</span></div><h3>'+p.title+'</h3><p>'+p.level+'</p><details class="desc"><summary>説明を見る</summary><p>'+p.description+'</p></details>';
+d.innerHTML='<div style="display:flex;gap:6px;flex-wrap:wrap">'+pills+'<span class="pill '+diffPillClass(dd)+'">難易度：'+diffLabel(dd)+'</span><span class="pill orange">'+p.status+'</span></div><h3>'+p.title+'</h3><p>'+p.level+'<br>'+p.description+'</p>';
 var row=document.createElement('div'); row.className='card-btns';
 if(p.status==='公開中'){
 var b=document.createElement('button'); b.type='button'; b.className='view'; b.textContent='ブラウザで見る'; b.onclick=function(){gotoDetail(p);}; row.appendChild(b);
