@@ -343,9 +343,13 @@ var dec=(m[1].split('.')[1]||'').length;
 var plus=m[1].charAt(0)==='+';
 function fmt(v){ var s=dec>0? v.toFixed(dec) : String(Math.round(v)); if(plus&&v>0) s='+'+s; return s+suffix; }
 var out=[];
-var deltas=[1,-1,2,-2,10,-10,3,-3];
+/* 年はマイナスにしない（「-1867年」はあり得ない年になるため）。
+   刻みを増やしてダミーの種類を増やす（年：±1・2・3・5・10・20・50、
+   それ以外：±1・2・3・5・10・20）。 */
+var isYear=(suffix==='年');
+var deltas=isYear?[1,-1,2,-2,3,-3,5,-5,10,-10,20,-20,50,-50]:[1,-1,2,-2,10,-10,3,-3,5,-5,20,-20];
 for(var i=0;i<deltas.length;i++){ var sv=fmt(num+deltas[i]); if(sv!==String(c)&&out.indexOf(sv)<0) out.push(sv); }
-if(num!==0){ var s2=fmt(-num); if(s2!==String(c)&&out.indexOf(s2)<0) out.push(s2); }
+if(num!==0&&!isYear){ var s2=fmt(-num); if(s2!==String(c)&&out.indexOf(s2)<0) out.push(s2); }
 return out;
 }
 function shapeOf(v){
@@ -387,7 +391,7 @@ if(!/[一-龥]{2,}/.test(v)&&!/[ぁ-ん]{2,}/.test(v)) return false;
 return true;
 }
 /* ダミー選択肢の種類：正解と同じ種類（語尾）でそろえるための一覧 */
-var KIND_SUFFIXES=['戦争','戦い','条約','条例','法律','憲法','制度','改革','事件','動乱','革命','運動','文化','時代','幕府','政府','内閣','議会','政党','同盟','軍隊','学校','寺院','神社','城','都市','産業','貿易','外交','宗教','仏教','芸術','文学','様式','会議','法令','官職','王朝','朝廷','領地','市場','徴兵','律令','班田','荘園','守護','地頭','御家','執権','連署','評定','侍所','政所','管領','租税','財政','金融','貨幣','度量衡','改新','新法','勅令','宣言','協定','県','市','町','村','区','都','道','府','国','地方','地域','川','山','山脈','湖','湾','岬','砂漠','草原','高原','海','島','半島','平野','盆地','気候','将軍','天皇','上皇','法皇','大名','武将','学者','作家','画家'];
+var KIND_SUFFIXES=['戦争','戦い','条約','条例','法律','憲法','制度','改革','事件','動乱','革命','運動','文化','時代','幕府','政府','内閣','議会','政党','同盟','軍隊','学校','寺院','神社','城','都市','産業','貿易','外交','宗教','仏教','芸術','文学','様式','会議','法令','官職','王朝','朝廷','領地','市場','徴兵','律令','班田','荘園','守護','地頭','御家','執権','連署','評定','侍所','政所','管領','租税','財政','金融','貨幣','度量衡','改新','新法','勅令','宣言','協定','法度','式目','信仰','法','令','制','県','市','町','村','区','都','道','府','国','地方','地域','川','山','山脈','湖','湾','岬','砂漠','草原','高原','海','島','半島','平野','盆地','気候','将軍','天皇','上皇','法皇','大名','武将','学者','作家','画家'];
 function kindSuffix(v){
 v=String(v);
 var best='';
@@ -397,8 +401,32 @@ if(v.length>s.length&&v.slice(-s.length)===s&&s.length>best.length) best=s;
 }
 return best;
 }
+/* 種類グループ：語尾を「政策・出来事・地名・組織・文化・経済・人物」に分ける。
+   語尾が完全一致しなくても、同じグループの語をハズレに使えるようにする
+   （例：正解「班田収授法」（政策）には他の政策名、「関門海峡」には他の地名）。
+   完全一致（kindSuffix）→同じグループ→同じ形、の順に探す。 */
+var KIND_GROUPS={
+policy:['条約','条例','法律','憲法','制度','改革','法令','宣言','協定','同盟','勅令','新法','改新','律令','法度','式目','法','令','制'],
+event:['戦争','戦い','事件','動乱','革命','運動'],
+place:['県','市','町','村','区','都','道','府','国','地方','地域','川','山','山脈','湖','湾','岬','砂漠','草原','高原','海','島','半島','平野','盆地','気候'],
+org:['幕府','政府','内閣','議会','政党','軍隊','学校','寺院','神社','城','都市','王朝','朝廷','官職','領地','市場'],
+culture:['文化','時代','宗教','仏教','芸術','文学','様式','信仰','会議'],
+econ:['産業','貿易','外交','租税','財政','金融','貨幣','度量衡','徴兵','守護','地頭','御家','執権','連署','評定','侍所','政所','管領','荘園','班田'],
+person:['将軍','天皇','上皇','法皇','大名','武将','学者','作家','画家']
+};
+function kindGroup(v){
+var s=kindSuffix(v);
+if(!s) return '';
+for(var g in KIND_GROUPS){ if(KIND_GROUPS[g].indexOf(s)>=0) return g; }
+return '';
+}
 /* 人物問題の最後の手段：教科書によく出る人物（同じ単元・同じ教科に人物が足りないときだけ使う） */
 var PERSON_FALLBACK=['徳川家康','徳川家光','徳川慶喜','徳川吉宗','織田信長','豊臣秀吉','武田信玄','上杉謙信','伊達政宗','明智光秀','真田幸村','源頼朝','源義経','足利尊氏','足利義満','聖徳太子','中大兄皇子','空海','最澄','紫式部','清少納言','藤原道長','平清盛','北条時宗','後醍醐天皇','明治天皇','昭和天皇','伊藤博文','大久保利通','木戸孝允','西郷隆盛','坂本龍馬','福沢諭吉','夏目漱石','森鴎外','芥川龍之介','樋口一葉','与謝野晶子','宮沢賢治','太宰治','川端康成','野口英世','北里柴三郎','平賀源内','杉田玄白','本居宣長','新井白石','松尾芭蕉','小林一茶','葛飾北斎','歌川広重','井原西鶴','近松門左衛門','千利休','ペリー','ハリス','リンカーン','ワシントン','ナポレオン','コロンブス','マゼラン','ガリレオ','ニュートン','ダーウィン','エジソン','キュリー夫人','アインシュタイン','ベートーベン','モーツァルト','ゴッホ','ピカソ','シェイクスピア','ヘレンケラー','ナイチンゲール','ガンジー','キング牧師','マンデラ'];
+/* 政策・法令系の最後の手段：同じ種類のハズレがプールに足りないときだけ使う。
+   教科書によく出る法律・条約・制度・しくみを集めたもの。 */
+var POLICY_FALLBACK=['大化の改新','大宝律令','班田収授法','墾田永年私財法','御成敗式目','武家諸法度','日米和親条約','日米修好通商条約','下関条約','ポーツマス条約','日英同盟','大日本帝国憲法','日本国憲法','教育基本法','地方自治法','民法','商法','刑法','治安維持法','普通選挙法','五箇条の御誓文','版籍奉還','廃藩置県','学制','徴兵令','地租改正','参勤交代','三権分立','国民主権','平和主義','基本的人権の尊重','国会','内閣','裁判所','衆議院','参議院','地方議会','選挙制度'];
+/* 地名系の最後の手段：同じ種類のハズレがプールに足りないときだけ使う。都道府県の一覧。 */
+var PLACE_FALLBACK=['北海道','青森県','岩手県','宮城県','秋田県','山形県','福島県','茨城県','栃木県','群馬県','埼玉県','千葉県','東京都','神奈川県','新潟県','富山県','石川県','福井県','山梨県','長野県','岐阜県','静岡県','愛知県','三重県','滋賀県','京都府','大阪府','兵庫県','奈良県','和歌山県','鳥取県','島根県','岡山県','広島県','山口県','徳島県','香川県','愛媛県','高知県','福岡県','佐賀県','長崎県','熊本県','大分県','宮崎県','鹿児島県','沖縄県'];
 /* isPersonName は「漢字2〜8字なら人名」と広く判定するため、地名・用語・
    数値つきの語（太平洋・立方体・1時間・東経135度など）も人名と誤判定する。
    その誤判定が buildChoices の人物限定の絞り込みを働かせ、人物でない答えに
@@ -412,6 +440,32 @@ for(var i=0;i<PERSON_2KANJI.length;i++){ if(v===PERSON_2KANJI[i]) return true; }
 for(var j=0;j<PERSON_FALLBACK.length;j++){ if(v===PERSON_FALLBACK[j]) return true; }
 if(/(天皇|上皇|法皇|将軍|執権|皇子|女王)$/.test(v)) return true;
 return false;
+}
+/* データ駆動の人物集合：問題データそのものから「人物の答え」を集める。
+   isKnownPerson（既知の一覧＋語尾）だけでは拾えない人物
+   （足利義政・定朝・雪舟・卑弥呼など）も、人物を問う問題の答えになっていれば
+   人物として扱う。問題文のパターンは「誰・人物・何氏・その人」だけにする。
+   「名前」を入れると作品名（みだれ髪）や地名（沖ノ鳥島）を人物と誤判定するため。 */
+var PERSON_SET=null;
+function personSet(){
+if(PERSON_SET) return PERSON_SET;
+PERSON_SET={};
+var all=PRINTS.concat(TESTS).concat(SUKEN).concat(KANKEN).concat(EIKEN);
+for(var i=0;i<all.length;i++){
+var it=all[i];
+var ans=parseAnswers(it.answers,it.questions.length);
+for(var j=0;j<it.questions.length;j++){
+var q=it.questions[j]||'', a=ans[j]||'';
+if(!a) continue;
+if(isKnownPerson(a)) PERSON_SET[a]=1;
+else if(/誰|人物|何氏|その人/.test(q)&&isPersonName(a)) PERSON_SET[a]=1;
+}
+}
+for(var f=0;f<PERSON_FALLBACK.length;f++) PERSON_SET[PERSON_FALLBACK[f]]=1;
+return PERSON_SET;
+}
+function isPersonAnswer(v){
+return !!personSet()[String(v).replace(/^\s+|\s+$/g,'')];
 }
 /* 数値として同じ値かどうか（空白と小数の表記の違いを無視する）。
    「6πcm」と「6π cm」、「2g」と「2.0g」は同じ値なので、ハズレに使えない。
@@ -433,7 +487,7 @@ if(v==null) return;
 v=String(v).replace(/^\s+|\s+$/g,'');
 if(!v||v===correct||found.indexOf(v)>=0) return;
 if(v.length>=2&&(correct.indexOf(v)>=0||v.indexOf(correct)>=0||q.indexOf(v)>=0)) return;
-if(isKnownPerson(v)) found.push(v);
+if(isPersonAnswer(v)) found.push(v);
 }
 var others=[];
 for(var i=0;i<answers.length;i++){ if(i!==qi) others.push(answers[i]); }
@@ -506,8 +560,9 @@ var cYear=/^\d{3,4}年$/.test(c);
    数値つきの語も人名と誤判定するため、問題文が人物を問うもの（将軍・天皇・
    人物・誰・名前）であることも条件にする。問題文が人物を問わないのに
    人物限定の絞り込みが働くと、型違いのハズレが増える。 */
-var cPerson=isPersonName(c)&&/将軍|天皇|人物|誰|名前/.test(qq);
+var cPerson=(isPersonAnswer(c)||isPersonName(c))&&/将軍|天皇|人物|誰|名前|何氏|その人/.test(qq);
 var cSuffix=kindSuffix(c);
+var cGroup=kindGroup(c);
 var distract=[];
 function badPair(v){
 if(!v||v===c) return true;
@@ -528,6 +583,12 @@ if(badPair(v)) return;
 /* 数値として同じ値のものは、表記が違っても正解と区別できないので使わない
    （例：「6πcm」と「6π cm」、「2g」と「2.0g」）。 */
 if(cNum&&numEqualValue(v,c)) return;
+/* 種類の壁：人物の答えには人物のハズレだけ、人物でない答えには人物でない
+   ハズレだけを使う。どのフォールバック経路でもこの壁を越えない。
+   （政策の問題に人物名が入るバグ、人物問題に政策名が入るバグの修正。
+   「征夷大将軍」のような職名も人物側に寄せるため、ここでは広めに弾く。） */
+if(cPerson&&!isPersonAnswer(v)) return;
+if(!cPerson&&isPersonAnswer(v)) return;
 distract.push(v);
 }
 var others=[];
@@ -539,8 +600,8 @@ var nv=shuffledArr(numericVariants(c),rnd);
 for(var a=0;a<nv.length&&distract.length<3;a++) tryAdd(nv[a]);
 }
 if(distract.length<3&&cPerson){
-for(var j=0;j<others.length&&distract.length<3;j++){ if(isKnownPerson(others[j])) tryAdd(others[j]); }
-for(var k=0;k<pool.length&&distract.length<3;k++){ if(isKnownPerson(pool[k])) tryAdd(pool[k]); }
+for(var j=0;j<others.length&&distract.length<3;j++){ if(isPersonAnswer(others[j])) tryAdd(others[j]); }
+for(var k=0;k<pool.length&&distract.length<3;k++){ if(isPersonAnswer(pool[k])) tryAdd(pool[k]); }
 var fb=shuffledArr(PERSON_FALLBACK,rnd);
 for(var f=0;f<fb.length&&distract.length<3;f++) tryAdd(fb[f]);
 }
@@ -549,6 +610,22 @@ if(distract.length<3&&cSuffix){
    （県の数・数値）は語尾が同じ「県」だが種類が違うので、ハズレに使えない。 */
 for(var s1=0;s1<others.length&&distract.length<3;s1++){ if(kindSuffix(others[s1])===cSuffix&&(shapeOf(others[s1]).indexOf('num')===0)===cNum) tryAdd(others[s1]); }
 for(var s2=0;s2<pool.length&&distract.length<3;s2++){ if(kindSuffix(pool[s2])===cSuffix&&(shapeOf(pool[s2]).indexOf('num')===0)===cNum) tryAdd(pool[s2]); }
+}
+if(distract.length<3&&cGroup){
+/* 語尾が完全一致しなくても、同じグループ（政策・出来事・地名など）なら使う。
+   数値と文言は混ぜない。 */
+for(var g1=0;g1<others.length&&distract.length<3;g1++){ if(kindGroup(others[g1])===cGroup&&(shapeOf(others[g1]).indexOf('num')===0)===cNum) tryAdd(others[g1]); }
+for(var g2=0;g2<pool.length&&distract.length<3;g2++){ if(kindGroup(pool[g2])===cGroup&&(shapeOf(pool[g2]).indexOf('num')===0)===cNum) tryAdd(pool[g2]); }
+}
+if(distract.length<3&&cGroup==='policy'){
+/* 政策系の最後の手段：プールに同じ種類が足りないときは一覧から補う。 */
+var pf=shuffledArr(POLICY_FALLBACK,rnd);
+for(var p1=0;p1<pf.length&&distract.length<3;p1++) tryAdd(pf[p1]);
+}
+if(distract.length<3&&cGroup==='place'){
+/* 地名系の最後の手段：プールに同じ種類が足りないときは都道府県から補う。 */
+var pl=shuffledArr(PLACE_FALLBACK,rnd);
+for(var p2=0;p2<pl.length&&distract.length<3;p2++) tryAdd(pl[p2]);
 }
 if(distract.length<3){
 for(var t1=0;t1<others.length&&distract.length<3;t1++){
@@ -569,13 +646,18 @@ for(var u=0;u<pool.length&&distract.length<3;u++){
 var o3=pool[u];
 if(cShape==='text'&&o3.length>Math.max(12,c.length*2)) continue;
 if((shapeOf(o3).indexOf('num')===0)!==cNum) continue;
-if(cPerson&&!isKnownPerson(o3)) continue;
-if(!cPerson&&cShape==='text'&&isKnownPerson(o3)) continue;
+if(cPerson&&!isPersonAnswer(o3)) continue;
+if(!cPerson&&cShape==='text'&&isPersonAnswer(o3)) continue;
 tryAdd(o3);
 }
 }
 if(distract.length<3){
 for(var v=0;v<others.length&&distract.length<3;v++) tryAdd(others[v]);
+}
+if(distract.length<3&&cPerson){
+/* 人物問題の最後の安全網：4択が4つそろわないより、人物一覧から補う。 */
+var fb2=shuffledArr(PERSON_FALLBACK,rnd);
+for(var f2=0;f2<fb2.length&&distract.length<3;f2++) tryAdd(fb2[f2]);
 }
 var choices=shuffledArr([c].concat(distract),rnd);
 return {choices:choices,correctIndex:choices.indexOf(c)};
