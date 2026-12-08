@@ -1,5 +1,5 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<!-- 中学生プリント sitemap.xml（単元ページ独立ファイル化・2026-12-08更新（フランス革命の単元ページ・数検4級・数検5級のページを追加、トップ・検定・受験対策ページの最終更新日を2026-12-07に更新））
+<!-- 中学生プリント sitemap.xml（単元ページ独立ファイル化・2026-12-08更新（フランス革命の単元ページ・数検4級・数検5級のページを追加、トップ・検定・受験対策ページの最終更新日を2026-12-07に更新、小学生プリント基礎ページ（/elementary/）を追加））
      使い方：このファイルをリポジトリのルート（一番上の階層）に sitemap.xml という名前で置いて、
      Google Search Console で送信してください。各単元は assets/units/ と assets/eiken/ の独立したHTMLファイルです。 -->
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
@@ -786,6 +786,12 @@
   <url>
     <loc>https://takuhisa536-wq.github.io/print-site/assets/suuken-5.html</loc>
     <lastmod>2026-12-07</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.9</priority>
+  </url>
+  <url>
+    <loc>https://takuhisa536-wq.github.io/print-site/elementary/</loc>
+    <lastmod>2026-12-08</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.9</priority>
   </url>
