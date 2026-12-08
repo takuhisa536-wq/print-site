@@ -662,26 +662,37 @@ for(var f2=0;f2<fb2.length&&distract.length<3;f2++) tryAdd(fb2[f2]);
 var choices=shuffledArr([c].concat(distract),rnd);
 return {choices:choices,correctIndex:choices.indexOf(c)};
 }
-/* 作り込み済み選択肢（数検5問・漢検60問・英検400問）は3択のまま使う。
-   4択化のため、作り込みの3つはそのまま残し、4つ目だけ buildChoices で作った
-   ハズレから、作り込みの3つに重ならないものを1つもらって追加する。
-   （数検ページの3択クイズと同じもの。buildChoices の生成ダミーがこの5問では
-   弱かった（x＝6 のダミーに 3√2 が混ざる等）ため、作り込みを使う。）
-   万が一3つとも重なったら、buildChoices の4択をそのまま使う。
-   choices が無い問題は buildChoices のまま。安全のため、作り込み選択肢が
-   3択・すべて異なる・答えを含む、のいずれかを満たさない場合は buildChoices に戻る。 */
+/* 作り込み済み選択肢（全5,205問）は新形式：choices[qi] = [ダミー1, ダミー2, ダミー3]
+   （答えは含まない）。正解＋作り込み3ダミーをシャッフルして4択にする。
+   作り込みが 3つ・すべて異なる・答えと違う、のいずれかを満たさない場合は
+   buildChoices に戻る。旧形式（答えを含む3要素）の作り込みが残っている場合は、
+   従来どおり4つ目を buildChoices からもらって4択化する。 */
 function buildChoicesFor(d,rnd){
 var ch=d.item&&d.item.choices?d.item.choices[d.qi]:null;
-if(ch&&ch.length===3&&ch.indexOf(d.answer)>=0&&ch[0]!==ch[1]&&ch[0]!==ch[2]&&ch[1]!==ch[2]){
+if(ch&&ch.length===3){
+var ans=String(d.answer).replace(/^\s+|\s+$/g,'');
+var ds=[];
+var ok=true;
+for(var i=0;i<3;i++){
+var v=ch[i]==null?'':String(ch[i]).replace(/^\s+|\s+$/g,'');
+if(!v||v===ans||ds.indexOf(v)>=0){ ok=false; break; }
+ds.push(v);
+}
+if(ok){
+var choices=shuffledArr([d.answer].concat(ds),rnd);
+return {choices:choices,correctIndex:choices.indexOf(d.answer)};
+}
+if(ch.indexOf(d.answer)>=0&&ch[0]!==ch[1]&&ch[0]!==ch[2]&&ch[1]!==ch[2]){
 var bc=buildChoices(d.item,d.answers,d.qi,rnd);
 var fourth=null;
-for(var i=0;i<bc.choices.length;i++){
-var cand=bc.choices[i];
+for(var j=0;j<bc.choices.length;j++){
+var cand=bc.choices[j];
 if(cand!==d.answer&&ch.indexOf(cand)<0){ fourth=cand; break; }
 }
 if(!fourth) return bc;
-var choices=shuffledArr(ch.slice().concat([fourth]),rnd);
-return {choices:choices,correctIndex:choices.indexOf(d.answer)};
+var choices2=shuffledArr(ch.slice().concat([fourth]),rnd);
+return {choices:choices2,correctIndex:choices2.indexOf(d.answer)};
+}
 }
 return buildChoices(d.item,d.answers,d.qi,rnd);
 }
