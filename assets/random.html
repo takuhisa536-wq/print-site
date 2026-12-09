@@ -66,57 +66,56 @@ footer{border-top:2px solid var(--line);margin-top:32px;padding:14px 16px;font-s
 .admax-slot *{position:static!important;float:none!important}
 .admax-slot iframe,.admax-slot img,.admax-slot a,.admax-slot div{max-width:100%}
 @media print{.admax-slot{display:none!important}}
-/* ===== ランダム問題専用：カフート風ゲーム画面（このページだけに適用。通常クイズ・他ページには影響しません） ===== */
-.kgame{background:#46178f;border-radius:18px;padding:16px 14px 20px;color:#fff;margin:0 0 16px;box-shadow:0 10px 28px rgba(70,23,143,.35)}
+/* ===== ランダム問題専用：ゲーム画面（このページだけに適用。通常クイズ・他ページには影響しません） ===== */
+.kgame{background:#0f3b4d;border-radius:18px;padding:16px 14px 20px;color:#fff;margin:0 0 16px;box-shadow:0 10px 28px rgba(15,59,77,.35)}
 .k-hud{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
 .k-qcount{font-weight:900;font-size:15px;background:rgba(255,255,255,.16);border-radius:999px;padding:4px 12px}
-.k-score{font-weight:900;font-size:17px;background:#ffd23f;color:#46178f;border-radius:999px;padding:4px 14px;margin-left:auto}
+.k-score{font-weight:900;font-size:17px;background:#ffd23f;color:#0f3b4d;border-radius:999px;padding:4px 14px;margin-left:auto}
 .k-iconbtn{border:2px solid rgba(255,255,255,.65);background:rgba(255,255,255,.12);color:#fff;font-weight:800;font-size:13px;border-radius:999px;padding:6px 12px;cursor:pointer;font-family:inherit;min-height:40px}
 .k-iconbtn:active{transform:scale(.97)}
-.k-combo{display:inline-block;margin-top:10px;background:#e21b3c;color:#fff;font-weight:900;font-size:16px;border-radius:999px;padding:6px 16px;box-shadow:0 4px 0 rgba(0,0,0,.25)}
+.k-combo{display:inline-block;margin-top:10px;background:#ff6b35;color:#fff;font-weight:900;font-size:16px;border-radius:999px;padding:6px 16px;box-shadow:0 4px 0 rgba(0,0,0,.25)}
 .k-combo.pop{animation:kpop .45s cubic-bezier(.2,2.2,.4,1)}
 @keyframes kpop{0%{transform:scale(.4);opacity:0}100%{transform:scale(1);opacity:1}}
 .k-timewrap{height:14px;background:rgba(255,255,255,.25);border-radius:999px;overflow:hidden;margin-top:12px}
-.k-timebar{height:100%;width:100%;background:#26890c;border-radius:999px;transition:width .1s linear,background-color .3s}
+.k-timebar{height:100%;width:100%;background:#0e7c6b;border-radius:999px;transition:width .1s linear,background-color .3s}
 .k-meta{margin:10px 0 0}
 .k-meta .pill{background:rgba(255,255,255,.16);border-color:rgba(255,255,255,.3);color:#fff}
-.k-meta .pill.orange{background:#ffd23f;border-color:#ffd23f;color:#46178f}
+.k-meta .pill.orange{background:#ffd23f;border-color:#ffd23f;color:#0f3b4d}
 .k-qcard{background:#fff;color:var(--ink);border-radius:14px;padding:20px 16px;margin-top:12px;text-align:center}
 .k-qcard.flash-ok{animation:kflashok .5s}
 .k-qcard.flash-ng{animation:kflashng .5s}
-@keyframes kflashok{0%{box-shadow:0 0 0 0 rgba(38,137,12,.9)}100%{box-shadow:0 0 0 22px rgba(38,137,12,0)}}
-@keyframes kflashng{0%{box-shadow:0 0 0 0 rgba(226,27,60,.9)}100%{box-shadow:0 0 0 22px rgba(226,27,60,0)}}
+@keyframes kflashok{0%{box-shadow:0 0 0 0 rgba(14,124,107,.9)}100%{box-shadow:0 0 0 22px rgba(14,124,107,0)}}
+@keyframes kflashng{0%{box-shadow:0 0 0 0 rgba(192,57,43,.9)}100%{box-shadow:0 0 0 22px rgba(192,57,43,0)}}
 .k-qtext{font-size:21px;font-weight:900;line-height:1.6;margin:10px 0 4px;white-space:pre-line;color:var(--navy)}
 .k-src .pill{background:var(--soft)}
 .k-choices{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:14px}
 .k-tile{display:flex;align-items:center;gap:10px;min-height:78px;border:0;border-radius:12px;color:#fff;font-weight:900;font-size:17px;line-height:1.45;padding:12px 14px;cursor:pointer;font-family:inherit;text-align:left;box-shadow:0 5px 0 rgba(0,0,0,.28);transition:transform .06s,opacity .2s,filter .2s;word-break:break-word}
-.k-tile svg{width:26px;height:26px;flex:0 0 26px}
 .k-tile:active{transform:scale(.97)}
-.k-tile.t0{background:#e21b3c}.k-tile.t1{background:#1368ce}.k-tile.t2{background:#d89e00}.k-tile.t3{background:#26890c}
+.k-tile.t0{background:#ff6b35}.k-tile.t1{background:#0e7c6b}.k-tile.t2{background:#ffd23f;color:#0f3b4d}.k-tile.t3{background:#0f3b4d}
 .k-tile.dim{opacity:.38}
 .k-tile.correct{filter:brightness(1.12);outline:4px solid #fff;opacity:1}
 .k-tile.wrong{animation:kshake .4s;opacity:.75}
 @keyframes kshake{0%,100%{transform:translateX(0)}25%{transform:translateX(-6px)}75%{transform:translateX(6px)}}
 /* ○×問題：文の表示と、○と×の2つの大きなボタン */
-.k-oxstmt{margin-top:12px;background:#f3efff;border:2px solid #46178f;border-radius:12px;padding:14px;text-align:center}
+.k-oxstmt{margin-top:12px;background:#f2f7f5;border:2px solid #0f3b4d;border-radius:12px;padding:14px;text-align:center}
 .k-oxstmt small{display:block;font-size:14px;font-weight:700;color:var(--muted);margin-bottom:4px}
-.k-oxtext{font-size:20px;font-weight:900;color:#46178f;word-break:break-word}
+.k-oxtext{font-size:20px;font-weight:900;color:#0f3b4d;word-break:break-word}
 .k-tile.ox{flex-direction:column;gap:2px;justify-content:center;min-height:110px;text-align:center}
 .k-tile.ox .ox-mark{font-size:46px;line-height:1.1}
 .k-tile.ox .ox-label{font-size:15px;font-weight:900}
-.k-tile.ox-o{background:#26890c}
-.k-tile.ox-x{background:#e21b3c}
+.k-tile.ox-o{background:#0e7c6b}
+.k-tile.ox-x{background:#c0392b}
 .k-banner{margin-top:14px;border-radius:12px;padding:14px;font-weight:900;font-size:19px;text-align:center;color:#fff;animation:kpop .35s cubic-bezier(.2,2.2,.4,1)}
-.k-banner.ok{background:#26890c}
-.k-banner.ng{background:#e21b3c}
+.k-banner.ok{background:#0e7c6b}
+.k-banner.ng{background:#c0392b}
 .k-expbox{margin-top:12px;text-align:left;background:var(--soft);color:var(--ink);border-radius:12px;padding:12px 14px;font-size:15px}
 .k-expbox .ansline{font-weight:900;margin:0 0 6px}
 .k-expbox .exp{white-space:pre-line}
 .k-next{width:100%;margin-top:14px;min-height:58px;border:0;border-radius:12px;background:#ff6b35;color:#fff;font-weight:900;font-size:19px;cursor:pointer;font-family:inherit;box-shadow:0 5px 0 rgba(0,0,0,.25)}
 .k-next:active{transform:scale(.97)}
-.k-result{position:relative;overflow:hidden;border:3px solid #46178f;border-radius:18px;padding:26px 16px 20px;background:linear-gradient(180deg,#f3efff,#fff);text-align:center;margin:18px 0}
-.k-rankbadge{width:96px;height:96px;margin:0 auto;border-radius:50%;background:#46178f;color:#ffd23f;font-size:52px;font-weight:900;display:flex;align-items:center;justify-content:center;box-shadow:0 8px 0 rgba(70,23,143,.25)}
-.k-ranktitle{font-size:24px;font-weight:900;color:#46178f;margin-top:10px}
+.k-result{position:relative;overflow:hidden;border:3px solid #0f3b4d;border-radius:18px;padding:26px 16px 20px;background:linear-gradient(180deg,#f2f7f5,#fff);text-align:center;margin:18px 0}
+.k-rankbadge{width:96px;height:96px;margin:0 auto;border-radius:50%;background:#0f3b4d;color:#ffd23f;font-size:52px;font-weight:900;display:flex;align-items:center;justify-content:center;box-shadow:0 8px 0 rgba(15,59,77,.25)}
+.k-ranktitle{font-size:24px;font-weight:900;color:#0f3b4d;margin-top:10px}
 .k-result .score{font-size:34px;font-weight:900;color:var(--navy);margin-top:4px}
 .k-confetti{position:absolute;inset:0;pointer-events:none;overflow:hidden}
 .k-confetti i{position:absolute;top:-18px;width:10px;height:16px;border-radius:2px;animation:kfall linear forwards}
@@ -124,26 +123,26 @@ footer{border-top:2px solid var(--line);margin-top:32px;padding:14px 16px;font-s
 .k-podium{display:flex;align-items:flex-end;justify-content:center;gap:10px;margin:20px 0 4px}
 .k-podium .pod{flex:1;max-width:150px;border-radius:10px 10px 0 0;color:#fff;font-weight:900;padding:10px 6px;font-size:13px;line-height:1.5;word-break:break-word}
 .k-podium .pod small{display:block;font-size:15px}
-.k-podium .p1{background:#d89e00;height:118px}
+.k-podium .p1{background:#b7791f;height:118px}
 .k-podium .p2{background:#8a9ba5;height:88px}
 .k-podium .p3{background:#b0763a;height:68px}
 .k-rankreg{margin:18px 0 0;border-top:2px dashed var(--line);padding-top:14px}
-.k-rankreg-title{font-weight:900;color:#46178f;font-size:17px;margin:0 0 4px}
+.k-rankreg-title{font-weight:900;color:#0f3b4d;font-size:17px;margin:0 0 4px}
 .k-names{display:flex;gap:8px;flex-wrap:wrap;justify-content:center;margin:10px 0}
 .k-name{border:2px solid var(--line);background:#fff;border-radius:999px;padding:9px 14px;font-weight:800;font-size:14px;cursor:pointer;font-family:inherit;color:var(--ink);min-height:44px}
-.k-name.sel{border-color:#46178f;background:#46178f;color:#fff}
-.k-ranking{margin:18px 0 0;text-align:left;background:#fff;border:2px solid #46178f;border-radius:14px;padding:14px 16px}
-.k-ranking h3{margin:0 0 8px;color:#46178f;font-size:17px;text-align:center}
+.k-name.sel{border-color:#0f3b4d;background:#0f3b4d;color:#fff}
+.k-ranking{margin:18px 0 0;text-align:left;background:#fff;border:2px solid #0f3b4d;border-radius:14px;padding:14px 16px}
+.k-ranking h3{margin:0 0 8px;color:#0f3b4d;font-size:17px;text-align:center}
 .k-ranking ol{margin:0;padding-left:26px}
 .k-ranking li{padding:5px 0;border-bottom:1px dashed var(--line);font-weight:700}
 .k-ranking li:last-child{border-bottom:0}
-.k-ranking .pts{float:right;font-weight:900;color:#46178f}
-.k-myrank{font-weight:900;color:#e21b3c;text-align:center;margin:10px 0 0;font-size:16px}
+.k-ranking .pts{float:right;font-weight:900;color:#0f3b4d}
+.k-myrank{font-weight:900;color:#ff6b35;text-align:center;margin:10px 0 0;font-size:16px}
 .k-share{display:flex;gap:8px;flex-wrap:wrap;justify-content:center;margin:16px 0 0}
 .k-share a,.k-share button{display:inline-flex;align-items:center;min-height:46px;border-radius:10px;padding:10px 16px;font-weight:900;font-size:14px;text-decoration:none;cursor:pointer;font-family:inherit;border:0}
 .k-share .sx{background:#000;color:#fff}
 .k-share .sl{background:#06c755;color:#fff}
-.k-share .si{background:#1368ce;color:#fff}
+.k-share .si{background:#0e7c6b;color:#fff}
 @media (max-width:520px){.k-qtext{font-size:19px}.k-tile{font-size:16px;min-height:76px}.k-score{margin-left:0}}
 @media (prefers-reduced-motion: reduce){.k-combo.pop,.k-banner,.k-qcard.flash-ok,.k-qcard.flash-ng,.k-tile.wrong{animation:none}.k-confetti{display:none}}
 
@@ -991,7 +990,7 @@ function filterLabel() {
 }
 
 /* ============================================================
-   ランダム問題専用：カフート風ゲームエンジン
+   ランダム問題専用：ゲームエンジン
    （通常の選択式クイズ・5分ドリル・暗記カードとは無関係です）
    ============================================================ */
 
@@ -1108,12 +1107,6 @@ function updateComboBadge() {
 }
 function stopQuestionTimer() { if (game && game.timerId) { clearInterval(game.timerId); game.timerId = null; } }
 
-var TILE_SHAPES = [
-  '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4 L22 20 L2 20 Z" fill="#fff"/></svg>',
-  '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2 L22 12 L12 22 L2 12 Z" fill="#fff"/></svg>',
-  '<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9" fill="#fff"/></svg>',
-  '<svg viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="4" width="16" height="16" fill="#fff"/></svg>'
-];
 
 function showQuestion() {
   var d = game.drawn[game.idx];
@@ -1156,7 +1149,6 @@ function showQuestion() {
     grid = document.createElement("div"); grid.className = "k-choices"; grid.setAttribute("role", "group"); grid.setAttribute("aria-label", "選択肢");
     d.choices.forEach(function (ct, ci) {
       var b = document.createElement("button"); b.type = "button"; b.className = "k-tile t" + (ci % 4); b.id = "ktile-" + ci;
-      b.innerHTML = TILE_SHAPES[ci % 4];
       var sp = document.createElement("span"); sp.textContent = ct; b.appendChild(sp);
       b.onclick = function () { answerQuestion(ci, false); };
       grid.appendChild(b);
@@ -1177,12 +1169,12 @@ function showQuestion() {
   game.duration = secs * 1000;
   game.qStart = performance.now();
   if (secs > 0) {
-    wrap.hidden = false; bar.style.width = "100%"; bar.style.backgroundColor = "#26890c";
+    wrap.hidden = false; bar.style.width = "100%"; bar.style.backgroundColor = "#0e7c6b";
     game.timerId = setInterval(function () {
       var remain = Math.max(0, game.duration - (performance.now() - game.qStart));
       var ratio = game.duration ? remain / game.duration : 0;
       bar.style.width = (ratio * 100) + "%";
-      bar.style.backgroundColor = ratio > 0.5 ? "#26890c" : (ratio > 0.25 ? "#d89e00" : "#e21b3c");
+      bar.style.backgroundColor = ratio > 0.5 ? "#0e7c6b" : (ratio > 0.25 ? "#ffd23f" : "#c0392b");
       if (remain <= 0) answerQuestion(-1, true);
     }, 100);
   } else { wrap.hidden = true; }
@@ -1252,7 +1244,7 @@ function rankOf(score, correct, total) {
 function spawnConfetti() {
   if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
   var box = document.getElementById("kConfetti"); box.innerHTML = "";
-  var colors = ["#e21b3c", "#1368ce", "#d89e00", "#26890c", "#46178f", "#ff6b35"];
+  var colors = ["#ff6b35", "#0e7c6b", "#ffd23f", "#0f3b4d", "#c0392b"];
   for (var i = 0; i < 60; i++) {
     var p = document.createElement("i");
     p.style.left = Math.random() * 100 + "%";
@@ -1384,9 +1376,9 @@ function saveResultImage() {
   var rk = rankOf(game.score, correct, total);
   var cv = document.createElement("canvas"); cv.width = 1200; cv.height = 630;
   var c = cv.getContext("2d");
-  c.fillStyle = "#46178f"; c.fillRect(0, 0, 1200, 630);
+  c.fillStyle = "#0f3b4d"; c.fillRect(0, 0, 1200, 630);
   c.fillStyle = "#ffd23f"; c.beginPath(); c.arc(600, 190, 95, 0, Math.PI * 2); c.fill();
-  c.fillStyle = "#46178f"; c.font = "900 110px sans-serif"; c.textAlign = "center"; c.fillText(rk.grade, 600, 232);
+  c.fillStyle = "#0f3b4d"; c.font = "900 110px sans-serif"; c.textAlign = "center"; c.fillText(rk.grade, 600, 232);
   c.fillStyle = "#ffffff"; c.font = "900 54px sans-serif"; c.fillText(rk.title, 600, 360);
   c.font = "900 84px sans-serif"; c.fillText(game.score.toLocaleString() + " pt", 600, 470);
   c.font = "700 36px sans-serif"; c.fillText("ランダム問題 " + total + "問中 " + correct + "問正解｜中学生プリント", 600, 550);
