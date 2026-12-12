@@ -28,7 +28,7 @@
 <link rel="icon" type="image/png" sizes="192x192" href="icon-192.png">
 <link rel="apple-touch-icon" sizes="180x180" href="apple-touch-icon.png">
 <link rel="canonical" href="https://takuhisa536-wq.github.io/print-site/assets/calculator.html">
-<!-- 広告の設定（電卓専用ページ）：忍者AdMaxの枠が3か所あります（1上部／2中部／3下部）。上部と下部には当面、トップページと同じ枠のタグを入れています。電卓ページ用に新しい枠を発行したら、各枠の中身をそのタグに差し替えてください。Amazonリンクはこのページ下部の CALC_AMAZON_LINKS に、Amazonアソシエイトで作ったリンク先URLを入れるとボタンが有効になります。 -->
+<!-- 広告の設定（電卓専用ページ）：忍者AdMaxの枠が3か所あります（1上部／2中部／3下部）。上部と下部には当面、トップページと同じ枠のタグを入れています。電卓ページ用に新しい枠を発行したら、各枠の中身をそのタグに差し替えてください。-->
 <style>
 :root{color-scheme:light;--bg:#ffffff;--paper:#fff;--ink:#1a2a2e;--muted:#5b6b6e;--line:#dde6ea;--navy:#0f3b4d;--teal:#0e7c6b;--orange:#ff6b35;--yellow:#ffd23f;--soft:#f2f7f5;--soft2:#fff6ec;--radius:18px;--math:#2b6cb0;--eng:#dd6b20;--sci:#2f855a;--jpn:#b7791f;--soc:#3a7ca5;--g1:#e4572e;--g2:#2b8aef;--g3:#38a169}
 @media (prefers-color-scheme: dark){:root{color-scheme:dark;--bg:#0b181f;--paper:#13242e;--ink:#e9f2f3;--muted:#a5bcc3;--line:#2b454f;--navy:#8fd0e6;--teal:#35c3a5;--orange:#ff8a5c;--soft:#173039;--soft2:#33241a}}
@@ -59,15 +59,6 @@ button{font:inherit;cursor:pointer;min-height:44px}
 @media (prefers-color-scheme: dark){.admax-slot{border-color:#2b454f}}
 .admax-slot .ad-label{display:block;font-size:11px;font-weight:800;letter-spacing:.1em;color:var(--muted)}
 .admax-slot .ad-placeholder{margin:2px 0 0;font-size:12px;color:var(--muted)}
-.amazon-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-top:14px}
-@media(max-width:800px){.amazon-grid{grid-template-columns:1fr}}
-.amazon-box{background:var(--paper);border:1px solid var(--line);border-radius:16px;padding:16px;display:flex;flex-direction:column;gap:8px}
-.amazon-box h3{font-size:15px;margin:0;color:var(--navy)}
-.amazon-box p{margin:0;font-size:14px;color:var(--muted);flex:1}
-.amazon-btn{display:inline-flex;align-items:center;justify-content:center;min-height:44px;padding:10px 14px;border-radius:12px;background:var(--orange);color:#fff;font-weight:900;text-decoration:none;font-size:14px;border:2px solid var(--orange)}
-.amazon-btn.is-disabled{background:#eef1f1;color:var(--muted);border-color:var(--line);opacity:.8}
-@media (prefers-color-scheme: dark){.amazon-btn.is-disabled{background:#22363f}}
-.amazon-note{font-size:12px;color:var(--muted);margin:10px 0 0}
 .cta-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-top:14px}
 @media(max-width:800px){.cta-grid{grid-template-columns:1fr}}
 .cta-card{background:var(--soft);border:1px solid var(--line);border-radius:16px;padding:16px;text-decoration:none;display:block}
@@ -76,7 +67,7 @@ button{font:inherit;cursor:pointer;min-height:44px}
 footer{border-top:1px solid var(--line);margin-top:40px;padding:22px 0 calc(32px + env(safe-area-inset-bottom));font-size:13px;color:var(--muted)}
 footer nav{display:flex;gap:6px 16px;flex-wrap:wrap;margin-bottom:10px;font-weight:700}
 footer a{text-decoration:none}
-@media print{.admax-slot,.amazon-grid,.cta-grid,.topbar{display:none!important}}
+@media print{.admax-slot,.cta-grid,.topbar{display:none!important}}
 
 /* ===== 電卓（専用セクション） ===== */
 .calc-shell{background:var(--paper);border:2px solid var(--line);border-radius:20px;padding:16px;max-width:860px}
@@ -260,20 +251,14 @@ footer{padding:28px 0 40px;color:var(--muted);font-size:13px;border-top:1px soli
 </div>
 </section>
 
-<!-- 忍者AdMax（電卓ページ・中部）：電卓ページ用に新しい枠を発行したら、下の案内文と入れ替えてタグをそのまま貼ってください -->
-<div class="admax-slot" data-admax="calc-middle" role="complementary" aria-label="広告（忍者AdMax）">
+<!-- 忍者AdMax（電卓ページ・中部）：専用枠「電卓中部切り替え」 -->
+<div class="admax-slot" data-admax="calculator-middle" role="complementary" aria-label="広告（忍者AdMax）">
 <span class="ad-label">広告</span>
-<p class="ad-placeholder">広告枠（電卓ページ・中部）：忍者AdMaxで電卓ページ用の枠を発行して、タグをここに貼ってください。</p>
+<!-- admax -->
+<script src="https://adm.shinobi.jp/o/bce5c898cd22eeade1ded32fb0097138"></script>
+<!-- admax -->
 </div>
 
-<section class="section" id="amazon-calc"><div class="section-head"><h2>電卓と合わせてそろえたい学習グッズ｜Amazon</h2><p>オンライン電卓は検算に便利ですが、学校の授業や自宅学習用に本物の関数電卓が1台あると、電池切れやネット環境を気にせず使えます。このページのリンクはAmazonアソシエイト・リンクです（リンク経由で購入されると、サイト運営の助けになります）。</p></div>
-<div class="amazon-grid">
-<div class="amazon-box"><h3>関数電卓</h3><p>平方根・累乗・三角関数・分数計算ができる関数電卓。高校の数学でもそのまま使えるタイプがおすすめです。</p><a class="amazon-btn is-disabled" id="calcAmzCalc" href="#">Amazonで見る</a></div>
-<div class="amazon-box"><h3>電卓ケース・文房具</h3><p>電卓をカバンの中で守るケースや、計算用紙・ノートなどの文房具をまとめてそろえられます。</p><a class="amazon-btn is-disabled" id="calcAmzGoods" href="#">Amazonで見る</a></div>
-<div class="amazon-box"><h3>計算ドリル・参考書</h3><p>電卓で検算しながら解く計算ドリルや、中学数学の参考書。プリントと合わせて使うと練習量が増やせます。</p><a class="amazon-btn is-disabled" id="calcAmzBook" href="#">Amazonで見る</a></div>
-</div>
-<p class="amazon-note" id="calcAmazonStatus">準備中：Amazonアソシエイトのリンクを設定すると、「Amazonで見る」ボタンが有効になります。設定はページ下部のスクリプト内の CALC_AMAZON_LINKS にリンク先URLを入れるだけです。</p>
-</section>
 
 <section class="section" id="to-prints"><div class="section-head"><h2>計算の練習はプリントで｜中学生プリント</h2><p>電卓で検算したら、同じ単元のプリントで手を動かして練習しましょう。全694テーマ・10913問と単元確認テスト740問が無料で使えます。</p></div>
 <div class="cta-grid">
@@ -625,22 +610,6 @@ document.addEventListener('keydown', function(ev){
 render();
 })();
 
-</script>
-<script>
-/* ===== 電卓ページのAmazonリンク（アソシエイトのリンク先URLを入れるとボタンが有効になります） ===== */
-var CALC_AMAZON_LINKS = { calculator: "", goods: "", book: ""};
-(function(){
-var pairs=[["calcAmzCalc",CALC_AMAZON_LINKS.calculator],["calcAmzGoods",CALC_AMAZON_LINKS.goods],["calcAmzBook",CALC_AMAZON_LINKS.book]];
-var any=false;
-pairs.forEach(function(p){
-var el=document.getElementById(p[0]); if(!el) return;
-var url=(p[1]||"").trim();
-if(url){ el.href=url; el.target="_blank"; el.rel="noopener sponsored"; el.classList.remove("is-disabled"); any=true;}
-else{ el.addEventListener("click", function(e){ e.preventDefault(); var st=document.getElementById("calcAmazonStatus"); if(st){ st.scrollIntoView({behavior:"smooth",block:"center"});}});}
-});
-var status=document.getElementById("calcAmazonStatus");
-if(status&&any){ status.textContent="リンク先はAmazonのページです。価格や在庫はリンク先で確認してください。";}
-})();
 </script>
 </body>
 </html>
