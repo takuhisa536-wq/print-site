@@ -1152,8 +1152,10 @@ rt{font-size:.5em}
 <div class="gnav-card g3"><a class="gnav-title" href="#f"><span>相続・事業承継</span><span class="gnav-go">プリントを見る →</span></a><p class="gnav-note">20枚・200問</p></div>
 </div></section>
 
-<section class="section" id="print-search"><div class="section-head"><h2>プリントを探す</h2><p>FP3級とITパスポートのプリント240枚を、キーワードで探せます。資格名・分野名・問題の言葉で絞り込めます。</p></div>
+<section class="section" id="print-search"><div class="section-head"><h2>プリントを探す</h2><p>FP3級とITパスポートのプリント240枚を、キーワードと絞り込みボタンで探せます。資格名・分野名・問題の言葉で絞り込めます。</p></div>
 <input type="search" class="search-input" id="kwSearch" placeholder="キーワードで探す" aria-label="キーワードで探す">
+<div class="filters" id="certFilters" role="group" aria-label="資格で絞り込む"><button type="button" data-cert="all">全部</button><button type="button" class="on" data-cert="FP3級">FP3級</button><button type="button" data-cert="ITパスポート">ITパスポート</button></div>
+<div class="filters" id="fieldFilters" role="group" aria-label="分野で絞り込む"><button type="button" class="on" data-field="all">分野：全部</button><button type="button" data-field="ライフプランニングと資金計画">ライフプランニングと資金計画</button><button type="button" data-field="リスク管理">リスク管理</button><button type="button" data-field="金融資産運用">金融資産運用</button><button type="button" data-field="タックスプランニング">タックスプランニング</button><button type="button" data-field="不動産">不動産</button><button type="button" data-field="相続・事業承継">相続・事業承継</button><button type="button" data-field="ストラテジ①（企業活動・法務・経営戦略）">ストラテジ①</button><button type="button" data-field="ストラテジ②（技術戦略・ビジネスインダストリ・システム戦略）">ストラテジ②</button><button type="button" data-field="マネジメント①（開発技術・プロジェクトマネジメント）">マネジメント①</button><button type="button" data-field="マネジメント②（サービスマネジメント）">マネジメント②</button><button type="button" data-field="テクノロジ①（基礎理論・コンピュータシステム）">テクノロジ①</button><button type="button" data-field="テクノロジ②（データベース・ネットワーク・セキュリティ）">テクノロジ②</button></div>
 <p class="note" id="searchCount" aria-live="polite"></p>
 <div class="cards" id="searchResults"></div>
 </section>
@@ -1366,20 +1368,45 @@ rt{font-size:.5em}
   function norm(t){ return (t||'').normalize('NFKC').toLowerCase(); }
   DATA.forEach(function(d){ d._s = norm(d.cert + ' ' + d.field + ' ' + d.title + ' ' + d.kw); });
   function esc(t){ return t.replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;'); }
+  /* 絞り込みボタン（中学部の学年・教科フィルターと同じ作り） */
+  var curCert = 'all';
+  var curField = 'all';
+  var FIELD_CERT = {};
+  DATA.forEach(function(d){ FIELD_CERT[d.field] = d.cert; });
+  function syncButtons(id, attr, val){
+    document.querySelectorAll('#' + id + ' button').forEach(function(b){
+      b.classList.toggle('on', b.getAttribute(attr) === val);
+    });
+  }
+  function buttonLabel(id, attr, val){
+    var b = document.querySelector('#' + id + ' button[' + attr + '="' + val + '"]');
+    return b ? b.textContent : val;
+  }
+  /* 初期選択はページごとにHTML側で class="on" を付けたボタンから読み取る */
+  var initCert = document.querySelector('#certFilters button.on');
+  if(initCert) curCert = initCert.getAttribute('data-cert');
+  var initField = document.querySelector('#fieldFilters button.on');
+  if(initField) curField = initField.getAttribute('data-field');
   function render(){
     var q = norm(inp.value.trim());
-    if(!q){
-      box.innerHTML = '';
-      if(count) count.textContent = 'キーワードを入れると、FP3級とITパスポートのプリント240枚から探せます（例：年金、セキュリティ）。';
-      return;
-    }
-    var terms = q.split(/\s+/).filter(Boolean);
+    var terms = q ? q.split(/\s+/).filter(Boolean) : [];
     var hits = DATA.filter(function(d){
+      if(curCert !== 'all' && d.cert !== curCert) return false;
+      if(curField !== 'all' && d.field !== curField) return false;
       return terms.every(function(t){ return d._s.indexOf(t) !== -1; });
     });
-    if(count) count.textContent = hits.length
-      ? ('「' + inp.value.trim() + '」の検索結果：' + hits.length + '枚' + (hits.length > 30 ? '（最初の30枚を表示しています）' : ''))
-      : ('「' + inp.value.trim() + '」に合うプリントは見つかりませんでした。言葉を短くするか、別の言葉で探してみてください。');
+    if(count){
+      if(!hits.length){
+        count.textContent = '条件に合うプリントは見つかりませんでした。キーワードを短くするか、絞り込みを変えてみてください。';
+      }else{
+        var cond = [];
+        if(curCert !== 'all') cond.push(curCert);
+        if(curField !== 'all') cond.push(buttonLabel('fieldFilters', 'data-field', curField));
+        var label = q ? ('「' + inp.value.trim() + '」の検索結果')
+                      : (cond.length ? (cond.join('・') + 'のプリント') : '全プリント');
+        count.textContent = label + '：' + hits.length + '枚' + (hits.length > 30 ? '（最初の30枚を表示しています）' : '');
+      }
+    }
     box.innerHTML = hits.slice(0, 30).map(function(d){
       return '<article class="card"><div style="display:flex;gap:6px;flex-wrap:wrap">'
         + '<span class="pill">' + esc(d.cert) + '</span>'
@@ -1388,6 +1415,30 @@ rt{font-size:.5em}
         + '<div class="card-btns"><a class="view" href="' + d.page + '#' + d.anchor + '">プリントを見る</a></div></article>';
     }).join('');
   }
+  document.querySelectorAll('#certFilters button').forEach(function(b){
+    b.onclick = function(){
+      curCert = b.getAttribute('data-cert');
+      /* 選んだ資格にない分野が選択中なら分野を「全部」に戻す */
+      if(curField !== 'all' && curCert !== 'all' && FIELD_CERT[curField] !== curCert){
+        curField = 'all';
+        syncButtons('fieldFilters', 'data-field', curField);
+      }
+      syncButtons('certFilters', 'data-cert', curCert);
+      render();
+    };
+  });
+  document.querySelectorAll('#fieldFilters button').forEach(function(b){
+    b.onclick = function(){
+      curField = b.getAttribute('data-field');
+      /* 分野を選んだら、その分野の資格も合わせて選択する */
+      if(curField !== 'all' && FIELD_CERT[curField]){
+        curCert = FIELD_CERT[curField];
+        syncButtons('certFilters', 'data-cert', curCert);
+      }
+      syncButtons('fieldFilters', 'data-field', curField);
+      render();
+    };
+  });
   inp.addEventListener('input', render);
   render();
   /* 検索結果から飛んできたとき：折りたたみ（プリント（5）〜（20））を開いて位置へスクロール */
