@@ -1,0 +1,52 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>就活筆記試験対策プリントは分野一覧へ移動しました｜トクナビ</title>
+<meta name="description" content="就活筆記試験対策のプリントは、分野ごとのページに分かれました。分野一覧から選んでください。">
+<meta name="robots" content="noindex,follow">
+<link rel="canonical" href="https://takuhisa536-wq.github.io/print-site/shikaku/bunya.html">
+<link rel="icon" href="../assets/tokunavi-icon.svg" type="image/svg+xml">
+<meta http-equiv="refresh" content="0;url=bunya.html?cert=shukatsu">
+<script>
+/* 旧URLからの移動：#print-... のアンカーがあれば対応する分野ページの同じ場所へ、
+   #分野ID ならその分野ページへ、なければ分野一覧（就活筆記試験対策で絞り込み）へ */
+(function(){
+  var cert = "shukatsu";
+  var fieldIds = ["a", "b", "c", "d", "e", "f"];
+  var hash = location.hash ? location.hash.slice(1) : "";
+  var dest = "bunya.html?cert=" + cert;
+  var m = hash.match(/^print-(?:kaisetsu-)?shukatsu-([a-z0-9]+)-\d+$/);
+  if(m && fieldIds.indexOf(m[1]) !== -1){
+    dest = "bunya/" + cert + "-" + m[1] + ".html#" + hash;
+  }else if(fieldIds.indexOf(hash) !== -1){
+    dest = "bunya/" + cert + "-" + hash + ".html";
+  }
+  location.replace(dest);
+})();
+</script>
+<style>
+body{margin:0;font-family:"Hiragino Kaku Gothic ProN","Hiragino Sans","Yu Gothic UI","Yu Gothic",Meiryo,system-ui,sans-serif;color:#1a2a2e;background:#fff;line-height:1.7}
+.wrap{max-width:760px;margin:0 auto;padding:24px 16px}
+h1{font-size:22px;color:#0f3b4d;line-height:1.4}
+a{color:#0e7c6b;font-weight:700}
+</style>
+</head>
+<body>
+<main class="wrap">
+<h1>就活筆記試験対策プリントは分野一覧へ移動しました</h1>
+<p>自動で移動します。移動しないときは、下のリンクから選んでください。</p>
+<p><a href="bunya.html?cert=shukatsu">分野一覧（就活筆記試験対策）を開く</a></p>
+<ul>
+<li><a href="bunya/shukatsu-a.html">就活筆記試験対策｜言語・語彙</a></li>
+<li><a href="bunya/shukatsu-b.html">就活筆記試験対策｜言語・読解と論理</a></li>
+<li><a href="bunya/shukatsu-c.html">就活筆記試験対策｜非言語・計算</a></li>
+<li><a href="bunya/shukatsu-d.html">就活筆記試験対策｜非言語・推論と確率</a></li>
+<li><a href="bunya/shukatsu-e.html">就活筆記試験対策｜計数・図表</a></li>
+<li><a href="bunya/shukatsu-f.html">就活筆記試験対策｜英語・図形応用</a></li>
+</ul>
+<p><a href="./">資格・就職対策トップ</a>　／　<a href="random.html?cert=shukatsu">ランダム問題（就活筆記試験対策）</a></p>
+</main>
+</body>
+</html>
