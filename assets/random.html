@@ -7,6 +7,7 @@
 <meta http-equiv="Expires" content="0">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>ランダム問題10問｜学年・教科・単元を選んで挑戦｜中学生プリント</title>
+<link rel="icon" href="tokunavi-icon.svg" type="image/svg+xml">
 <meta name="description" content="中1・中2・中3の数学・英語・理科・国語・社会から、学年・教科・単元を選んで10問をランダム出題する無料ページです。自分の学年の範囲だけが出るので、中1に中3の問題は出ません。問題と選択肢の順番は毎回シャッフル、答え・解説・ヒントつきの4択クイズ形式です。">
 <link rel="canonical" href="https://takuhisa536-wq.github.io/print-site/assets/random.html">
 <meta property="og:type" content="website">
@@ -188,6 +189,9 @@ footer{padding:28px 0 40px;color:var(--muted);font-size:13px;border-top:1px soli
         <option value="2">中学2年</option>
         <option value="3">中学3年</option>
         <option value="exam">受験対策（入試頻出）</option>
+        <option value="eiken">英検</option>
+        <option value="suken">数検</option>
+        <option value="kanken">漢検</option>
       </select>
     </div>
     <div class="field">
@@ -228,7 +232,7 @@ footer{padding:28px 0 40px;color:var(--muted);font-size:13px;border-top:1px soli
     <button type="button" class="btn" id="startBtn" disabled>🎮 10問ランダムで始める</button>
     <p class="note" id="loadError" hidden>問題を読み込めませんでした。通信状態を確認して、ページを開き直してください。<a href="../index.html">トップに戻る</a></p>
   </div>
-  <p class="note">出題範囲は、通常プリント（1）〜（4）と単元確認テストの問題です。（5）〜（20）はランダムには含まれません。数検・漢検・英検（単語・文法）の問題も含まれます。難易度はプリント番号で決まります（(1)がやさしい、(2)(3)がふつう、(4)がむずかしい。確認テストはふつうです）。学年で「受験対策」を選ぶと、入試ミニ模試の頻出問題（60問）から出します。</p>
+  <p class="note">出題範囲は、通常プリント（1）〜（4）と単元確認テストの問題です。（5）〜（20）はランダムには含まれません。数検・漢検・英検（単語・文法）の問題も含まれます。難易度はプリント番号で決まります（(1)がやさしい、(2)(3)がふつう、(4)がむずかしい。確認テストはふつうです）。学年で「受験対策」を選ぶと、入試ミニ模試の頻出問題（60問）から、「英検」「数検」「漢検」を選ぶと、その検定の問題だけから出します。</p>
   <!-- 忍者AdMax（ランダム問題・設定画面の下） -->
   <div class="admax-slot" data-admax="random-top" role="complementary" aria-label="広告（忍者AdMax）">
   <span class="ad-label">広告</span>
@@ -787,15 +791,26 @@ function baseUnit(item) {
 
 function buildPool() {
   POOL = [];
-  var items = PRINTS.concat(TESTS).concat(SUKEN).concat(KANKEN).concat(EIKEN);
+  var groups = [
+    { list: PRINTS, kentei: '' }, { list: TESTS, kentei: '' },
+    { list: SUKEN, kentei: 'suken' }, { list: KANKEN, kentei: 'kanken' },
+    { list: EIKEN, kentei: 'eiken' }
+  ];
+  var items = [];
+  for (var gi = 0; gi < groups.length; gi++) {
+    for (var gj = 0; gj < groups[gi].list.length; gj++) {
+      items.push({ item: groups[gi].list[gj], kentei: groups[gi].kentei });
+    }
+  }
   for (var i = 0; i < items.length; i++) {
-    var item = items[i];
+    var item = items[i].item;
     var answers = parseAnswers(item.answers, item.questions.length);
     var exps = String(item.explanation || '').split('\n');
     for (var q = 0; q < item.questions.length; q++) {
       if (!answers[q]) continue;
       POOL.push({
         grade: item.grade, subject: item.subject, unit: baseUnit(item),
+        kentei: items[i].kentei,
         question: item.questions[q], answer: answers[q],
         exp: exps[q] || '', item: item, qi: q, answers: answers
       });
@@ -878,8 +893,10 @@ function difficultyOf(e) {
   if (m[1] === '4') return 'hard';
   return 'normal';
 }
+var KENTEI_LABELS = { eiken: '英検', suken: '数検', kanken: '漢検' };
 function matchFilter(e, f) {
-  if (f.grade !== 'all' && String(e.grade) !== f.grade) return false;
+  if (KENTEI_LABELS[f.grade]) { if (e.kentei !== f.grade) return false; }
+  else if (f.grade !== 'all' && String(e.grade) !== f.grade) return false;
   if (f.subject !== 'all' && e.subject !== f.subject) return false;
   if (f.unit !== 'all' && e.unit !== f.unit) return false;
   if (f.diff !== 'all' && difficultyOf(e) !== f.diff) return false;
@@ -911,7 +928,8 @@ function refreshUnits() {
   var src = g === 'exam' ? examSource() : POOL;
   for (var i = 0; i < src.length; i++) {
     var e = src[i];
-    if (g !== 'all' && g !== 'exam' && String(e.grade) !== g) continue;
+    if (KENTEI_LABELS[g]) { if (e.kentei !== g) continue; }
+    else if (g !== 'all' && g !== 'exam' && String(e.grade) !== g) continue;
     if (s !== 'all' && e.subject !== s) continue;
     if (!seen[e.unit]) { seen[e.unit] = true; units.push(e.unit); }
   }
@@ -983,7 +1001,7 @@ function drawQuestions() {
 
 function filterLabel() {
   var f = currentFilter();
-  var g = f.grade === 'all' ? '全学年' : (f.grade === 'exam' ? '受験対策' : '中学' + f.grade + '年');
+  var g = f.grade === 'all' ? '全学年' : (f.grade === 'exam' ? '受験対策' : (KENTEI_LABELS[f.grade] || ('中学' + f.grade + '年')));
   var s = f.subject === 'all' ? '全教科' : f.subject;
   var u = f.unit === 'all' ? 'すべての単元' : f.unit;
   return g + '・' + s + '・' + u;
@@ -1116,7 +1134,7 @@ function showQuestion() {
   stage.innerHTML = "";
   var card = document.createElement("article"); card.className = "k-qcard"; card.id = "kCard";
   var src = document.createElement("div"); src.className = "k-src";
-  [(d.grade === 'exam' ? '受験対策' : '中学' + d.grade + '年'), d.subject, d.unit].forEach(function (t) {
+  [(d.grade === 'exam' ? '受験対策' : (KENTEI_LABELS[d.kentei] || ('中学' + d.grade + '年'))), d.subject, d.unit].forEach(function (t) {
     var p = document.createElement("span"); p.className = "pill"; p.textContent = t; src.appendChild(p);
   });
   card.appendChild(src);
