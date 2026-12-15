@@ -6,7 +6,7 @@
 <meta http-equiv="Pragma" content="no-cache">
 <meta http-equiv="Expires" content="0">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta name="color-scheme" content="light dark">
+<meta name="color-scheme" content="light">
 <meta name="description" content="中学生の無料学習プリントサイト。無料のオンライン関数電卓（専用ページ）つき。中1・中2・中3の数学・英語・理科・国語・社会、全1800テーマ18135問＋単元確認テスト990問（合計19125問）をA4 PDFで無料印刷。答え・解説つき、選択式クイズと暗記カードでも勉強できます。高校入試・受験対策は5教科ミニ模試225問（15セット・教科別）、英検対策は5級・4級・3級・準2級・2級の級別プリント80枚・単語・文法・読解600問＋音声リスニング200問（合計800問、PDF・3択クイズつき）。定期テスト・高校受験・英検対策に。数検対策は3級・4級・5級のプリント（各級（1）〜（10）各10問・3級は確認テスト20問・3択クイズ20問つき）。登録不要、学校・塾・家庭で利用OK。勉強の休憩には、決めた時間だけYouTubeが見られる「息抜きYouTube」タイマー（時間切れでも見ている動画は最後まで見られます）も無料で使えます。">
 <meta name="keywords" content="中学生,電卓,関数電卓,学習プリント,無料プリント,中学 プリント 無料,中学生 プリント 無料,中1 数学 プリント,中2 数学 プリント,中3 数学 プリント,中1 英語 プリント,中2 英語 プリント,中3 英語 プリント,中1 理科 プリント,中2 理科 プリント,中3 理科 プリント,中1 国語 プリント,中2 国語 プリント,中3 国語 プリント,中1 社会 プリント,中2 社会 プリント,中3 社会 プリント,正負の数,文字式,方程式,比例と反比例,平面図形,空間図形,連立方程式,一次関数,確率,合同と証明,展開と因数分解,平方根,二次方程式,二次関数,相似,三平方の定理,be動詞,現在進行形,不定詞,比較,受け身,現在完了,関係代名詞,化学変化,電流,イオン,中和,遺伝,天体,漢字,文法,古文,漢文,敬語,地理,歴史,公民,江戸時代,明治,憲法,単元確認テスト,暗記カード,定期テスト対策,高校入試対策,受験対策,入試問題,英検,英検5級,英検4級,英検3級,英検準2級,英検2級,英検対策,英検 単語,英検 過去問 練習,英検 リスニング,英検 3級 単語,英検 準2級 単語,英検 2級 単語,高校入試 過去問 練習,高校入試 数学 問題,高校入試 英語 長文,公立高校 入試 対策,定期テスト 範囲,期末テスト 対策,無料 教材,ワークシート,ドリル,英検 5級 単語,英検 4級 単語,英検 3級 文法,英検 準2級 読解,英検 2級 読解,英検 リスニング 練習,英検 単語 問題,英検 文法 問題,数検,数検3級,数学検定,数検 3級 プリント,数検 過去問 練習,数検 勉強法,高校入試 模試,入試 模試 無料,高校入試 数学 模試,高校入試 英語 模試,高校入試 理科 問題,高校入試 国語 漢字,高校入試 社会 時差,高校入試 頻出問題,息抜き,休憩タイマー,YouTube 勉強 休憩,動画 見すぎ防止,中学生 休憩,勉強 タイマー">
 <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1">
@@ -444,8 +444,6 @@ input[type="range"].yt-range::-moz-range-thumb{width:30px;height:30px;border-rad
 .yt-rate-row button.on{background:var(--navy);border-color:var(--navy);color:#fff}
 .yt-ctl-note{margin:10px 0 0;font-size:12px;color:var(--muted);font-weight:700;line-height:1.6}
 @media(max-width:700px){.yt-search-row{flex-direction:column}.yt-search-row button{width:100%}.yt-ctl-row{grid-template-columns:1fr 1fr 1fr}.yt-ctl-row button.yt-play{grid-column:span 1}.yt-ctl-row button{min-height:60px;font-size:13px}}
-:root[data-theme="dark"] .yt-player-error{background:#3d201b;color:#ffd9d4}
-:root[data-theme="dark"] .yt-grace{background:#33241a;color:#ffe1c9}
 
 @media print{#ytView{display:none!important}}
 .drill-stars{font-size:26px;letter-spacing:.25em;text-align:center;color:#d9930d;min-height:34px}
@@ -724,11 +722,7 @@ body:has(#quizView:not([hidden])) .back-to-top,body:has(#flashView:not([hidden])
 .seg-btns{background:var(--soft);border:1px solid var(--line);border-radius:999px;padding:4px;gap:4px;flex-wrap:nowrap}
 .seg-btns button{flex:1;border-color:transparent;background:transparent;border-radius:999px;white-space:nowrap}
 .seg-btns button.on{background:var(--navy);color:#fff;border-color:transparent;box-shadow:0 2px 6px rgba(15,59,77,.25)}
-.theme-toggle{display:inline-flex;align-items:center;gap:7px}
-.theme-toggle svg{width:16px;height:16px;flex:none}
-.ctl-theme-btn{border:2px solid var(--navy);background:var(--paper);color:var(--navy);border-radius:999px;padding:8px 16px;font-weight:900;min-height:44px;font-size:14px}
-.ctl-theme-btn:hover{background:var(--soft)}
-/* ===== オン／オフ スイッチ（ダークモード・タイマー共通） ===== */
+/* ===== オン／オフ スイッチ（タイマー） ===== */
 .switch-row{display:flex;align-items:center;justify-content:space-between;gap:14px;flex-wrap:wrap}
 .switch-text{display:flex;flex-direction:column;gap:2px}
 .switch-text strong{font-size:15px;color:var(--navy)}
@@ -782,48 +776,10 @@ body:has(#quizView:not([hidden])) .back-to-top,body:has(#flashView:not([hidden])
 .unit-list-tools button{border:2px solid var(--navy);background:var(--paper);color:var(--navy);border-radius:999px;padding:8px 16px;font-weight:900;min-height:44px}
 .unit-list-tools button:hover{background:var(--soft)}
 .unit-list-tools span{font-size:13px;font-weight:700;color:var(--muted)}
-:root[data-theme="dark"] .unit-toggle{background:#0f3b4d}
-:root[data-theme="dark"] .unit-list-tools button{border-color:#8fd0e6;color:#8fd0e6}
 @media(prefers-reduced-motion:reduce){.unit-arrow{transition:none}}
 @media print{.unit-body{display:block!important}.unit-arrow,.unit-list-tools{display:none}}
 
-/* ===== ダークモード ===== */
 :root{color-scheme:light}
-:root[data-theme="dark"]{color-scheme:dark;--bg:#0b181f;--paper:#13242e;--ink:#e9f2f3;--muted:#a5bcc3;--line:#2b454f;--navy:#8fd0e6;--teal:#35c3a5;--orange:#ff8a5c;--soft:#173039;--soft2:#33241a;--math:#6cb2f5;--eng:#f5a66b;--sci:#5fc98d;--jpn:#e3b356;--soc:#7cc0e8}
-:root[data-theme="dark"] .hero-box,:root[data-theme="dark"] .quiz-headbox,:root[data-theme="dark"] .github-box,:root[data-theme="dark"] .unit-group,:root[data-theme="dark"] .qs-toggle{background:#0f3b4d}
-:root[data-theme="dark"] .logo span,:root[data-theme="dark"] .toggle,:root[data-theme="dark"] .pdf-btns button.quiz-open,:root[data-theme="dark"] .share-btns .copy,:root[data-theme="dark"] .github-send,:root[data-theme="dark"] .memo-toolbar button.on,:root[data-theme="dark"] .timer-btns button.on,:root[data-theme="dark"] .seg-btns button.on,:root[data-theme="dark"] .fold-toggle .fold-arrow,:root[data-theme="dark"] .fc-tag,:root[data-theme="dark"] .step-num,:root[data-theme="dark"] .exam-links a,:root[data-theme="dark"] .choice.selected .choice-label{background:#155e75;color:#fff;border-color:#155e75}
-:root[data-theme="dark"] .github-btn{color:#0f3b4d}
-:root[data-theme="dark"] .pill.math,:root[data-theme="dark"] .pill.soc,:root[data-theme="dark"] .pill.diff-normal{background:#16344d;color:#8fc3f7}
-:root[data-theme="dark"] .pill.eng,:root[data-theme="dark"] .pill.orange{background:#40260f;color:#f7bd8a}
-:root[data-theme="dark"] .pill.sci,:root[data-theme="dark"] .pill.diff-easy,:root[data-theme="dark"] .qbadge.ok{background:#14382a;color:#8fe0b3}
-:root[data-theme="dark"] .pill.jpn{background:#3d2f10;color:#eec979}
-:root[data-theme="dark"] .pill.diff-hard,:root[data-theme="dark"] .qbadge.ng{background:#3d201b;color:#ffab9e}
-:root[data-theme="dark"] .pill.gray{background:#22363f;color:#a5bcc3}
-:root[data-theme="dark"] .choice.selected{background:#17394a}
-:root[data-theme="dark"] .choice.correct{background:#14382a}
-:root[data-theme="dark"] .choice.wrong{background:#3d201b}
-:root[data-theme="dark"] .hint-btn{color:#ffb08a}
-:root[data-theme="dark"] .hint-btn:hover{background:#40260f}
-:root[data-theme="dark"] .timer-msg{background:#3d201b;color:#ffab9e}
-:root[data-theme="dark"] .timer-display.over{color:#ff8a7a}
-:root[data-theme="dark"] .card button.soon,:root[data-theme="dark"] .fc-btns button:disabled{background:#22363f;color:#a5bcc3}
-:root[data-theme="dark"] .quiz-grade:disabled{background:#2b454f;color:#a5bcc3}
-:root[data-theme="dark"] .fold-toggle:hover,:root[data-theme="dark"] .memo-open-btn:hover,:root[data-theme="dark"] .q-memo-btn:hover{background:#173039}
-:root[data-theme="dark"] .open-help{background:#33241a}
-:root[data-theme="dark"] .open-help h3{color:#ffb08a}
-:root[data-theme="dark"] .memo-box{background:#241d12}
-:root[data-theme="dark"] .memo-box h3{color:#eec979}
-:root[data-theme="dark"] .admax-slot{border-color:#2b454f}
-:root[data-theme="dark"] .amazon-btn.is-disabled{background:#22363f}
-:root[data-theme="dark"] .form-err{color:#ffab9e}
-:root[data-theme="dark"] .field label.req{color:#ff8a7a}
-:root[data-theme="dark"] .ug-crumb{color:#9cc8d8}
-:root[data-theme="dark"] .ug-note{color:#cfe6ee}
-:root[data-theme="dark"] .ctl-theme-btn{border-color:#8fd0e6;color:#8fd0e6}
-:root[data-theme="dark"] .switch-track{background:#2b454f;border-color:#3d5a66}
-:root[data-theme="dark"] .switch[aria-checked="true"] .switch-track{background:var(--teal);border-color:var(--teal)}
-:root[data-theme="dark"] .quiz-settings,:root[data-theme="dark"] .ctl-box{box-shadow:none}
-@media print{:root[data-theme="dark"]{--bg:#fff;--paper:#fff;--ink:#1a2a2e;--muted:#5b6b6e;--line:#dde6ea;--navy:#0f3b4d;--teal:#0e7c6b;--orange:#ff6b35;--soft:#f2f7f5;--soft2:#fff6ec}}
 
 
 /* ===== 便利ツール（電卓・息抜きYouTube・使い方ガイド・集中サポート・運営者メモ／トップでは小さく横並び） ===== */
@@ -845,7 +801,6 @@ body:has(#quizView:not([hidden])) .back-to-top,body:has(#flashView:not([hidden])
 .tool-open:hover{background:var(--line)}
 .tool-open:focus-visible{outline:3px solid var(--teal);outline-offset:2px}
 .tool-fold-btn[aria-expanded="true"]{background:var(--navy);border-color:var(--navy);color:#fff}
-:root[data-theme="dark"] .tool-fold-btn[aria-expanded="true"]{background:#155e75;border-color:#155e75;color:#fff}
 .tool-panels{padding:0 0 6px}
 .tool-panels .fold-panel{margin-top:10px}
 @media(max-width:700px){.tools-strip{grid-template-columns:1fr;gap:8px;padding:8px 0 2px}.tool-mini{min-height:58px;padding:9px 11px}.tool-mini-wide{grid-column:auto}.tool-mini-text p{font-size:12px}}
@@ -855,7 +810,6 @@ body:has(#quizView:not([hidden])) .back-to-top,body:has(#flashView:not([hidden])
 .topbar-in{flex-wrap:nowrap}
 .topbar-actions{display:flex;align-items:center;gap:8px;margin-left:auto;flex:none}
 .top-quick{text-decoration:none;font-weight:800;font-size:14px;padding:9px 14px;border-radius:999px;background:var(--navy);color:#fff;min-height:40px;display:inline-flex;align-items:center;white-space:nowrap}
-:root[data-theme="dark"] .top-quick{background:#155e75;color:#fff}
 .menu-btn{display:inline-flex;align-items:center;gap:8px;font-weight:800;font-size:14px;padding:9px 14px;border-radius:999px;background:var(--paper);border:1px solid var(--line);color:var(--ink);min-height:40px;white-space:nowrap}
 .menu-bars{display:inline-flex;flex-direction:column;gap:4px}
 .menu-bars span{display:block;width:18px;height:2px;background:currentColor;border-radius:2px;transition:transform .2s ease,opacity .2s ease}
@@ -953,7 +907,6 @@ details.up-more[open] summary::after{content:" \25b4"}
 details.up-more[open] summary{border-bottom:1px solid var(--line)}
 details.up-more .unit-grid2{padding:8px 12px 2px}
 </style>
-<script>/* ダークモードの初期値はオフ（明るい表示）。スイッチでオンにしたときだけ切り替わります。 */document.documentElement.setAttribute('data-theme','light');</script>
 <style>
 
 /* ===== 単元ページ・修正履歴ページ・単元一覧（ページ分割） ===== */
@@ -986,9 +939,9 @@ details.up-more .unit-grid2{padding:8px 12px 2px}
 /* ===== トップ：黒帯ヒーロー（帯として復活） ===== */
 body{overflow-x:clip}
 .hero{padding:0 0 16px}
-.hero-box{background:#0f3b4d;color:#fff;border-radius:0;width:100vw;margin-left:calc(50% - 50vw);margin-right:calc(50% - 50vw);padding:42px max(20px,calc((100vw - 1080px)/2 + 18px)) 34px;position:relative;overflow:hidden;box-shadow:inset 0 -5px 0 #ffd23f}
+.hero-box{background:#0f3b4d;color:#fff;border-radius:0;width:100vw;margin-left:calc(50% - 50vw);margin-right:calc(50% - 50vw);padding:56px max(20px,calc((100vw - 1080px)/2 + 18px)) 44px;position:relative;overflow:hidden;box-shadow:inset 0 -5px 0 #ffd23f}
 .hero-box:after{content:"";position:absolute;right:-46px;top:-56px;width:200px;height:200px;background:#ffd23f;border-radius:50%;opacity:.92}
-.hero-box h1{font-size:clamp(30px,5.2vw,46px);max-width:760px;line-height:1.35;position:relative;z-index:1}
+.hero-box h1{font-size:clamp(32px,5.6vw,50px);max-width:760px;line-height:1.35;position:relative;z-index:1}
 .hero-box p{font-size:16.5px;max-width:680px;color:#d6ece8;position:relative;z-index:1;margin:14px 0 0}
 .hero-box .badges{margin-top:16px}
 .hero-box .badges span{font-size:12px;padding:3px 9px}
@@ -1010,9 +963,9 @@ body{overflow-x:clip}
 .hero-random a:hover{background:#ffdf6b}
 @media(max-width:700px){
 .hero{padding:0 0 12px}
-.hero-box{padding:30px 18px 26px}
+.hero-box{padding:38px 18px 32px}
 .hero-box:after{width:120px;height:120px;right:-30px;top:-36px}
-.hero-box h1{font-size:27px}
+.hero-box h1{font-size:29px}
 .hero-box p{font-size:14.5px;margin-top:10px}
 .hero-stats{gap:12px 0;margin-top:20px;padding-top:14px}
 .hero-stats .hs{padding:0 14px}
@@ -1094,7 +1047,6 @@ body:has(#quizView:not([hidden])) .mobile-bottom-nav,body:has(#flashView:not([hi
 .calc-tools{display:flex;gap:8px;flex-wrap:wrap;margin:12px 0}
 .calc-tools button{border:2px solid var(--navy);background:var(--paper);color:var(--navy);border-radius:999px;font-weight:800;font-size:13px;padding:7px 13px;min-height:40px;cursor:pointer}
 .calc-tools button.on{background:var(--navy);color:#fff}
-:root[data-theme="dark"] .calc-tools button.on{background:#155e75;border-color:#155e75}
 .calc-tools .tax{border-color:var(--line);color:var(--ink)}
 .calc-pads{display:flex;gap:12px;align-items:flex-start}
 .calc-sci{flex:1 1 46%;display:grid;grid-template-columns:repeat(5,1fr);gap:8px}
@@ -1102,12 +1054,10 @@ body:has(#quizView:not([hidden])) .mobile-bottom-nav,body:has(#flashView:not([hi
 .calc-pads button{border:1px solid var(--line);background:var(--soft);color:var(--ink);border-radius:12px;font-weight:800;font-size:17px;min-height:54px;cursor:pointer;padding:4px 2px}
 .calc-pads button:active{transform:scale(.97)}
 .calc-pads button.op{background:var(--navy);color:#fff;border-color:var(--navy)}
-:root[data-theme="dark"] .calc-pads button.op{background:#155e75;border-color:#155e75}
 .calc-pads button.eq{background:var(--orange);color:#fff;border-color:var(--orange);font-size:20px}
 .calc-pads button.ac{background:#fdeceb;color:#b3271e;border-color:#f3c1bc}
 .calc-pads button.fn{font-size:14px;background:var(--paper)}
 .calc-pads button.mem{font-size:13px;background:var(--paper);color:var(--navy)}
-:root[data-theme="dark"] .calc-pads button.mem{color:#8fd0e6}
 .calc-history{margin-top:16px;border-top:1px solid var(--line);padding-top:12px}
 .calc-history h3{font-size:15px;margin:0 0 8px;color:var(--navy)}
 .calc-history ul{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:6px}
@@ -1171,7 +1121,6 @@ details.top-fold .section{padding:10px 0}
 <div class="topbar-actions">
 <a class="top-quick" href="assets/units.html">プリント一覧</a>
 <a class="top-quick top-quick-sub" href="assets/units.html">単元一覧</a>
-<button type="button" class="theme-toggle switch" role="switch" aria-checked="false" aria-label="ダークモードのオン・オフ"><span class="switch-name">ダークモード</span><span class="switch-track" aria-hidden="true"><span class="switch-knob"></span></span><span class="switch-state" aria-hidden="true">オフ</span></button>
 <button type="button" class="menu-btn" id="menuBtn" aria-expanded="false" aria-controls="siteMenu" aria-label="メニューを開く"><span class="menu-bars" aria-hidden="true"><span></span><span></span><span></span></span><span>メニュー</span></button>
 </div>
 </div>
@@ -2369,14 +2318,6 @@ var examState={value:"all"};
 <p class="ctl-note" id="diffNote">ふつう：ヒントボタンあり、目標時間は標準です。</p>
 <p class="ctl-note">やさしい＝ヒントが使いやすく、目標時間が長めになります。むずかしい＝ヒントボタンが消えて、目標時間が短くなります。本番に近い練習ができます。問題そのものは同じです。</p>
 </div>
-<div class="ctl-box" aria-label="表示設定" style="grid-column:1/-1">
-<h3><span class="ctl-ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg></span>表示（ダークモード）</h3>
-<p class="ctl-note" style="margin:0 0 10px">最初はオフ（明るい表示）です。夜や暗い部屋で解くときは、スイッチをオンにすると目が疲れにくくなります。サイト全体の色が切り替わります。</p>
-<div class="switch-row">
-<div class="switch-text"><strong>ダークモード</strong><span class="theme-state-text">現在：オフ（明るい表示）</span></div>
-<button type="button" class="theme-toggle switch" role="switch" aria-checked="false" aria-label="ダークモードのオン・オフ"><span class="switch-track" aria-hidden="true"><span class="switch-knob"></span></span><span class="switch-state" aria-hidden="true">オフ</span></button>
-</div>
-</div>
 </div>
 </div>
 </div>
@@ -3093,11 +3034,6 @@ document.querySelectorAll('#diffFilters button').forEach(function(b){b.onclick=f
 var qsToggleBtn=document.getElementById('qsToggle'); var qsPanelEl=document.getElementById('qsPanel');
 if(qsToggleBtn&&qsPanelEl){qsToggleBtn.onclick=function(){var open=qsPanelEl.hidden; qsPanelEl.hidden=!open; qsToggleBtn.setAttribute('aria-expanded',open?'true':'false');};}
 syncQsChips();
-/* ===== ダークモード（表示設定）初期値はオフ。スイッチで切り替えたときだけ変わります ===== */
-function syncThemeBtns(){var dark=document.documentElement.getAttribute('data-theme')==='dark';document.querySelectorAll('.theme-toggle').forEach(function(b){b.setAttribute('aria-checked',dark?'true':'false');b.setAttribute('aria-pressed',dark?'true':'false');var st=b.querySelector('.switch-state');if(st) st.textContent=dark?'オン':'オフ';});document.querySelectorAll('.theme-state-text').forEach(function(el){el.textContent=dark?'現在：オン（暗い表示）':'現在：オフ（明るい表示）';});var tm=document.querySelector('meta[name="theme-color"]');if(tm) tm.setAttribute('content',dark?'#0b181f':'#0f3b4d');}
-function setTheme(t){document.documentElement.setAttribute('data-theme',t);syncThemeBtns();}
-document.querySelectorAll('.theme-toggle').forEach(function(b){b.onclick=function(){setTheme(document.documentElement.getAttribute('data-theme')==='dark'?'light':'dark');};});
-syncThemeBtns();
 /* ===== クイズタイマーのオン／オフ（初期値はオフ＝時間制限なし） ===== */
 var timerSwitchBtn=document.getElementById('timerOnOff');
 if(timerSwitchBtn){timerSwitchBtn.onclick=function(){setTimerOn(!timerState.on);};}

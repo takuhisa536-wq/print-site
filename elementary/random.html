@@ -180,6 +180,8 @@ rt{font-size:.5em}
 .logo img{height:34px;width:auto;display:block;flex:none}
 .topbar-actions{display:flex;align-items:center;gap:8px;margin-left:auto;flex:none}
 .top-quick{text-decoration:none;font-weight:800;font-size:14px;padding:9px 14px;border-radius:999px;background:var(--navy);color:#fff;min-height:40px;display:inline-flex;align-items:center;white-space:nowrap}
+/* 旧CSSの .topbar a{color:var(--navy)} が詳細度で勝ち、ネイビー背景にネイビー文字になるため上書き */
+.topbar a.top-quick{color:#fff}
 .mobile-bottom-nav{display:none}
 @media(max-width:700px){
   body{padding-bottom:calc(56px + env(safe-area-inset-bottom))}
@@ -188,9 +190,10 @@ rt{font-size:.5em}
   .mobile-bottom-nav a:active,.mobile-bottom-nav button:active{color:var(--navy);background:var(--soft)}
   .mobile-bottom-nav svg{width:22px;height:22px;flex:none}
   .mobile-bottom-nav .mbn-top{color:var(--navy)}
-  .top-quick{font-size:12px;padding:8px 10px}
+  .top-quick{font-size:11px;padding:7px 9px}
   .top-quick-sub{display:none}
-  .logo{font-size:16px}
+  .logo{font-size:15px;gap:6px}
+  .logo img{height:28px}
 }
 @media(min-width:701px){
   body{padding-bottom:88px}
