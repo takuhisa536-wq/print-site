@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta name="color-scheme" content="light dark">
+<meta name="color-scheme" content="light">
 <meta name="description" content="トクナビ｜資格・就職対策無料プリント。資格試験と就活筆記試験のための無料学習プリント。FP3級・ITパスポート・就活筆記試験対策の解説プリント各12枚・筆記プリント各120枚とランダム問題各600問を公開中。簿記3級なども順に追加します。">
 <meta name="theme-color" content="#0f3b4d">
 <meta property="og:type" content="website">
@@ -11,7 +11,7 @@
 <meta property="og:title" content="トクナビ｜資格・就職対策無料プリント｜FP3級・ITパスポート・就活筆記試験対策">
 <meta property="og:description" content="資格試験と就活筆記試験のための無料学習プリント。FP3級・ITパスポート・就活筆記試験対策の筆記プリントとランダム問題を公開中。">
 <meta property="og:locale" content="ja_JP">
-<meta property="og:url" content="https://takuhisa536-wq.github.io/print-site/shikaku/">
+<meta property="og:url" content="https://tokunavi.work/shikaku/">
 <meta property="og:image" content="../assets/ogp.png">
 <meta property="og:image:type" content="image/png">
 <meta property="og:image:width" content="1200">
@@ -22,10 +22,10 @@
 <meta name="twitter:description" content="資格試験と就活筆記試験のための無料学習プリント。FP3級・ITパスポート・就活筆記試験対策の筆記プリントとランダム問題を公開中。">
 <meta name="twitter:image" content="../assets/ogp.png">
 <meta name="twitter:image:alt" content="トクナビ｜資格・就職対策無料プリント｜FP3級・ITパスポート・就活筆記試験対策">
-<link rel="canonical" href="https://takuhisa536-wq.github.io/print-site/shikaku/">
+<link rel="canonical" href="https://tokunavi.work/shikaku/">
 <link rel="icon" href="../assets/tokunavi-icon.svg" type="image/svg+xml">
 <title>トクナビ｜資格・就職対策無料プリント｜FP3級・ITパスポート・就活筆記試験対策</title>
-<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"WebSite","name":"トクナビ","url":"https://takuhisa536-wq.github.io/print-site/","inLanguage":"ja"},{"@type":"WebPage","name":"トクナビ｜資格・就職対策無料プリント","description":"資格試験と就活筆記試験のための無料学習プリント。FP3級・ITパスポート・就活筆記試験対策の筆記プリントとランダム問題を公開中。","inLanguage":"ja","isPartOf":{"@type":"WebSite","name":"トクナビ"},"url":"https://takuhisa536-wq.github.io/print-site/shikaku/","isAccessibleForFree":true}]}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"WebSite","name":"トクナビ","url":"https://tokunavi.work/","inLanguage":"ja"},{"@type":"WebPage","name":"トクナビ｜資格・就職対策無料プリント","description":"資格試験と就活筆記試験のための無料学習プリント。FP3級・ITパスポート・就活筆記試験対策の筆記プリントとランダム問題を公開中。","inLanguage":"ja","isPartOf":{"@type":"WebSite","name":"トクナビ"},"url":"https://tokunavi.work/shikaku/","isAccessibleForFree":true}]}</script>
 <style>
 :root{--bg:#ffffff;--paper:#fff;--ink:#1a2a2e;--muted:#5b6b6e;--line:#dde6ea;--navy:#0f3b4d;--teal:#0e7c6b;--orange:#ff6b35;--yellow:#ffd23f;--soft:#f2f7f5;--soft2:#fff6ec;--radius:18px;--math:#2b6cb0;--eng:#dd6b20;--sci:#2f855a;--jpn:#b7791f;--soc:#3a7ca5;--g1:#e4572e;--g2:#2b8aef;--g3:#38a169}
 *{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:var(--bg);color:var(--ink);font-family:"Hiragino Kaku Gothic ProN","Hiragino Sans","Yu Gothic UI","Yu Gothic",Meiryo,system-ui,sans-serif;line-height:1.7}
@@ -89,7 +89,8 @@ h1,h2,h3{font-family:"Hiragino Kaku Gothic ProN","Hiragino Sans","Yu Gothic UI",
 .unit-grid2 .up-text{font-size:13px;line-height:1.65;overflow-wrap:break-word}
 @media(max-width:380px){.unit-grid2 .unit-part:nth-child(odd){padding-right:9px}.unit-grid2 .unit-part:nth-child(even){padding-left:9px}.unit-grid2 .up-text{font-size:12.5px}}
 /* ===== 単元カードの高さそろえ：説明文の長さが違ってもカードの高さをそろえ、「単元ページを開く」を常にカード最下部にそろえる ===== */
-.unit-dir-card{height:100%}
+.cards.top-cat-cards .card h3{min-height:2.6em}.cards.top-cat-cards .card>p{flex:1 1 auto}
+.unit-dir-card .unit-grid2 .up-text{min-height:4.95em}.unit-dir-card{height:100%}
 .unit-dir-card .unit-parts{flex:1 1 auto}
 .unit-dir-card .card-btns{margin-top:auto}
 .card-btns{display:flex;gap:8px;flex-wrap:wrap}
@@ -419,8 +420,6 @@ input[type="range"].yt-range::-moz-range-thumb{width:30px;height:30px;border-rad
 .yt-rate-row button.on{background:var(--navy);border-color:var(--navy);color:#fff}
 .yt-ctl-note{margin:10px 0 0;font-size:12px;color:var(--muted);font-weight:700;line-height:1.6}
 @media(max-width:700px){.yt-search-row{flex-direction:column}.yt-search-row button{width:100%}.yt-ctl-row{grid-template-columns:1fr 1fr 1fr}.yt-ctl-row button.yt-play{grid-column:span 1}.yt-ctl-row button{min-height:60px;font-size:13px}}
-:root[data-theme="dark"] .yt-player-error{background:#3d201b;color:#ffd9d4}
-:root[data-theme="dark"] .yt-grace{background:#33241a;color:#ffe1c9}
 
 @media print{#ytView{display:none!important}}
 .drill-stars{font-size:26px;letter-spacing:.25em;text-align:center;color:#d9930d;min-height:34px}
@@ -699,11 +698,7 @@ body:has(#quizView:not([hidden])) .back-to-top,body:has(#flashView:not([hidden])
 .seg-btns{background:var(--soft);border:1px solid var(--line);border-radius:999px;padding:4px;gap:4px;flex-wrap:nowrap}
 .seg-btns button{flex:1;border-color:transparent;background:transparent;border-radius:999px;white-space:nowrap}
 .seg-btns button.on{background:var(--navy);color:#fff;border-color:transparent;box-shadow:0 2px 6px rgba(15,59,77,.25)}
-.theme-toggle{display:inline-flex;align-items:center;gap:7px}
-.theme-toggle svg{width:16px;height:16px;flex:none}
-.ctl-theme-btn{border:2px solid var(--navy);background:var(--paper);color:var(--navy);border-radius:999px;padding:8px 16px;font-weight:900;min-height:44px;font-size:14px}
-.ctl-theme-btn:hover{background:var(--soft)}
-/* ===== オン／オフ スイッチ（ダークモード・タイマー共通） ===== */
+/* ===== オン／オフ スイッチ（タイマー） ===== */
 .switch-row{display:flex;align-items:center;justify-content:space-between;gap:14px;flex-wrap:wrap}
 .switch-text{display:flex;flex-direction:column;gap:2px}
 .switch-text strong{font-size:15px;color:var(--navy)}
@@ -757,48 +752,10 @@ body:has(#quizView:not([hidden])) .back-to-top,body:has(#flashView:not([hidden])
 .unit-list-tools button{border:2px solid var(--navy);background:var(--paper);color:var(--navy);border-radius:999px;padding:8px 16px;font-weight:900;min-height:44px}
 .unit-list-tools button:hover{background:var(--soft)}
 .unit-list-tools span{font-size:13px;font-weight:700;color:var(--muted)}
-:root[data-theme="dark"] .unit-toggle{background:#0f3b4d}
-:root[data-theme="dark"] .unit-list-tools button{border-color:#8fd0e6;color:#8fd0e6}
 @media(prefers-reduced-motion:reduce){.unit-arrow{transition:none}}
 @media print{.unit-body{display:block!important}.unit-arrow,.unit-list-tools{display:none}}
 
-/* ===== ダークモード ===== */
 :root{color-scheme:light}
-:root[data-theme="dark"]{color-scheme:dark;--bg:#0b181f;--paper:#13242e;--ink:#e9f2f3;--muted:#a5bcc3;--line:#2b454f;--navy:#8fd0e6;--teal:#35c3a5;--orange:#ff8a5c;--soft:#173039;--soft2:#33241a;--math:#6cb2f5;--eng:#f5a66b;--sci:#5fc98d;--jpn:#e3b356;--soc:#7cc0e8}
-:root[data-theme="dark"] .hero-box,:root[data-theme="dark"] .quiz-headbox,:root[data-theme="dark"] .github-box,:root[data-theme="dark"] .unit-group,:root[data-theme="dark"] .qs-toggle{background:#0f3b4d}
-:root[data-theme="dark"] .logo span,:root[data-theme="dark"] .toggle,:root[data-theme="dark"] .pdf-btns button.quiz-open,:root[data-theme="dark"] .share-btns .copy,:root[data-theme="dark"] .github-send,:root[data-theme="dark"] .memo-toolbar button.on,:root[data-theme="dark"] .timer-btns button.on,:root[data-theme="dark"] .seg-btns button.on,:root[data-theme="dark"] .fold-toggle .fold-arrow,:root[data-theme="dark"] .fc-tag,:root[data-theme="dark"] .step-num,:root[data-theme="dark"] .exam-links a,:root[data-theme="dark"] .choice.selected .choice-label{background:#155e75;color:#fff;border-color:#155e75}
-:root[data-theme="dark"] .github-btn{color:#0f3b4d}
-:root[data-theme="dark"] .pill.math,:root[data-theme="dark"] .pill.soc,:root[data-theme="dark"] .pill.diff-normal{background:#16344d;color:#8fc3f7}
-:root[data-theme="dark"] .pill.eng,:root[data-theme="dark"] .pill.orange{background:#40260f;color:#f7bd8a}
-:root[data-theme="dark"] .pill.sci,:root[data-theme="dark"] .pill.diff-easy,:root[data-theme="dark"] .qbadge.ok{background:#14382a;color:#8fe0b3}
-:root[data-theme="dark"] .pill.jpn{background:#3d2f10;color:#eec979}
-:root[data-theme="dark"] .pill.diff-hard,:root[data-theme="dark"] .qbadge.ng{background:#3d201b;color:#ffab9e}
-:root[data-theme="dark"] .pill.gray{background:#22363f;color:#a5bcc3}
-:root[data-theme="dark"] .choice.selected{background:#17394a}
-:root[data-theme="dark"] .choice.correct{background:#14382a}
-:root[data-theme="dark"] .choice.wrong{background:#3d201b}
-:root[data-theme="dark"] .hint-btn{color:#ffb08a}
-:root[data-theme="dark"] .hint-btn:hover{background:#40260f}
-:root[data-theme="dark"] .timer-msg{background:#3d201b;color:#ffab9e}
-:root[data-theme="dark"] .timer-display.over{color:#ff8a7a}
-:root[data-theme="dark"] .card button.soon,:root[data-theme="dark"] .fc-btns button:disabled{background:#22363f;color:#a5bcc3}
-:root[data-theme="dark"] .quiz-grade:disabled{background:#2b454f;color:#a5bcc3}
-:root[data-theme="dark"] .fold-toggle:hover,:root[data-theme="dark"] .memo-open-btn:hover,:root[data-theme="dark"] .q-memo-btn:hover{background:#173039}
-:root[data-theme="dark"] .open-help{background:#33241a}
-:root[data-theme="dark"] .open-help h3{color:#ffb08a}
-:root[data-theme="dark"] .memo-box{background:#241d12}
-:root[data-theme="dark"] .memo-box h3{color:#eec979}
-:root[data-theme="dark"] .admax-slot{border-color:#2b454f}
-:root[data-theme="dark"] .amazon-btn.is-disabled{background:#22363f}
-:root[data-theme="dark"] .form-err{color:#ffab9e}
-:root[data-theme="dark"] .field label.req{color:#ff8a7a}
-:root[data-theme="dark"] .ug-crumb{color:#9cc8d8}
-:root[data-theme="dark"] .ug-note{color:#cfe6ee}
-:root[data-theme="dark"] .ctl-theme-btn{border-color:#8fd0e6;color:#8fd0e6}
-:root[data-theme="dark"] .switch-track{background:#2b454f;border-color:#3d5a66}
-:root[data-theme="dark"] .switch[aria-checked="true"] .switch-track{background:var(--teal);border-color:var(--teal)}
-:root[data-theme="dark"] .quiz-settings,:root[data-theme="dark"] .ctl-box{box-shadow:none}
-@media print{:root[data-theme="dark"]{--bg:#fff;--paper:#fff;--ink:#1a2a2e;--muted:#5b6b6e;--line:#dde6ea;--navy:#0f3b4d;--teal:#0e7c6b;--orange:#ff6b35;--soft:#f2f7f5;--soft2:#fff6ec}}
 
 
 /* ===== 便利ツール（電卓・息抜きYouTube・使い方ガイド・集中サポート・運営者メモ／トップでは小さく横並び） ===== */
@@ -820,7 +777,6 @@ body:has(#quizView:not([hidden])) .back-to-top,body:has(#flashView:not([hidden])
 .tool-open:hover{background:var(--line)}
 .tool-open:focus-visible{outline:3px solid var(--teal);outline-offset:2px}
 .tool-fold-btn[aria-expanded="true"]{background:var(--navy);border-color:var(--navy);color:#fff}
-:root[data-theme="dark"] .tool-fold-btn[aria-expanded="true"]{background:#155e75;border-color:#155e75;color:#fff}
 .tool-panels{padding:0 0 6px}
 .tool-panels .fold-panel{margin-top:10px}
 @media(max-width:700px){.tools-strip{grid-template-columns:1fr;gap:8px;padding:8px 0 2px}.tool-mini{min-height:58px;padding:9px 11px}.tool-mini-wide{grid-column:auto}.tool-mini-text p{font-size:12px}}
@@ -830,7 +786,6 @@ body:has(#quizView:not([hidden])) .back-to-top,body:has(#flashView:not([hidden])
 .topbar-in{flex-wrap:nowrap}
 .topbar-actions{display:flex;align-items:center;gap:8px;margin-left:auto;flex:none}
 .top-quick{text-decoration:none;font-weight:800;font-size:14px;padding:9px 14px;border-radius:999px;background:var(--navy);color:#fff;min-height:40px;display:inline-flex;align-items:center;white-space:nowrap}
-:root[data-theme="dark"] .top-quick{background:#155e75;color:#fff}
 .menu-btn{display:inline-flex;align-items:center;gap:8px;font-weight:800;font-size:14px;padding:9px 14px;border-radius:999px;background:var(--paper);border:1px solid var(--line);color:var(--ink);min-height:40px;white-space:nowrap}
 .menu-bars{display:inline-flex;flex-direction:column;gap:4px}
 .menu-bars span{display:block;width:18px;height:2px;background:currentColor;border-radius:2px;transition:transform .2s ease,opacity .2s ease}
@@ -928,7 +883,6 @@ details.up-more[open] summary::after{content:" \25b4"}
 details.up-more[open] summary{border-bottom:1px solid var(--line)}
 details.up-more .unit-grid2{padding:8px 12px 2px}
 </style>
-<script>/* ダークモードの初期値はオフ（明るい表示）。スイッチでオンにしたときだけ切り替わります。 */document.documentElement.setAttribute('data-theme','light');</script>
 <style>
 
 /* ===== 単元ページ・修正履歴ページ・単元一覧（ページ分割） ===== */
@@ -961,9 +915,9 @@ details.up-more .unit-grid2{padding:8px 12px 2px}
 /* ===== トップ：黒帯ヒーロー（帯として復活） ===== */
 body{overflow-x:clip}
 .hero{padding:0 0 16px}
-.hero-box{background:#0f3b4d;color:#fff;border-radius:0;width:100vw;margin-left:calc(50% - 50vw);margin-right:calc(50% - 50vw);padding:42px max(20px,calc((100vw - 1080px)/2 + 18px)) 34px;position:relative;overflow:hidden;box-shadow:inset 0 -5px 0 #ffd23f}
+.hero-box{background:#0f3b4d;color:#fff;border-radius:0;width:100vw;margin-left:calc(50% - 50vw);margin-right:calc(50% - 50vw);padding:56px max(20px,calc((100vw - 1080px)/2 + 18px)) 44px;position:relative;overflow:hidden;box-shadow:inset 0 -5px 0 #ffd23f}
 .hero-box:after{content:"";position:absolute;right:-46px;top:-56px;width:200px;height:200px;background:#ffd23f;border-radius:50%;opacity:.92}
-.hero-box h1{font-size:clamp(30px,5.2vw,46px);max-width:760px;line-height:1.35;position:relative;z-index:1}
+.hero-box h1{font-size:clamp(32px,5.6vw,50px);max-width:760px;line-height:1.35;position:relative;z-index:1}
 .hero-box p{font-size:16.5px;max-width:680px;color:#d6ece8;position:relative;z-index:1;margin:14px 0 0}
 .hero-box .badges{margin-top:16px}
 .hero-box .badges span{font-size:12px;padding:3px 9px}
@@ -985,9 +939,9 @@ body{overflow-x:clip}
 .hero-random a:hover{background:#ffdf6b}
 @media(max-width:700px){
 .hero{padding:0 0 12px}
-.hero-box{padding:30px 18px 26px}
+.hero-box{padding:38px 18px 32px}
 .hero-box:after{width:120px;height:120px;right:-30px;top:-36px}
-.hero-box h1{font-size:27px}
+.hero-box h1{font-size:29px}
 .hero-box p{font-size:14.5px;margin-top:10px}
 .hero-stats{gap:12px 0;margin-top:20px;padding-top:14px}
 .hero-stats .hs{padding:0 14px}
@@ -1069,7 +1023,6 @@ body:has(#quizView:not([hidden])) .mobile-bottom-nav,body:has(#flashView:not([hi
 .calc-tools{display:flex;gap:8px;flex-wrap:wrap;margin:12px 0}
 .calc-tools button{border:2px solid var(--navy);background:var(--paper);color:var(--navy);border-radius:999px;font-weight:800;font-size:13px;padding:7px 13px;min-height:40px;cursor:pointer}
 .calc-tools button.on{background:var(--navy);color:#fff}
-:root[data-theme="dark"] .calc-tools button.on{background:#155e75;border-color:#155e75}
 .calc-tools .tax{border-color:var(--line);color:var(--ink)}
 .calc-pads{display:flex;gap:12px;align-items:flex-start}
 .calc-sci{flex:1 1 46%;display:grid;grid-template-columns:repeat(5,1fr);gap:8px}
@@ -1077,12 +1030,10 @@ body:has(#quizView:not([hidden])) .mobile-bottom-nav,body:has(#flashView:not([hi
 .calc-pads button{border:1px solid var(--line);background:var(--soft);color:var(--ink);border-radius:12px;font-weight:800;font-size:17px;min-height:54px;cursor:pointer;padding:4px 2px}
 .calc-pads button:active{transform:scale(.97)}
 .calc-pads button.op{background:var(--navy);color:#fff;border-color:var(--navy)}
-:root[data-theme="dark"] .calc-pads button.op{background:#155e75;border-color:#155e75}
 .calc-pads button.eq{background:var(--orange);color:#fff;border-color:var(--orange);font-size:20px}
 .calc-pads button.ac{background:#fdeceb;color:#b3271e;border-color:#f3c1bc}
 .calc-pads button.fn{font-size:14px;background:var(--paper)}
 .calc-pads button.mem{font-size:13px;background:var(--paper);color:var(--navy)}
-:root[data-theme="dark"] .calc-pads button.mem{color:#8fd0e6}
 .calc-history{margin-top:16px;border-top:1px solid var(--line);padding-top:12px}
 .calc-history h3{font-size:15px;margin:0 0 8px;color:var(--navy)}
 .calc-history ul{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:6px}
@@ -1106,7 +1057,7 @@ rt{font-size:.5em}
 <div class="topbar-actions">
 <a class="top-quick" href="./">資格・就職対策一覧</a>
 <a class="top-quick top-quick-sub" href="random.html">ランダム問題</a>
-<button type="button" class="theme-toggle switch" role="switch" aria-checked="false" aria-label="ダークモードのオン・オフ"><span class="switch-name">ダークモード</span><span class="switch-track" aria-hidden="true"><span class="switch-knob"></span></span><span class="switch-state" aria-hidden="true">オフ</span></button>
+<a class="top-quick top-quick-sub" href="../">トクナビ総合トップ</a>
 <button type="button" class="menu-btn" id="menuBtn" aria-expanded="false" aria-controls="siteMenu" aria-label="メニューを開く"><span class="menu-bars" aria-hidden="true"><span></span><span></span><span></span></span><span>メニュー</span></button>
 </div>
 </div>
@@ -1118,7 +1069,7 @@ rt{font-size:.5em}
 <a href="bunya.html?cert=shukatsu">就活筆記試験対策プリント</a>
 <a href="bunya.html">分野一覧</a>
 <a href="random.html">ランダム問題</a>
-<a href="../">中学生プリント</a>
+<a href="../junior/">中学生プリント</a>
 <a href="../elementary/">小学生プリント</a>
 </div>
 <div class="menu-group"><h3>資格・就職対策べつ</h3>
@@ -1214,7 +1165,7 @@ rt{font-size:.5em}
 <p class="note" style="margin-top:14px">FP3級・ITパスポート・就活筆記試験対策のプリントとランダム問題（選択式クイズ。就活の判定問題は3択）を公開しています。他の資格も順に追加します。</p>
 </section>
 
-<div class="hero-random"><div class="hr-text"><b>中学生プリントはこちら</b><p>中学生のプリントは、もう使えます。全90単元・1800テーマ・19,125問。数学・英語・理科・国語・社会、英検・漢検・数検の対策もあります。</p></div><a href="../">中学生プリントを開く →</a></div>
+<div class="hero-random"><div class="hr-text"><b>中学生プリントはこちら</b><p>中学生のプリントは、もう使えます。全90単元・1800テーマ・19,125問。数学・英語・理科・国語・社会、英検・漢検・数検の対策もあります。</p></div><a href="../junior/">中学生プリントを開く →</a></div>
 
 <section class="section" aria-label="ご利用について">
 <div class="section-head"><h2>ご利用について</h2><p>資格・就職対策プリントは無料で使えます。登録はいりません。試験の出題範囲や制度は変わることがあるので、最新情報は各試験の公式サイトで確認してください。就活筆記試験対策のプリントとランダム問題は、SPI・玉手箱・TG-WEB・CABなどでよく見られる形式に合わせた非公式のオリジナル問題です。各検査の提供元とは関係がありません。検査名は形式を説明するために挙げています。問題数や制限時間の目安は企業・受検方式により異なります。</p></div>
@@ -1229,7 +1180,7 @@ rt{font-size:.5em}
 
 </main>
 
-<footer><div class="wrap">トクナビ｜資格・就職対策無料プリント — 資格試験と就活筆記試験のための無料学習プリントです。FP3級・ITパスポート・就活筆記試験対策公開中です。プリントはご家庭・職場でそのまま使えます。<br><a href="../">中学生プリント</a> ｜ <a href="../elementary/">小学生プリント</a> ｜ <a href="bunya.html">分野一覧</a> ｜ <a href="#top">トップへ戻る</a> ｜ <a href="#howto">使い方</a><br><a href="../assets/faq.html">よくある質問</a> ｜ <a href="../assets/print-guide.html">スマホからの印刷方法</a> ｜ <a href="../assets/contact.html">お問い合わせ</a> ｜ <a href="../assets/sitemap.html">サイトマップ</a></div></footer>
+<footer><div class="wrap">トクナビ｜資格・就職対策無料プリント — 資格試験と就活筆記試験のための無料学習プリントです。FP3級・ITパスポート・就活筆記試験対策公開中です。プリントはご家庭・職場でそのまま使えます。<br><a href="../junior/">中学生プリント</a> ｜ <a href="../elementary/">小学生プリント</a> ｜ <a href="bunya.html">分野一覧</a> ｜ <a href="#top">トップへ戻る</a> ｜ <a href="#howto">使い方</a><br><a href="../assets/faq.html">よくある質問</a> ｜ <a href="../assets/print-guide.html">スマホからの印刷方法</a> ｜ <a href="../assets/contact.html">お問い合わせ</a> ｜ <a href="../assets/sitemap.html">サイトマップ</a></div></footer>
 
 
 <div class="mobile-search-backdrop" id="mobileSearchBackdrop"></div>
@@ -1373,11 +1324,6 @@ rt{font-size:.5em}
 })();
 </script>
 <script>
-/* ===== ダークモード（表示設定）初期値はオフ。スイッチで切り替えたときだけ変わります ===== */
-function syncThemeBtns(){var dark=document.documentElement.getAttribute('data-theme')==='dark';document.querySelectorAll('.theme-toggle').forEach(function(b){b.setAttribute('aria-checked',dark?'true':'false');b.setAttribute('aria-pressed',dark?'true':'false');var st=b.querySelector('.switch-state');if(st) st.textContent=dark?'オン':'オフ';});document.querySelectorAll('.theme-state-text').forEach(function(el){el.textContent=dark?'現在：オン（暗い表示）':'現在：オフ（明るい表示）';});var tm=document.querySelector('meta[name="theme-color"]');if(tm) tm.setAttribute('content',dark?'#0b181f':'#0f3b4d');}
-function setTheme(t){document.documentElement.setAttribute('data-theme',t);syncThemeBtns();}
-document.querySelectorAll('.theme-toggle').forEach(function(b){b.onclick=function(){setTheme(document.documentElement.getAttribute('data-theme')==='dark'?'light':'dark');};});
-syncThemeBtns();
 </script>
 <script>
 /* ハンバーガーメニュー：開閉・リンクを押したら閉じる・Escと外側タップで閉じる */

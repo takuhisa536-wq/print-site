@@ -1,4 +1,4 @@
-# robots.txt — 中学生プリント（https://takuhisa536-wq.github.io/print-site/）
+# robots.txt — トクナビ（https://tokunavi.work/）
 # AIクローラー・AI検索エンジンのクロールを歓迎します。
 
 # OpenAI（ChatGPT / ChatGPT Search）
@@ -52,4 +52,4 @@ Allow: /
 User-agent: *
 Allow: /
 
-Sitemap: https://takuhisa536-wq.github.io/print-site/sitemap.xml
+Sitemap: https://tokunavi.work/sitemap.xml
