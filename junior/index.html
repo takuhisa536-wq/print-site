@@ -1166,11 +1166,11 @@ body .hero .hero-box h1:has(ruby){line-height:1.8}
 .pdf-btns{gap:8px}
 .pdf-btns a,.pdf-btns button.quiz-open,.pdf-btns button.flash-open{flex:1 1 42%;min-height:48px;font-size:14px}
 .admax-slot{margin:12px 0 2px;padding:8px;min-height:104px}
-.mobile-bottom-nav{left:10px;right:10px;bottom:calc(8px + env(safe-area-inset-bottom));width:auto;padding:3px}
+.mobile-bottom-nav{left:0;right:0;bottom:0;width:auto;padding:3px 0 calc(3px + env(safe-area-inset-bottom));border:none;border-top:1px solid var(--line);border-radius:0;box-shadow:0 -2px 12px rgba(15,59,77,.08)}
 .mobile-bottom-nav a,.mobile-bottom-nav button{flex:1 1 0;min-width:0;min-height:46px;padding:4px 10px;font-size:12.5px;text-align:center}
 .mobile-bottom-nav svg{display:block}
 .mobile-bottom-nav span{line-height:1.2;white-space:nowrap}
-body{padding-bottom:72px}
+body{padding-bottom:calc(72px + env(safe-area-inset-bottom))}
 .back-to-top{width:46px;height:46px;right:12px;bottom:calc(68px + env(safe-area-inset-bottom))}
 }
 @media(max-width:380px){
@@ -1180,6 +1180,18 @@ body{padding-bottom:72px}
 .topbar-actions{gap:3px}
 .topbar .top-quick:not(.top-quick-sub){font-size:10.5px;padding:6px 5px}
 .topbar .menu-btn{min-width:30px;padding:8px 6px}
+}
+</style>
+<style>
+/* 入口カード: スマホだけ畳む（PCは今のまま）2026-12-17 */
+.top-cat-fold>summary{display:none}
+@media(max-width:700px){
+.top-cat-fold{margin-top:14px;border:1px solid var(--line);border-radius:14px;background:var(--paper);padding:0 14px}
+.top-cat-fold>summary{display:flex;justify-content:space-between;align-items:center;gap:10px;cursor:pointer;list-style:none;font-weight:900;color:var(--navy);font-size:16px;padding:14px 2px;min-height:48px}
+.top-cat-fold>summary::-webkit-details-marker{display:none}
+.top-cat-fold>summary:after{content:"開く \25BE";font-size:12.5px;color:var(--teal);white-space:nowrap}
+.top-cat-fold[open]>summary:after{content:"閉じる \25B4"}
+.top-cat-fold .top-cat-cards{margin:0 0 14px}
 }
 </style>
 </head>
@@ -1240,6 +1252,7 @@ body{padding-bottom:72px}
 <div class="gnav-card g2"><a class="gnav-title" href="../assets/units.html?grade=2">中学2年<span class="gnav-go">単元一覧 →</span></a><p class="gnav-note">31単元・620テーマ・確認テスト31本</p><div class="gnav-subjects" aria-label="中学2年の教科を選ぶ"><a href="../assets/units.html?grade=2&amp;subject=%E6%95%B0%E5%AD%A6">数学</a><a href="../assets/units.html?grade=2&amp;subject=%E8%8B%B1%E8%AA%9E">英語</a><a href="../assets/units.html?grade=2&amp;subject=%E7%90%86%E7%A7%91">理科</a><a href="../assets/units.html?grade=2&amp;subject=%E5%9B%BD%E8%AA%9E">国語</a><a href="../assets/units.html?grade=2&amp;subject=%E7%A4%BE%E4%BC%9A">社会</a></div></div>
 <div class="gnav-card g3"><a class="gnav-title" href="../assets/units.html?grade=3">中学3年<span class="gnav-go">単元一覧 →</span></a><p class="gnav-note">29単元・580テーマ・確認テスト29本</p><div class="gnav-subjects" aria-label="中学3年の教科を選ぶ"><a href="../assets/units.html?grade=3&amp;subject=%E6%95%B0%E5%AD%A6">数学</a><a href="../assets/units.html?grade=3&amp;subject=%E8%8B%B1%E8%AA%9E">英語</a><a href="../assets/units.html?grade=3&amp;subject=%E7%90%86%E7%A7%91">理科</a><a href="../assets/units.html?grade=3&amp;subject=%E5%9B%BD%E8%AA%9E">国語</a><a href="../assets/units.html?grade=3&amp;subject=%E7%A4%BE%E4%BC%9A">社会</a></div></div>
 </div>
+<details class="top-cat-fold" id="topCatFold" open><summary>受験・検定・特集はこちら</summary>
 <div class="cards top-cat-cards">
 <article class="card unit-dir-card"><div style="display:flex;gap:6px;flex-wrap:wrap"><span class="pill">高校入試・受験対策</span><span class="pill">ミニ模試225問</span><span class="pill">5教科</span></div><h3>高校入試・受験対策｜5教科ミニ模試225問</h3><p>5教科ミニ模試15セット・225問。答え・解説つきで高校入試対策に。</p><div class="card-btns"><a class="view" href="../assets/exam.html">受験対策ページを開く</a></div></article>
 <article class="card unit-dir-card"><div style="display:flex;gap:6px;flex-wrap:wrap"><span class="pill">英検対策</span><span class="pill">5級〜2級</span><span class="pill">80枚・800問</span></div><h3>英検対策｜級別プリント80枚・800問</h3><p>5級〜2級の単語・文法・読解・リスニング。級別プリント80枚・800問。</p><div class="card-btns"><a class="view" href="../assets/eiken.html">英検対策ページを開く</a></div></article>
@@ -1249,17 +1262,10 @@ body{padding-bottom:72px}
 <article class="card unit-dir-card"><div style="display:flex;gap:6px;flex-wrap:wrap"><span class="pill">長期休み特集</span><span class="pill">冬・春・夏休み</span><span class="pill">1日1枚の復習</span></div><h3>長期休み特集｜冬休み・春休み・夏休みの復習</h3><p>冬・春・夏休みの復習プリントを集めた特集。1日1枚の復習に。</p><div class="card-btns"><a class="view" href="../holiday.html">特集ページを開く</a></div></article>
 <article class="card unit-dir-card"><div style="display:flex;gap:6px;flex-wrap:wrap"><span class="pill">資格・就職対策プリント</span><span class="pill">FP3級</span><span class="pill">ITパスポート</span><span class="pill">就活筆記試験対策</span></div><h3>資格・就職対策プリント｜FP3級・ITパスポート・就活筆記試験対策</h3><p>FP3級・ITパスポート・就活筆記試験対策の解説プリント36枚・筆記プリント360枚とランダム問題1,800問を公開中。</p><div class="card-btns"><a class="view" href="../shikaku/">資格・就職対策プリントを見る</a></div></article>
 </div>
+</details>
 <div class="hero-random"><div class="hr-text"><b>ランダム問題に挑戦する</b><p>学年・教科・単元を選ぶと、その範囲から10問をランダムで出します。ヒント・答え・解説つきの4択形式です（難易度「やさしい」では約3分の1が○×形式です）。</p></div><a href="../assets/random.html">10問に挑戦する →</a></div>
 </section>
 
-<section class="section" id="amazon"><div class="section-head"><h2>Amazonでそろえる学習グッズ｜参考書・プリント用紙・文房具</h2><p>プリントと合わせて使うものだけを紹介します。このページのリンクはAmazonアソシエイト・リンクです（リンク経由で購入されると、サイト運営の助けになります）。</p></div>
-<div class="amazon-grid">
-<div class="amazon-box"><h3>参考書・問題集</h3><p>プリントで基礎を練習したあとの仕上げに。中学5教科の参考書や問題集をAmazonで探せます。</p><a class="amazon-btn is-disabled" id="amzBooks" href="#amazon" aria-disabled="true">Amazonで見る</a></div>
-<div class="amazon-box"><h3>プリント用紙・ノート</h3><p>印刷用のA4コピー用紙や、計算・メモ用のノートなど、毎日使う消耗品です。</p><a class="amazon-btn is-disabled" id="amzPaper" href="#amazon" aria-disabled="true">Amazonで見る</a></div>
-<div class="amazon-box"><h3>文房具</h3><p>書きやすいペンや蛍光ペンなど、勉強のときに使う文房具です。</p><a class="amazon-btn is-disabled" id="amzStationery" href="#amazon" aria-disabled="true">Amazonで見る</a></div>
-</div>
-<p class="amazon-note" id="amazonStatus" hidden></p>
-</section>
 
 <div class="today-card" aria-label="今日の進捗">
 <span class="today-title">今日の進捗</span>
@@ -3253,30 +3259,6 @@ window.addEventListener('resize',toggleBackToTop);
 toggleBackToTop();
 if(backToTopBtn){backToTopBtn.addEventListener('click',function(){var reduce=window.matchMedia('(prefers-reduced-motion: reduce)').matches; window.scrollTo({top:0,behavior:reduce?'auto':'smooth'});});}
 
-/* ===== サイト最後のAmazonリンク（Amazonアソシエイト） ===== */
-/* 設定：Amazonアソシエイトで作ったリンク先URLを、次の "" の中に入れてください。入れると、対応する「Amazonで見る」ボタンが自動で有効になります。例: books: "https://www.amazon.co.jp/...（自分のアソシエイトリンク）" */
-var AMAZON_LINKS = { books: "", paper: "", stationery: "" };
-function amazonRefreshLinks(){
-  var pairs=[["amzBooks",AMAZON_LINKS.books],["amzPaper",AMAZON_LINKS.paper],["amzStationery",AMAZON_LINKS.stationery]];
-  var status=document.getElementById('amazonStatus');
-  var any=false;
-  pairs.forEach(function(pr){
-    var el=document.getElementById(pr[0]); if(!el) return;
-    if(pr[1]){ any=true; el.href=pr[1]; el.target="_blank"; el.rel="noopener sponsored"; el.classList.remove('is-disabled'); el.removeAttribute('aria-disabled'); }
-    else { el.classList.add('is-disabled'); el.setAttribute('aria-disabled','true'); }
-  });
-  if(status){ status.hidden = !any; status.textContent = any ? "リンク先はAmazonのページです。価格や在庫はリンク先で確認してください。" : ""; }
-}
-(function(){
-  amazonRefreshLinks();
-  ['amzBooks','amzPaper','amzStationery'].forEach(function(id){
-    var el=document.getElementById(id); if(!el) return;
-    el.addEventListener('click',function(e){
-      if(el.classList.contains('is-disabled')){ e.preventDefault(); var st=document.getElementById('amazonStatus'); if(st){ st.scrollIntoView({behavior:'smooth',block:'center'}); } }
-    });
-  });
-})();
-
 /* ===== 画面切り替えの共通処理 ===== */
 function hideAllViews(){
  ['quizView','flashView','pomoView','drillView','ytView','calcView'].forEach(function(id){ var el=document.getElementById(id); if(el) el.hidden=true; });
@@ -3949,6 +3931,10 @@ if(location.hash) applyRoute();
 <script>
 /* 折りたたみ内のアンカー（#kaisetsu/#howto/#usage/#grade1等）へ来たら開く */
 (function(){function openFold(){var h=location.hash;if(!h||h.indexOf('#/')===0)return;try{var el=document.querySelector(h);if(!el)return;var d=el.closest?el.closest('details.top-fold'):null;if(d&&!d.open){d.open=true;}}catch(e){}}window.addEventListener('hashchange',openFold);openFold();})();
+</script>
+<script>
+/* 入口カード: スマホ幅では最初は閉じ、PCでは開いたまま */
+(function(){var d=document.getElementById('topCatFold');if(!d)return;var mq=window.matchMedia('(max-width:700px)');function apply(){d.open=!mq.matches;}apply();if(mq.addEventListener)mq.addEventListener('change',apply);else if(mq.addListener)mq.addListener(apply);})();
 </script>
 </body>
 </html>
