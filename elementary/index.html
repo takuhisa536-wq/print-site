@@ -1081,6 +1081,74 @@ details.unit-fold>summary.unit-group:after{content:"開く ▾";position:absolut
 details.unit-fold[open]>summary.unit-group:after{content:"閉じる ▴"}
 details.unit-fold>.cards{margin-top:14px}
 </style>
+
+<style id="tokunavi-mobile-hero-fix">
+@media(max-width:700px){
+.topbar-in{flex-direction:row!important;flex-wrap:nowrap!important;align-items:center;gap:6px;padding:6px 0!important}
+.topbar .logo{font-size:13px;gap:5px;white-space:nowrap;min-width:0}
+.topbar .logo img{height:24px;width:auto}
+.topbar-actions{gap:5px;margin-left:auto;flex:none}
+.topbar .top-quick,.topbar .menu-btn{font-size:12px;padding:7px 9px;min-height:36px;gap:5px}
+.hero{padding:0 0 10px!important}
+.hero-box{padding:18px 16px 16px!important}
+.hero-box:after{width:90px;height:90px;right:-24px;top:-28px}
+body .hero .hero-box h1{font-size:22px;line-height:1.45}
+body .hero .hero-box p{font-size:13px;line-height:1.6;margin-top:7px}
+body .hero .hero-box p:has(ruby){line-height:1.95}
+body .hero .hero-box h1:has(ruby){line-height:1.8}
+.hero-box .badges{gap:4px;margin-top:9px}
+.hero-box .badges span{font-size:10.5px;padding:2px 7px;line-height:1.45}
+.hero-stats{display:grid;grid-template-columns:1fr 1fr;gap:11px 0;margin-top:13px;padding-top:11px}
+.hero-stats .hs{padding:0 12px;border-left:1px solid rgba(255,255,255,.18);min-width:0}
+.hero-stats .hs:nth-child(odd){padding-left:0;border-left:none}
+.hero-stats .hs b{font-size:18px;line-height:1.25}
+.hero-stats .hs span{display:block;font-size:11px;line-height:1.45;margin-top:1px}
+.hero-random{margin-top:10px;padding:12px 14px;gap:8px}
+.hero-random .hr-text b{font-size:15px}
+.hero-random .hr-text p{font-size:12px;line-height:1.55}
+.hero-random a{padding:8px 14px;min-height:40px;font-size:13px}
+.portal-card{padding:16px}
+.portal-card h3{font-size:19px}
+.portal-card p{font-size:13px;line-height:1.6}
+.portal-card .go{padding:9px 16px;min-height:42px;margin-top:10px}
+}
+</style>
+<style>@media(max-width:700px){.topbar .top-quick{display:none!important}}</style>
+<style>
+/* スマホ最適化 2026-12-17: ヘッダー1行化＋小さく直せる範囲（PC表示は不変） */
+@media(max-width:700px){
+.topbar-in{flex-direction:row!important;flex-wrap:nowrap!important;align-items:center;gap:5px;padding:6px 0!important}
+.topbar .logo{font-size:11px;gap:3px;white-space:nowrap;min-width:0;flex:none}
+.topbar .logo img{height:20px;width:auto}
+.topbar-actions{gap:5px;margin-left:auto;flex:none;flex-wrap:nowrap}
+.topbar .top-quick:not(.top-quick-sub){display:inline-flex!important;font-size:11px;padding:6px 8px;min-height:36px;white-space:nowrap}
+.topbar .menu-btn{font-size:0;padding:8px 9px;min-height:36px;min-width:34px;justify-content:center;gap:0}
+.topbar .menu-btn>span:last-child{display:none}
+.section{padding:14px 0}
+.grade-grid,.gnav-grid{gap:8px;margin:10px 0}
+.grade-card,.gnav-card{padding:12px 14px;min-height:0}
+.grade-card strong{font-size:18px}
+.filters{gap:6px;margin:6px 0}
+.filters button{min-height:42px;padding:8px 12px;font-size:13px}
+.cards,.unit-cards{gap:10px}
+.card{padding:14px 12px;gap:6px}
+.card-btns{gap:8px}
+.card-btns>*{flex:1 1 42%}
+.card button.view,.card a.pdf,.card button.quiz-card{min-height:46px;font-size:14px}
+.pdf-btns{gap:8px}
+.pdf-btns a,.pdf-btns button.quiz-open,.pdf-btns button.flash-open{flex:1 1 42%;min-height:48px;font-size:14px}
+.admax-slot{margin:12px 0 2px;padding:8px;min-height:104px}
+.mobile-bottom-nav{bottom:8px;width:calc(100% - 20px);padding:3px}
+.mobile-bottom-nav a,.mobile-bottom-nav button{min-height:46px;padding:4px 10px;font-size:12.5px}
+body{padding-bottom:72px}
+.back-to-top{width:46px;height:46px;right:12px;bottom:calc(68px + env(safe-area-inset-bottom))}
+}
+@media(max-width:380px){
+.topbar .logo{font-size:10.5px}
+.topbar .logo img{height:18px}
+.topbar .top-quick:not(.top-quick-sub){font-size:10.5px;padding:6px}
+}
+</style>
 </head>
 <body>
 <header class="topbar"><div class="wrap topbar-in">
