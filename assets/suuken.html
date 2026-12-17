@@ -149,12 +149,12 @@ footer{padding:28px 0 40px;color:var(--muted);font-size:13px;border-top:1px soli
 <style>
 /* スマホ最適化 2026-12-17: ヘッダー1行化＋小さく直せる範囲（PC表示は不変） */
 @media(max-width:700px){
-.topbar-in{flex-direction:row!important;flex-wrap:nowrap!important;align-items:center;gap:5px;padding:6px 0!important}
-.topbar .logo{font-size:11px;gap:3px;white-space:nowrap;min-width:0;flex:none}
-.topbar .logo img{height:20px;width:auto}
-.topbar-actions{gap:5px;margin-left:auto;flex:none;flex-wrap:nowrap}
-.topbar .top-quick:not(.top-quick-sub){display:inline-flex!important;font-size:11px;padding:6px 8px;min-height:36px;white-space:nowrap}
-.topbar .menu-btn{font-size:0;padding:8px 9px;min-height:36px;min-width:34px;justify-content:center;gap:0}
+.topbar-in{flex-direction:row!important;flex-wrap:nowrap!important;align-items:center;gap:6px;padding:8px 0!important}
+.topbar .logo{font-size:12.5px;gap:4px;white-space:nowrap;min-width:0;flex:none}
+.topbar .logo img{height:23px;width:auto}
+.topbar-actions{gap:6px;margin-left:auto;flex:none;flex-wrap:nowrap}
+.topbar .top-quick:not(.top-quick-sub){display:inline-flex!important;font-size:11.5px;padding:7px 10px;min-height:38px;white-space:nowrap}
+.topbar .menu-btn{font-size:0;padding:8px 10px;min-height:38px;min-width:38px;justify-content:center;gap:0}
 .topbar .menu-btn>span:last-child{display:none}
 .section{padding:14px 0}
 .grade-grid,.gnav-grid{gap:8px;margin:10px 0}
@@ -176,9 +176,12 @@ body{padding-bottom:72px}
 .back-to-top{width:46px;height:46px;right:12px;bottom:calc(68px + env(safe-area-inset-bottom))}
 }
 @media(max-width:380px){
-.topbar .logo{font-size:10.5px}
-.topbar .logo img{height:18px}
-.topbar .top-quick:not(.top-quick-sub){font-size:10.5px;padding:6px}
+.topbar-in{gap:3px}
+.topbar .logo{font-size:11.5px}
+.topbar .logo img{height:20px}
+.topbar-actions{gap:3px}
+.topbar .top-quick:not(.top-quick-sub){font-size:10.5px;padding:6px 5px}
+.topbar .menu-btn{min-width:32px;padding:8px 7px}
 }
 </style>
 </head>
