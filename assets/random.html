@@ -144,7 +144,32 @@ footer{border-top:2px solid var(--line);margin-top:32px;padding:14px 16px;font-s
 .k-share .sx{background:#000;color:#fff}
 .k-share .sl{background:#06c755;color:#fff}
 .k-share .si{background:#0e7c6b;color:#fff}
-@media (max-width:520px){.k-qtext{font-size:19px}.k-tile{font-size:16px;min-height:76px}.k-score{margin-left:0}}
+@media (max-width:520px){
+/* スマホ試作 2026-12-17（中学部のみ）：選択肢カードを小さくし、問題文＋選択肢4つを1画面に収める。色・形は不変、大きさと余白のみ */
+.kgame{padding:10px 10px 12px}
+.k-hud{flex-wrap:nowrap;gap:5px}
+.k-qcount{font-size:11px;padding:3px 6px;white-space:nowrap}
+.k-iconbtn{font-size:10px;padding:4px 5px;min-height:34px;white-space:nowrap}
+.k-score{font-size:12px;padding:3px 7px;margin-left:auto;white-space:nowrap}
+.k-combo{margin-top:6px;font-size:13px;padding:3px 12px}
+.k-timewrap{height:8px;margin-top:8px}
+.k-meta{margin:6px 0 0}
+.k-meta .pill,.k-src .pill{font-size:11px;padding:2px 7px;margin:0 3px 3px 0}
+.k-qcard{padding:12px;margin-top:8px}
+.k-qtext{font-size:17px;line-height:1.45;margin:6px 0 2px}
+.hintbtn{font-size:13px;min-height:32px;padding:2px 0}
+.k-choices{gap:8px;margin-top:10px}
+.k-tile{font-size:15px;min-height:58px;padding:10px 12px;gap:8px}
+.k-oxstmt{margin-top:8px;padding:10px}
+.k-oxstmt small{font-size:13px}
+.k-oxtext{font-size:18px}
+.k-tile.ox{min-height:84px}
+.k-tile.ox .ox-mark{font-size:36px}
+.k-tile.ox .ox-label{font-size:14px}
+.k-banner{margin-top:10px;padding:10px;font-size:17px}
+.k-expbox{margin-top:10px;padding:10px 12px;font-size:14px}
+.k-next{margin-top:10px;min-height:52px;font-size:17px}
+}
 @media (prefers-reduced-motion: reduce){.k-combo.pop,.k-banner,.k-qcard.flash-ok,.k-qcard.flash-ng,.k-tile.wrong{animation:none}.k-confetti{display:none}}
 
 
