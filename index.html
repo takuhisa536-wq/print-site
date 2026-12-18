@@ -140,7 +140,6 @@ body .hero .hero-box h1:has(ruby){line-height:1.8}
 .mobile-bottom-nav svg{display:block}
 .mobile-bottom-nav span{line-height:1.2;white-space:nowrap}
 body{padding-bottom:calc(72px + env(safe-area-inset-bottom))}
-.back-to-top{width:46px;height:46px;right:12px;bottom:calc(68px + env(safe-area-inset-bottom))}
 }
 @media(max-width:380px){
 .topbar-in{gap:3px;padding-right:3px!important}
@@ -151,12 +150,14 @@ body{padding-bottom:calc(72px + env(safe-area-inset-bottom))}
 .topbar .menu-btn{min-width:30px;padding:8px 6px}
 }
 </style>
+<link rel="preload" as="script" href="assets/site-search.js"><style id="tn-header-critical">@media(max-width:767px){.topbar .topbar-actions .top-quick,.topbar .topbar-in .top-quick,.topbar .top-quick,.topbar .nav,.topbar .theme-toggle{display:none!important}.topbar-in{gap:4px;flex-wrap:nowrap}.topbar .logo{flex:none;white-space:nowrap;min-width:0;font-size:12.5px!important;gap:4px}.topbar .logo img{height:23px!important;width:auto}.topbar-actions{gap:2px;flex:none;margin-left:auto;flex-wrap:nowrap}.topbar .menu-btn{flex:0 0 34px;min-width:34px;order:99}}</style>
 </head>
 <body>
 <header class="topbar"><div class="wrap topbar-in">
 <a class="logo" href="./"><img src="assets/tokunavi-logo.svg" alt="トクナビ" width="105" height="34"> トクナビ</a>
 <a class="top-quick" href="junior/">中学生プリント</a>
 </div></header>
+<script src="assets/site-search.js" data-root="" data-section="" data-portal="1"></script>
 
 <main class="wrap">
 <section class="hero"><div class="hero-box">
@@ -213,6 +214,5 @@ body{padding-bottom:calc(72px + env(safe-area-inset-bottom))}
 </nav>
 <p>トクナビ｜無料の学習プリント・資格対策サイト（小学生・中学生・検定）</p>
 </div></footer>
-<script src="assets/site-search.js" data-root="" data-section="" data-portal="1" defer></script>
 </body>
 </html>

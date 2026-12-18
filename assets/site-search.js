@@ -96,21 +96,22 @@ var css=""
 +"body.tn-search-open .tn-menu-panel{display:none}"
 +"body.tn-search-open .topbar .tn-search{display:block;position:absolute;left:8px;right:8px;top:50%;transform:translateY(-50%);max-width:none;margin:0;z-index:70}"
 +"body.tn-search-open .topbar-in>*:not(.tn-search),body.tn-search-open .topbar.tn-plain>*:not(.tn-search){visibility:hidden}"
++"body.tn-search-open .topbar .top-quick{display:none!important}"
 +".tn-search-results{max-height:60vh}"
 +"}"
 +"@media(min-width:768px){"
-+"/* PC版YouTube参考：左端ハンバーガー＋ロゴ＋部門名｜中央に大きな検索バー｜右にボタン類（全幅） */"
++"/* PC版YouTube参考：ロゴ＋部門名｜中央に大きな検索バー｜右にボタン類｜右端ハンバーガー（全幅） */"
 +".tn-search-close{display:none}"
 +".topbar-in{max-width:none!important;padding:8px 16px!important;gap:14px;justify-content:flex-start}"
 +".topbar.tn-plain{padding:8px 16px;gap:14px;position:sticky;top:0;z-index:55;background:var(--bg,#fff)}"
 +".topbar .logo{flex:none;white-space:nowrap}"
 +".topbar .tn-search{flex:1 1 320px;max-width:640px;margin:0 auto}"
-+".topbar .tn-search-box{min-height:44px;padding:0 0 0 18px;overflow:hidden}"
-+".topbar .tn-search input{order:1;font-size:15px;padding:10px 8px 10px 0}"
-+".topbar .tn-search-icon{order:2;align-self:stretch;width:64px;justify-content:center;background:#f0f2f3;border-left:1px solid var(--line,#dde6ea);color:var(--navy,#0f3b4d);cursor:pointer}"
++".topbar .tn-search-box{min-height:44px;padding:0 0 0 18px;gap:0;overflow:hidden}"
++".topbar .tn-search input{order:1;font-size:15px;padding:10px 12px 10px 0}"
++".topbar .tn-search-icon{order:2;align-self:stretch;width:64px;justify-content:center;align-items:center;background:#f0f2f3;border-left:1px solid var(--line,#dde6ea);color:var(--navy,#0f3b4d);cursor:pointer}"
 +".topbar .tn-search-icon svg{width:20px;height:20px}"
 +".topbar-actions{flex:none;margin-left:0;order:3}"
-+".topbar .menu-btn,.tn-menu-btn{order:0}"
++".topbar .menu-btn,.tn-menu-btn{order:99}"
 +".topbar .logo,.tn-mobile-brand{order:1}"
 +".topbar .tn-search{order:2}"
 +".topbar-in>.top-quick,.topbar.tn-plain>.top-quick{order:3;flex:none}"
@@ -121,10 +122,10 @@ var css=""
 +".topbar .menu-btn>span:last-child{display:none}"
 +".tn-menu-bars{display:inline-flex;flex-direction:column;gap:5px}"
 +".tn-menu-bars span{display:block;width:20px;height:2.5px;border-radius:2px;background:var(--navy,#0f3b4d)}"
-+"/* メニューはYouTubeのように左から開くドロワー（既存パネル・新規パネル共通） */"
-+".topbar .menu-panel{position:absolute;left:0;right:auto;top:100%;width:min(380px,92vw);border-right:1px solid var(--line,#dde6ea);border-radius:0 0 16px 0}"
++"/* メニューは右端ハンバーガーに合わせて右から開くドロワー（既存パネル・新規パネル共通） */"
++".topbar .menu-panel{position:absolute;left:auto;right:0;top:100%;width:min(380px,92vw);border-left:1px solid var(--line,#dde6ea);border-radius:0 0 0 16px}"
 +".topbar .menu-panel .menu-grid{grid-template-columns:1fr;max-width:none;margin:0;padding:14px 12px 18px}"
-+".tn-menu-panel{position:absolute;left:0;right:auto;top:100%;z-index:65;width:min(340px,92vw);max-height:calc(100vh - 60px);overflow-y:auto;background:#fff;border-bottom:1px solid var(--line,#dde6ea);border-right:1px solid var(--line,#dde6ea);border-radius:0 0 16px 0;box-shadow:0 14px 30px rgba(15,59,77,.16);padding:8px 16px 14px}"
++".tn-menu-panel{position:absolute;left:auto;right:0;top:100%;z-index:65;width:min(340px,92vw);max-height:calc(100vh - 60px);overflow-y:auto;background:#fff;border-bottom:1px solid var(--line,#dde6ea);border-left:1px solid var(--line,#dde6ea);border-radius:0 0 0 16px;box-shadow:0 14px 30px rgba(15,59,77,.16);padding:8px 16px 14px}"
 +".tn-menu-panel[hidden]{display:none}"
 +".tn-menu-panel a{display:block;padding:10px 4px;text-decoration:none;font-weight:800;color:var(--navy,#0f3b4d);border-bottom:1px solid #eef3f5}"
 +".tn-menu-panel a:last-child{border-bottom:none}"
@@ -202,7 +203,13 @@ Array.prototype.forEach.call(logoLink.childNodes,function(n){
 if(n.nodeType===3&&n.textContent.trim()==="トクナビ")n.textContent="";
 });
 }
-var hs=buildSearch("単元名・キーワードで検索（例：一次方程式、過去形、FP3級）");
+var placeholderBySection={
+"elementary":"単元名・キーワードで検索（例：たし算、県庁所在地、英単語）",
+"junior":"単元名・キーワードで検索（例：一次方程式、過去形、県庁所在地）",
+"shikaku":"単元名・キーワードで検索（例：FP3級、SPI計算、ITパスポート）",
+"kentei":"単元名・キーワードで検索（例：英検5級、漢検、数検）"
+};
+var hs=buildSearch(placeholderBySection[section]||"単元名・キーワードで検索（例：一次方程式、過去形、FP3級）");
 var actions=header.querySelector(".topbar-actions");
 if(actions)header.insertBefore(hs.wrap,actions);else header.appendChild(hs.wrap);
 var btn=document.createElement("button");
@@ -285,8 +292,8 @@ if(ev.key==="Escape"&&!panel.hidden){panel.hidden=true;mbtn.setAttribute("aria-e
 }
 }
 
-/* 総合トップ検索エリア */
-if(isPortal){
+/* 総合トップ検索エリア（スクリプトはヘッダー直後で実行されるため、ヒーロー未解析なら解析完了を待つ） */
+function initPortal(){
 var hero=document.querySelector(".hero");
 var sec=document.createElement("section");sec.className="tn-portal-search";
 sec.setAttribute("aria-label","サイト横断検索");
@@ -311,5 +318,10 @@ tags.appendChild(b);
 sec.appendChild(tags);
 if(hero&&hero.parentNode)hero.parentNode.insertBefore(sec,hero.nextSibling);
 else{var main=document.querySelector("main");if(main)main.insertBefore(sec,main.firstChild);}
+}
+if(isPortal){
+if(document.readyState==="loading"&&!document.querySelector(".hero")){
+document.addEventListener("DOMContentLoaded",initPortal);
+}else initPortal();
 }
 })();
