@@ -67,12 +67,32 @@ var css=""
 +".tn-search-close{flex:none;border:none;background:transparent;font-size:16px;padding:6px;cursor:pointer;color:#5a7180}"
 +"@media(max-width:767px){"
 +".tn-search{display:none}"
-+".tn-search-btn{display:inline-flex;align-items:center;justify-content:center}"
++".tn-search-btn{display:inline-flex;align-items:center;justify-content:center;flex:0 0 38px;width:38px;min-width:38px;padding:8px 7px;margin-left:auto}"
+/* YouTubeスマホ版参考：ロゴ｜サイトの名前｜検索｜ハンバーガー（区切り線なし）。白帯のボタン類は全部ハンバーガーメニューへ収め、スマホだけ隠す（PCは現状維持） */
++".topbar-in{gap:4px;flex-wrap:nowrap}"
++".topbar .logo{flex:none;white-space:nowrap;min-width:0;font-size:12.5px!important;gap:4px}"
++".topbar .logo img{height:23px!important;width:auto}"
++".topbar.tn-plain{gap:4px;flex-wrap:nowrap;padding:8px 12px}"
++".topbar-actions{gap:2px;flex:none;margin-left:auto;flex-wrap:nowrap}"
++".topbar .menu-btn{flex:0 0 34px;min-width:34px}"
++".topbar .top-quick,.topbar .nav,.topbar .theme-toggle{display:none!important}"
++".tn-hide-mobile{display:none!important}"
++".tn-mobile-brand{display:flex;align-items:center;gap:4px;flex:none;white-space:nowrap;font-size:12.5px;font-weight:900;color:var(--navy,#0f3b4d)}"
++".tn-mobile-brand a{color:inherit;text-decoration:none;display:inline-flex;align-items:center}"
++".tn-mobile-brand img{height:23px;width:auto;display:block}"
++".tn-menu-btn{display:inline-flex;align-items:center;justify-content:center;flex:0 0 34px;width:34px;min-width:34px;min-height:38px;padding:8px 6px;border:none;background:transparent;cursor:pointer}"
++".tn-menu-bars{display:inline-flex;flex-direction:column;gap:5px}"
++".tn-menu-bars span{display:block;width:20px;height:2.5px;border-radius:2px;background:var(--navy,#0f3b4d)}"
++".tn-menu-panel{position:absolute;left:0;right:0;top:100%;z-index:65;background:#fff;border-bottom:1px solid var(--line,#dde6ea);box-shadow:0 14px 30px rgba(15,59,77,.16);padding:8px 16px 14px}"
++".tn-menu-panel[hidden]{display:none}"
++".tn-menu-panel a{display:block;padding:10px 4px;text-decoration:none;font-weight:800;color:var(--navy,#0f3b4d);border-bottom:1px solid #eef3f5}"
++".tn-menu-panel a:last-child{border-bottom:none}"
++"body.tn-search-open .tn-menu-panel{display:none}"
 +"body.tn-search-open .topbar .tn-search{display:block;position:absolute;left:8px;right:8px;top:50%;transform:translateY(-50%);max-width:none;margin:0;z-index:70}"
 +"body.tn-search-open .topbar-in>*:not(.tn-search),body.tn-search-open .topbar.tn-plain>*:not(.tn-search){visibility:hidden}"
 +".tn-search-results{max-height:60vh}"
 +"}"
-+"@media(min-width:768px){.tn-search-close{display:none}}"
++"@media(min-width:768px){.tn-search-close{display:none}.tn-mobile-brand,.tn-menu-btn,.tn-menu-panel,.tn-mobile-extra{display:none!important}}"
 +".tn-portal-search{margin:18px 0 6px;background:#fff;border:1px solid var(--line,#dde6ea);border-radius:18px;padding:16px;box-shadow:0 4px 16px rgba(15,59,77,.06)}"
 +".tn-portal-search .tn-search{max-width:none;margin:0}"
 +".tn-portal-search .tn-search-box{min-height:52px;padding:0 16px;border-width:2px}"
@@ -146,6 +166,61 @@ document.body.classList.add("tn-search-open");
 loadIndex();
 setTimeout(function(){hs.input.focus();},30);
 });
+/* スマホ最終形：ロゴ｜サイトの名前｜検索｜ハンバーガー。ボタン類はメニューへ（消さない） */
+var outer=header.closest(".topbar")||header;
+if(getComputedStyle(outer).position==="static")outer.style.position="relative";
+if(!header.querySelector(".logo")){
+Array.prototype.forEach.call(header.children,function(el){
+if(el!==hs.wrap&&el!==btn)el.classList.add("tn-hide-mobile");
+});
+var dept={"elementary":["小学生プリント","elementary/"],"junior":["中学生プリント","junior/"],
+"shikaku":["資格・就職対策プリント","shikaku/"],"kentei":["中学生プリント","junior/"]}[section]||["トクナビ",""];
+var brand=document.createElement("span");brand.className="tn-mobile-brand";
+brand.innerHTML='<a href="'+root+'" aria-label="トクナビ総合トップ"><img src="'+root+'assets/tokunavi-logo.svg" alt="トクナビ"></a>'
++'<a href="'+root+dept[1]+'">'+dept[0]+'</a>';
+header.insertBefore(brand,header.firstChild);
+}
+var harvested=[];
+outer.querySelectorAll(".top-quick,.nav a").forEach(function(a){
+var key=a.href+"|"+a.textContent.trim();
+if(!harvested.some(function(x){return x.key===key;}))harvested.push({key:key,href:a.href,text:a.textContent.trim()});
+});
+[["トクナビ総合トップ",""],["小学生プリント","elementary/"],["中学生プリント","junior/"],
+["資格・就職対策プリント","shikaku/"],["プリント一覧","assets/units.html"]].forEach(function(pair){
+var href=new URL(root+pair[1],location.href).href;
+if(!harvested.some(function(x){return x.href===href;}))harvested.push({key:href+"|"+pair[0],href:href,text:pair[0]});
+});
+var existingMenu=outer.querySelector(".menu-btn");
+var existingPanel=document.getElementById("siteMenu");
+if(existingMenu&&existingPanel){
+var inPanel={};
+existingPanel.querySelectorAll("a").forEach(function(a){inPanel[a.href]=true;});
+var missing=harvested.filter(function(x){return !inPanel[x.href];});
+if(missing.length){
+var extra=document.createElement("div");extra.className="menu-group tn-mobile-extra";
+extra.innerHTML="<h3>メニュー</h3>"+missing.map(function(x){
+return '<a href="'+x.href+'">'+x.text+"</a>";}).join("");
+var grid=existingPanel.querySelector(".menu-grid")||existingPanel;
+grid.appendChild(extra);
+}
+}else{
+var mbtn=document.createElement("button");
+mbtn.type="button";mbtn.className="tn-menu-btn";mbtn.setAttribute("aria-label","メニューを開く");
+mbtn.setAttribute("aria-expanded","false");
+mbtn.innerHTML='<span class="tn-menu-bars" aria-hidden="true"><span></span><span></span><span></span></span>';
+var panel=document.createElement("nav");panel.className="tn-menu-panel";panel.hidden=true;
+panel.setAttribute("aria-label","サイトメニュー");
+panel.innerHTML=harvested.map(function(x){return '<a href="'+x.href+'">'+x.text+"</a>";}).join("");
+if(actions)actions.appendChild(mbtn);else header.appendChild(mbtn);
+outer.appendChild(panel);
+mbtn.addEventListener("click",function(){
+panel.hidden=!panel.hidden;
+mbtn.setAttribute("aria-expanded",panel.hidden?"false":"true");
+});
+document.addEventListener("click",function(ev){
+if(!panel.hidden&&!outer.contains(ev.target)){panel.hidden=true;mbtn.setAttribute("aria-expanded","false");}
+});
+}
 }
 
 /* 総合トップ検索エリア */
