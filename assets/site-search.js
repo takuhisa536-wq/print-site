@@ -65,6 +65,11 @@ var css=""
 +".tn-search-btn{display:none;flex:none;border:none;background:transparent;color:var(--navy,#0f3b4d);line-height:0;padding:8px 6px;cursor:pointer;min-width:34px;min-height:38px}"
 +".tn-search-btn svg{width:20px;height:20px;display:block}"
 +".tn-search-close{flex:none;border:none;background:transparent;font-size:16px;padding:6px;cursor:pointer;color:#5a7180}"
+/* 文字だけヘッダー用のブランド（ロゴ＋部門名）。PC・スマホ共通、大きさだけ切り替える */
++".tn-mobile-brand{display:flex;align-items:center;gap:8px;flex:none;white-space:nowrap;font-size:17px;font-weight:900;color:var(--navy,#0f3b4d)}"
++".tn-mobile-brand a{color:inherit;text-decoration:none;display:inline-flex;align-items:center}"
++".tn-mobile-brand img{height:34px;width:auto;display:block}"
++".tn-pc-quick{text-decoration:none;font-weight:800;font-size:14px;padding:9px 16px;border-radius:999px;background:var(--navy,#0f3b4d);color:#fff;min-height:40px;display:inline-flex;align-items:center;white-space:nowrap;flex:none}"
 +"@media(max-width:767px){"
 +".tn-search{display:none}"
 +".tn-search-btn{display:inline-flex;align-items:center;justify-content:center;flex:0 0 38px;width:38px;min-width:38px;padding:8px 7px;margin-left:auto}"
@@ -74,13 +79,13 @@ var css=""
 +".topbar .logo img{height:23px!important;width:auto}"
 +".topbar.tn-plain{gap:4px;flex-wrap:nowrap;padding:8px 12px}"
 +".topbar-actions{gap:2px;flex:none;margin-left:auto;flex-wrap:nowrap}"
-+".topbar .menu-btn{flex:0 0 34px;min-width:34px}"
++".topbar .menu-btn{flex:0 0 34px;min-width:34px;order:99}"
 +".topbar .top-quick,.topbar .nav,.topbar .theme-toggle{display:none!important}"
 +".tn-hide-mobile{display:none!important}"
 +".tn-mobile-brand{display:flex;align-items:center;gap:4px;flex:none;white-space:nowrap;font-size:12.5px;font-weight:900;color:var(--navy,#0f3b4d)}"
 +".tn-mobile-brand a{color:inherit;text-decoration:none;display:inline-flex;align-items:center}"
 +".tn-mobile-brand img{height:23px;width:auto;display:block}"
-+".tn-menu-btn{display:inline-flex;align-items:center;justify-content:center;flex:0 0 34px;width:34px;min-width:34px;min-height:38px;padding:8px 6px;border:none;background:transparent;cursor:pointer}"
++".tn-menu-btn{display:inline-flex;align-items:center;justify-content:center;order:99;flex:0 0 34px;width:34px;min-width:34px;min-height:38px;padding:8px 6px;border:none;background:transparent;cursor:pointer}"
 +".tn-menu-bars{display:inline-flex;flex-direction:column;gap:5px}"
 +".tn-menu-bars span{display:block;width:20px;height:2.5px;border-radius:2px;background:var(--navy,#0f3b4d)}"
 +".tn-menu-panel{position:absolute;left:0;right:0;top:100%;z-index:65;background:#fff;border-bottom:1px solid var(--line,#dde6ea);box-shadow:0 14px 30px rgba(15,59,77,.16);padding:8px 16px 14px}"
@@ -92,7 +97,43 @@ var css=""
 +"body.tn-search-open .topbar-in>*:not(.tn-search),body.tn-search-open .topbar.tn-plain>*:not(.tn-search){visibility:hidden}"
 +".tn-search-results{max-height:60vh}"
 +"}"
-+"@media(min-width:768px){.tn-search-close{display:none}.tn-mobile-brand,.tn-menu-btn,.tn-menu-panel,.tn-mobile-extra{display:none!important}}"
++"@media(min-width:768px){"
++"/* PC版YouTube参考：左端ハンバーガー＋ロゴ＋部門名｜中央に大きな検索バー｜右にボタン類（全幅） */"
++".tn-search-close{display:none}"
++".topbar-in{max-width:none!important;padding:8px 16px!important;gap:14px;justify-content:flex-start}"
++".topbar.tn-plain{padding:8px 16px;gap:14px;position:sticky;top:0;z-index:55;background:var(--bg,#fff)}"
++".topbar .logo{flex:none;white-space:nowrap}"
++".topbar .tn-search{flex:1 1 320px;max-width:640px;margin:0 auto}"
++".topbar .tn-search-box{min-height:44px;padding:0 0 0 18px;overflow:hidden}"
++".topbar .tn-search input{order:1;font-size:15px;padding:10px 8px 10px 0}"
++".topbar .tn-search-icon{order:2;align-self:stretch;width:64px;justify-content:center;background:#f0f2f3;border-left:1px solid var(--line,#dde6ea);color:var(--navy,#0f3b4d);cursor:pointer}"
++".topbar .tn-search-icon svg{width:20px;height:20px}"
++".topbar-actions{flex:none;margin-left:0;order:3}"
++".topbar .menu-btn,.tn-menu-btn{order:0}"
++".topbar .logo,.tn-mobile-brand{order:1}"
++".topbar .tn-search{order:2}"
++".topbar-in>.top-quick,.topbar.tn-plain>.top-quick{order:3;flex:none}"
++".topbar .nav{display:none!important}"
++".tn-hide-pc{display:none!important}"
++".topbar .menu-btn,.tn-menu-btn{display:inline-flex;align-items:center;justify-content:center;flex:none;width:40px;height:40px;min-width:40px;min-height:40px;padding:0;border:none;background:transparent;border-radius:50%;cursor:pointer;color:var(--navy,#0f3b4d)}"
++".topbar .menu-btn:hover,.tn-menu-btn:hover{background:var(--soft,#f2f7f5)}"
++".topbar .menu-btn>span:last-child{display:none}"
++".tn-menu-bars{display:inline-flex;flex-direction:column;gap:5px}"
++".tn-menu-bars span{display:block;width:20px;height:2.5px;border-radius:2px;background:var(--navy,#0f3b4d)}"
++"/* メニューはYouTubeのように左から開くドロワー（既存パネル・新規パネル共通） */"
++".topbar .menu-panel{position:absolute;left:0;right:auto;top:100%;width:min(380px,92vw);border-right:1px solid var(--line,#dde6ea);border-radius:0 0 16px 0}"
++".topbar .menu-panel .menu-grid{grid-template-columns:1fr;max-width:none;margin:0;padding:14px 12px 18px}"
++".tn-menu-panel{position:absolute;left:0;right:auto;top:100%;z-index:65;width:min(340px,92vw);max-height:calc(100vh - 60px);overflow-y:auto;background:#fff;border-bottom:1px solid var(--line,#dde6ea);border-right:1px solid var(--line,#dde6ea);border-radius:0 0 16px 0;box-shadow:0 14px 30px rgba(15,59,77,.16);padding:8px 16px 14px}"
++".tn-menu-panel[hidden]{display:none}"
++".tn-menu-panel a{display:block;padding:10px 4px;text-decoration:none;font-weight:800;color:var(--navy,#0f3b4d);border-bottom:1px solid #eef3f5}"
++".tn-menu-panel a:last-child{border-bottom:none}"
++"}"
++"@media(min-width:768px) and (max-width:900px){.topbar .top-quick{display:none!important}}"
++"@media(min-width:768px) and (max-width:1023px){"
++".topbar .logo,.tn-mobile-brand{font-size:15px}"
++".topbar .logo img,.tn-mobile-brand img{height:28px}"
++".topbar .top-quick,.tn-pc-quick{font-size:13px;padding:8px 12px}"
++"}"
 +".tn-portal-search{margin:18px 0 6px;background:#fff;border:1px solid var(--line,#dde6ea);border-radius:18px;padding:16px;box-shadow:0 4px 16px rgba(15,59,77,.06)}"
 +".tn-portal-search .tn-search{max-width:none;margin:0}"
 +".tn-portal-search .tn-search-box{min-height:52px;padding:0 16px;border-width:2px}"
@@ -107,7 +148,7 @@ var css=""
 +"body.tn-search-open .tn-portal-search .tn-search{position:relative;left:auto;right:auto;top:auto;transform:none}}"
 +".topbar.tn-plain{display:flex;align-items:center;gap:12px}"
 +".topbar.tn-plain>a{flex:none}"
-+"@media print{.tn-search,.tn-search-btn,.tn-portal-search{display:none!important}}";
++"@media print{.tn-search,.tn-search-btn,.tn-portal-search,.tn-menu-btn,.tn-menu-panel{display:none!important}}";
 var style=document.createElement("style");style.textContent=css;document.head.appendChild(style);
 
 var SEARCH_ICON='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true" focusable="false"><circle cx="11" cy="11" r="7"></circle><path d="M16.5 16.5 21 21"></path></svg>';
@@ -135,8 +176,10 @@ box.hidden=false;
 }
 input.addEventListener("input",render);
 input.addEventListener("focus",function(){loadIndex();if(input.value.trim())render();});
+function goFirst(){var first=box.querySelector(".tn-hit");if(first){location.href=first.href;return true;}return false;}
+wrap.querySelector(".tn-search-icon").addEventListener("click",function(){if(!goFirst())input.focus();});
 input.addEventListener("keydown",function(ev){
-if(ev.key==="Enter"){var first=box.querySelector(".tn-hit");if(first){ev.preventDefault();location.href=first.href;}}
+if(ev.key==="Enter"){if(goFirst())ev.preventDefault();}
 if(ev.key==="Escape"){box.hidden=true;document.body.classList.remove("tn-search-open");}
 });
 document.addEventListener("click",function(ev){if(!wrap.contains(ev.target))box.hidden=true;});
@@ -152,6 +195,12 @@ var header=document.querySelector(".topbar-in")||document.querySelector(".topbar
 if(header){
 if(!header.classList.contains("topbar-in"))header.classList.add("tn-plain");
 if(getComputedStyle(header).position==="static")header.style.position="relative";
+var logoLink=header.querySelector("a.logo");
+if(logoLink&&logoLink.querySelector("img")){
+Array.prototype.forEach.call(logoLink.childNodes,function(n){
+if(n.nodeType===3&&n.textContent.trim()==="トクナビ")n.textContent="";
+});
+}
 var hs=buildSearch("単元名・キーワードで検索（例：一次方程式、過去形、FP3級）");
 var actions=header.querySelector(".topbar-actions");
 if(actions)header.insertBefore(hs.wrap,actions);else header.appendChild(hs.wrap);
@@ -171,7 +220,7 @@ var outer=header.closest(".topbar")||header;
 if(getComputedStyle(outer).position==="static")outer.style.position="relative";
 if(!header.querySelector(".logo")){
 Array.prototype.forEach.call(header.children,function(el){
-if(el!==hs.wrap&&el!==btn)el.classList.add("tn-hide-mobile");
+if(el!==hs.wrap&&el!==btn)el.classList.add("tn-hide-mobile","tn-hide-pc");
 });
 var dept={"elementary":["小学生プリント","elementary/"],"junior":["中学生プリント","junior/"],
 "shikaku":["資格・就職対策プリント","shikaku/"],"kentei":["中学生プリント","junior/"]}[section]||["トクナビ",""];
@@ -179,6 +228,14 @@ var brand=document.createElement("span");brand.className="tn-mobile-brand";
 brand.innerHTML='<a href="'+root+'" aria-label="トクナビ総合トップ"><img src="'+root+'assets/tokunavi-logo.svg" alt="トクナビ"></a>'
 +'<a href="'+root+dept[1]+'">'+dept[0]+'</a>';
 header.insertBefore(brand,header.firstChild);
+}
+if(!outer.querySelector(".top-quick")){
+var quickMap={"elementary":["中学生プリントはこちら","junior/"],
+"shikaku":["資格・就職対策一覧","shikaku/"]};
+var quickPair=quickMap[section]||["プリント一覧","assets/units.html"];
+var quick=document.createElement("a");
+quick.className="top-quick tn-pc-quick";quick.href=root+quickPair[1];quick.textContent=quickPair[0];
+if(actions)actions.insertBefore(quick,actions.firstChild);else header.appendChild(quick);
 }
 var harvested=[];
 outer.querySelectorAll(".top-quick,.nav a").forEach(function(a){
@@ -192,6 +249,7 @@ if(!harvested.some(function(x){return x.href===href;}))harvested.push({key:href+
 });
 var existingMenu=outer.querySelector(".menu-btn");
 var existingPanel=document.getElementById("siteMenu");
+if(existingMenu)header.insertBefore(existingMenu,header.firstChild);
 if(existingMenu&&existingPanel){
 var inPanel={};
 existingPanel.querySelectorAll("a").forEach(function(a){inPanel[a.href]=true;});
@@ -211,7 +269,7 @@ mbtn.innerHTML='<span class="tn-menu-bars" aria-hidden="true"><span></span><span
 var panel=document.createElement("nav");panel.className="tn-menu-panel";panel.hidden=true;
 panel.setAttribute("aria-label","サイトメニュー");
 panel.innerHTML=harvested.map(function(x){return '<a href="'+x.href+'">'+x.text+"</a>";}).join("");
-if(actions)actions.appendChild(mbtn);else header.appendChild(mbtn);
+header.insertBefore(mbtn,header.firstChild);
 outer.appendChild(panel);
 mbtn.addEventListener("click",function(){
 panel.hidden=!panel.hidden;
@@ -219,6 +277,9 @@ mbtn.setAttribute("aria-expanded",panel.hidden?"false":"true");
 });
 document.addEventListener("click",function(ev){
 if(!panel.hidden&&!outer.contains(ev.target)){panel.hidden=true;mbtn.setAttribute("aria-expanded","false");}
+});
+document.addEventListener("keydown",function(ev){
+if(ev.key==="Escape"&&!panel.hidden){panel.hidden=true;mbtn.setAttribute("aria-expanded","false");}
 });
 }
 }
