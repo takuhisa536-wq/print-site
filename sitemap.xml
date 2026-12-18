@@ -1,5 +1,5 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<!-- 中学生プリント sitemap.xml（単元ページ独立ファイル化・2026-12-08更新（フランス革命の単元ページ・数検4級・数検5級のページを追加、トップ・検定・受験対策ページの最終更新日を2026-12-07に更新、小学生プリント基礎ページ（/elementary/）を追加））
+<!-- 中学生プリント sitemap.xml（単元ページ独立ファイル化・2026-12-08更新（フランス革命の単元ページ・数学対策4級・数学対策5級のページを追加、トップ・検定・受験対策ページの最終更新日を2026-12-07に更新、小学生プリント基礎ページ（/elementary/）を追加））
      使い方：このファイルをリポジトリのルート（一番上の階層）に sitemap.xml という名前で置いて、
      Google Search Console で送信してください。各単元は assets/units/ と assets/eiken/ の独立したHTMLファイルです。 -->
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
@@ -83,12 +83,6 @@
   </url>
   <url>
     <loc>https://tokunavi.work/assets/pomodoro.html</loc>
-    <lastmod>2026-12-03</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.8</priority>
-  </url>
-  <url>
-    <loc>https://tokunavi.work/assets/break.html</loc>
     <lastmod>2026-12-03</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
@@ -862,6 +856,78 @@
     <priority>0.8</priority>
   </url>
   <url>
+    <loc>https://tokunavi.work/shikaku/bunya/fp2-a.html</loc>
+    <lastmod>2026-12-18</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://tokunavi.work/shikaku/bunya/fp2-b.html</loc>
+    <lastmod>2026-12-18</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://tokunavi.work/shikaku/bunya/fp2-c.html</loc>
+    <lastmod>2026-12-18</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://tokunavi.work/shikaku/bunya/fp2-d.html</loc>
+    <lastmod>2026-12-18</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://tokunavi.work/shikaku/bunya/fp2-e.html</loc>
+    <lastmod>2026-12-18</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://tokunavi.work/shikaku/bunya/fp2-f.html</loc>
+    <lastmod>2026-12-18</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://tokunavi.work/shikaku/bunya/boki3-a.html</loc>
+    <lastmod>2026-12-18</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://tokunavi.work/shikaku/bunya/boki3-b.html</loc>
+    <lastmod>2026-12-18</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://tokunavi.work/shikaku/bunya/boki3-c.html</loc>
+    <lastmod>2026-12-18</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://tokunavi.work/shikaku/bunya/boki3-d.html</loc>
+    <lastmod>2026-12-18</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://tokunavi.work/shikaku/bunya/boki3-e.html</loc>
+    <lastmod>2026-12-18</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://tokunavi.work/shikaku/bunya/boki3-f.html</loc>
+    <lastmod>2026-12-18</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
     <loc>https://tokunavi.work/shikaku/bunya/itpass-s1.html</loc>
     <lastmod>2026-12-13</lastmod>
     <changefreq>weekly</changefreq>
@@ -938,5 +1004,11 @@
     <lastmod>2026-12-13</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://tokunavi.work/assets/privacy.html</loc>
+  </url>
+  <url>
+    <loc>https://tokunavi.work/assets/terms.html</loc>
   </url>
 </urlset>

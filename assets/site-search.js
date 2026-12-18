@@ -83,7 +83,7 @@ var css=""
 +".topbar-actions{gap:2px;flex:none;margin-left:auto;flex-wrap:nowrap}"
 +".topbar .menu-btn{flex:0 0 34px;min-width:34px;order:99}"
 /* ページ側の .topbar .top-quick:not(.top-quick-sub){display:inline-flex!important} より詳細度を上げないとスマホでボタンが残り、押し潰されて空ボタンに見える */
-+"html body .topbar .top-quick,html body .topbar .nav,html body .topbar .theme-toggle{display:none!important}"
++"html body .topbar .top-quick:not(.top-quick-sub),html body .topbar .top-quick.top-quick-sub,html body .topbar .nav,html body .topbar .theme-toggle{display:none!important}"
 +".tn-hide-mobile{display:none!important}"
 +".tn-mobile-brand{display:flex;align-items:center;gap:4px;flex:none;white-space:nowrap;font-size:12.5px;font-weight:900;color:var(--navy,#0f3b4d)}"
 +".tn-mobile-brand a{color:inherit;text-decoration:none;display:inline-flex;align-items:center}"
@@ -210,7 +210,7 @@ if(n.nodeType===3&&n.textContent.trim()==="トクナビ")n.textContent="";
 var placeholderBySection={
 "elementary":"単元名・キーワードで検索（例：たし算、県庁所在地、英単語）",
 "junior":"単元名・キーワードで検索（例：一次方程式、過去形、県庁所在地）",
-"shikaku":"単元名・キーワードで検索（例：お金の資格3級、就活筆記計算、IT基礎）",
+"shikaku":"単元名・キーワードで検索（例：お金の資格2級、会計対策3級、就活筆記計算）",
 "kentei":"単元名・キーワードで検索（例：英語対策プリント5級、漢字対策、数学対策）"
 };
 var hs=buildSearch(placeholderBySection[section]||"単元名・キーワードで検索（例：一次方程式、過去形、お金の資格3級）");
@@ -364,7 +364,7 @@ if(!kw||kw.dataset.tnSuggest)return;
 kw.dataset.tnSuggest="1";
 var ph={"elementary":"単元名・キーワードで検索（例：たし算、県庁所在地、英単語）",
 "junior":"単元名・キーワードで検索（例：一次方程式、過去形、県庁所在地）",
-"shikaku":"単元名・キーワードで検索（例：お金の資格3級、就活筆記計算、IT基礎）"}[section];
+"shikaku":"単元名・キーワードで検索（例：お金の資格2級、会計対策3級、就活筆記計算）"}[section];
 if(ph){kw.placeholder=ph;kw.setAttribute("aria-label","単元名・キーワードで検索");}
 kw.setAttribute("autocomplete","off");
 var wrap=document.createElement("div");wrap.className="tn-kw-wrap";
