@@ -46,6 +46,8 @@ out.sort(function(a,b){return b.sc-a.sc||a.i-b.i;});
 return out.slice(0,12).map(function(x){return x.e;});
 }
 var css=""
++".mobile-search-bar,.mobile-search-backdrop{display:none!important}" /* 古い下バー検索（候補なし）は出さない。下バーの検索は新しい横断検索を開く */
++".tn-kw-wrap{position:relative}"
 +".tn-search{position:relative;flex:1 1 auto;max-width:420px;margin:0 12px;min-width:0}"
 +".tn-search-box{display:flex;align-items:center;gap:6px;background:#fff;border:1.5px solid var(--line,#dde6ea);border-radius:999px;padding:0 12px;min-height:38px}"
 +".tn-search-box:focus-within{border-color:var(--teal,#0e7c6b);box-shadow:0 0 0 3px rgba(14,124,107,.15)}"
@@ -81,7 +83,7 @@ var css=""
 +".topbar-actions{gap:2px;flex:none;margin-left:auto;flex-wrap:nowrap}"
 +".topbar .menu-btn{flex:0 0 34px;min-width:34px;order:99}"
 /* ページ側の .topbar .top-quick:not(.top-quick-sub){display:inline-flex!important} より詳細度を上げないとスマホでボタンが残り、押し潰されて空ボタンに見える */
-+".topbar .topbar-actions .top-quick:not(.top-quick-sub),.topbar .topbar-in .top-quick:not(.top-quick-sub),.topbar.tn-plain .top-quick:not(.top-quick-sub),.topbar .topbar-actions .top-quick.top-quick-sub,.topbar .nav,.topbar .theme-toggle{display:none!important}"
++"html body .topbar .top-quick,html body .topbar .nav,html body .topbar .theme-toggle{display:none!important}"
 +".tn-hide-mobile{display:none!important}"
 +".tn-mobile-brand{display:flex;align-items:center;gap:4px;flex:none;white-space:nowrap;font-size:12.5px;font-weight:900;color:var(--navy,#0f3b4d)}"
 +".tn-mobile-brand a{color:inherit;text-decoration:none;display:inline-flex;align-items:center}"
@@ -192,9 +194,11 @@ return {wrap:wrap,input:input,setFilter:function(f){filter=f;render();},
 setQuery:function(q){input.value=q;render();input.focus();}};
 }
 
+var openSiteSearch=null;
 /* ヘッダー検索 */
 var header=document.querySelector(".topbar-in")||document.querySelector(".topbar");
 if(header){
+header.querySelectorAll(".tn-search-placeholder").forEach(function(el){el.remove();});
 if(!header.classList.contains("topbar-in"))header.classList.add("tn-plain");
 if(getComputedStyle(header).position==="static")header.style.position="relative";
 var logoLink=header.querySelector("a.logo");
@@ -207,9 +211,10 @@ var placeholderBySection={
 "elementary":"単元名・キーワードで検索（例：たし算、県庁所在地、英単語）",
 "junior":"単元名・キーワードで検索（例：一次方程式、過去形、県庁所在地）",
 "shikaku":"単元名・キーワードで検索（例：FP3級、SPI計算、ITパスポート）",
-"kentei":"単元名・キーワードで検索（例：英検5級、漢検、数検）"
+"kentei":"単元名・キーワードで検索（例：英語対策プリント5級、漢字対策、数学対策）"
 };
 var hs=buildSearch(placeholderBySection[section]||"単元名・キーワードで検索（例：一次方程式、過去形、FP3級）");
+hs.wrap.id="tn-site-search";
 var actions=header.querySelector(".topbar-actions");
 if(actions)header.insertBefore(hs.wrap,actions);else header.appendChild(hs.wrap);
 var btn=document.createElement("button");
@@ -218,11 +223,13 @@ if(actions){
 var menu=actions.querySelector(".menu-btn");
 if(menu)actions.insertBefore(btn,menu);else actions.appendChild(btn);
 }else header.appendChild(btn);
-btn.addEventListener("click",function(){
-document.body.classList.add("tn-search-open");
+function focusHeaderSearch(){
 loadIndex();
-setTimeout(function(){hs.input.focus();},30);
-});
+if(window.innerWidth<=767)document.body.classList.add("tn-search-open");
+setTimeout(function(){try{hs.input.focus({preventScroll:true});}catch(e){hs.input.focus();}},30);
+}
+openSiteSearch=focusHeaderSearch;
+btn.addEventListener("click",focusHeaderSearch);
 /* スマホ最終形：ロゴ｜サイトの名前｜検索｜ハンバーガー。ボタン類はメニューへ（消さない） */
 var outer=header.closest(".topbar")||header;
 if(getComputedStyle(outer).position==="static")outer.style.position="relative";
@@ -324,4 +331,67 @@ if(document.readyState==="loading"&&!document.querySelector(".hero")){
 document.addEventListener("DOMContentLoaded",initPortal);
 }else initPortal();
 }
+
+/* ===== 古い検索の統一（2026-12-18） =====
+下バー右の「検索」（スマホ全幅バー／PC浮いたバー共通）と、部門トップのページ内検索（#kwSearch）を、
+候補がリアルタイムに出る新しいサイト横断検索に合わせる。古い検索バー（.mobile-search-bar）は出さない。 */
+document.addEventListener("click",function(ev){
+var nav=ev.target.closest?ev.target.closest(".mobile-bottom-nav"):null;
+if(!nav)return;
+var item=ev.target.closest("a,button");
+if(!item||!nav.contains(item))return;
+var label=(item.getAttribute("aria-label")||"")+" "+item.textContent;
+if(label.indexOf("検索")<0)return;
+ev.preventDefault();ev.stopPropagation();
+if(document.body.classList.contains("tn-search-open")){
+document.body.classList.remove("tn-search-open");
+item.setAttribute("aria-expanded","false");
+return;
+}
+item.setAttribute("aria-expanded","true");
+if(openSiteSearch)openSiteSearch();
+},true);
+function initLegacySearch(){
+/* 古い検索バー本体をDOMからも取り除く（ページ側JSは要素なしで何もしない） */
+["mobileSearchBar","mobileSearchBackdrop"].forEach(function(id){
+var el=document.getElementById(id);if(el)el.remove();
+});
+var mbn=document.getElementById("mbnSearchBtn");
+if(mbn){mbn.setAttribute("aria-controls","tn-site-search");mbn.setAttribute("aria-label","サイト内検索を開く");}
+/* 部門トップのページ内検索にも候補（サジェスト）を付ける。一覧の絞り込みは従来どおり残す */
+var kw=document.getElementById("kwSearch");
+if(!kw||kw.dataset.tnSuggest)return;
+kw.dataset.tnSuggest="1";
+var ph={"elementary":"単元名・キーワードで検索（例：たし算、県庁所在地、英単語）",
+"junior":"単元名・キーワードで検索（例：一次方程式、過去形、県庁所在地）",
+"shikaku":"単元名・キーワードで検索（例：FP3級、SPI計算、ITパスポート）"}[section];
+if(ph){kw.placeholder=ph;kw.setAttribute("aria-label","単元名・キーワードで検索");}
+kw.setAttribute("autocomplete","off");
+var wrap=document.createElement("div");wrap.className="tn-kw-wrap";
+kw.parentNode.insertBefore(wrap,kw);wrap.appendChild(kw);
+var box=document.createElement("div");box.className="tn-search-results";box.hidden=true;
+wrap.appendChild(box);
+function renderKw(){
+var q=kw.value.trim();
+if(!q){box.hidden=true;box.innerHTML="";return;}
+loadIndex().then(function(list){
+if(kw.value.trim()!==q)return;
+var hits=search(list,q,"all");
+if(!hits.length){box.innerHTML='<div class="tn-empty">見つかりませんでした。別の言葉で試してみてください。</div>';box.hidden=false;return;}
+box.innerHTML=hits.map(function(e){
+return '<a class="tn-hit" href="'+root+e.u+'"><span class="tn-badge '+e.d+'">'+e.b+'</span><span class="tn-hit-title">'+e.t+'</span></a>';
+}).join("");
+box.hidden=false;
+}).catch(function(){box.hidden=true;});
+}
+kw.addEventListener("input",renderKw);
+kw.addEventListener("focus",function(){loadIndex();if(kw.value.trim())renderKw();});
+kw.addEventListener("keydown",function(ev){
+if(ev.key==="Enter"){var first=box.querySelector(".tn-hit");if(first){ev.preventDefault();location.href=first.href;}}
+if(ev.key==="Escape")box.hidden=true;
+});
+document.addEventListener("click",function(ev){if(!wrap.contains(ev.target))box.hidden=true;});
+}
+if(document.readyState==="loading")document.addEventListener("DOMContentLoaded",initLegacySearch);
+else initLegacySearch();
 })();
