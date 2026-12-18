@@ -210,10 +210,10 @@ if(n.nodeType===3&&n.textContent.trim()==="トクナビ")n.textContent="";
 var placeholderBySection={
 "elementary":"単元名・キーワードで検索（例：たし算、県庁所在地、英単語）",
 "junior":"単元名・キーワードで検索（例：一次方程式、過去形、県庁所在地）",
-"shikaku":"単元名・キーワードで検索（例：FP3級、SPI計算、ITパスポート）",
+"shikaku":"単元名・キーワードで検索（例：お金の資格3級、就活筆記計算、IT基礎）",
 "kentei":"単元名・キーワードで検索（例：英語対策プリント5級、漢字対策、数学対策）"
 };
-var hs=buildSearch(placeholderBySection[section]||"単元名・キーワードで検索（例：一次方程式、過去形、FP3級）");
+var hs=buildSearch(placeholderBySection[section]||"単元名・キーワードで検索（例：一次方程式、過去形、お金の資格3級）");
 hs.wrap.id="tn-site-search";
 var actions=header.querySelector(".topbar-actions");
 if(actions)header.insertBefore(hs.wrap,actions);else header.appendChild(hs.wrap);
@@ -304,7 +304,7 @@ function initPortal(){
 var hero=document.querySelector(".hero");
 var sec=document.createElement("section");sec.className="tn-portal-search";
 sec.setAttribute("aria-label","サイト横断検索");
-var ps=buildSearch("単元名・キーワードで検索（例：一次方程式、過去形、FP3級）");
+var ps=buildSearch("単元名・キーワードで検索（例：一次方程式、過去形、お金の資格3級）");
 sec.appendChild(ps.wrap);
 var chips=document.createElement("div");chips.className="tn-chips";
 [["all","すべて"],["elementary","小学生"],["junior","中学生"],["shikaku","資格・就活"],["kentei","検定"]].forEach(function(pair,i){
@@ -317,7 +317,7 @@ chips.appendChild(c);
 });
 sec.appendChild(chips);
 var tags=document.createElement("div");tags.className="tn-tags";
-["県庁所在地","一次方程式","英単語","FP3級","SPI計算"].forEach(function(t){
+["県庁所在地","一次方程式","英単語","お金の資格3級","就活筆記計算"].forEach(function(t){
 var b=document.createElement("button");b.type="button";b.className="tn-tag";b.textContent="#"+t;
 b.addEventListener("click",function(){ps.setQuery(t);});
 tags.appendChild(b);
@@ -364,7 +364,7 @@ if(!kw||kw.dataset.tnSuggest)return;
 kw.dataset.tnSuggest="1";
 var ph={"elementary":"単元名・キーワードで検索（例：たし算、県庁所在地、英単語）",
 "junior":"単元名・キーワードで検索（例：一次方程式、過去形、県庁所在地）",
-"shikaku":"単元名・キーワードで検索（例：FP3級、SPI計算、ITパスポート）"}[section];
+"shikaku":"単元名・キーワードで検索（例：お金の資格3級、就活筆記計算、IT基礎）"}[section];
 if(ph){kw.placeholder=ph;kw.setAttribute("aria-label","単元名・キーワードで検索");}
 kw.setAttribute("autocomplete","off");
 var wrap=document.createElement("div");wrap.className="tn-kw-wrap";
