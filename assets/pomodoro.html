@@ -6,6 +6,8 @@
 <meta http-equiv="Pragma" content="no-cache">
 <meta http-equiv="Expires" content="0">
 <meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light">
+<meta name="theme-color" content="#0f3b4d">
 <title>ポモドーロタイマー｜25分集中＋5分休憩の勉強タイマー【中学生プリント】</title>
 <link rel="icon" href="tokunavi-icon.svg" type="image/svg+xml">
 <meta name="description" content="中学生向けのポモドーロタイマー。25分集中＋5分休憩を繰り返します。短めの15分＋3分、長めの50分＋10分も選べます。登録不要・無料。">
@@ -373,7 +375,7 @@ footer{padding:28px 0 40px;color:var(--muted);font-size:13px;border-top:1px soli
 .fc-front{background:var(--paper);border:3px solid var(--navy);display:flex;flex-direction:column}
 .fc-back{background:var(--soft);border:3px solid var(--teal);transform:rotateY(180deg)}
 .fc-tag{align-self:flex-start;font-size:12px;font-weight:900;border-radius:999px;padding:3px 10px;background:var(--navy);color:#fff}
-.fc-back.fc-tag{background:var(--teal)}
+.fc-back .fc-tag{background:var(--teal)}
 .fc-q{font-size:19px;font-weight:800;margin-top:14px;white-space:pre-wrap}
 .fc-a{font-size:20px;font-weight:900;color:var(--navy);margin-top:12px;white-space:pre-wrap}
 .fc-e{font-size:14px;margin-top:10px;white-space:pre-wrap}
@@ -1183,11 +1185,22 @@ body{padding-bottom:calc(72px + env(safe-area-inset-bottom))}
 .topbar .menu-btn{min-width:30px;padding:8px 6px}
 }
 </style>
-<link rel="preload" as="script" href="../assets/site-search.js?v=20261218-4"><style id="tn-header-critical">@media(max-width:767px){html body .topbar .top-quick:not(.top-quick-sub),html body .topbar .top-quick.top-quick-sub,html body .topbar .nav,html body .topbar .theme-toggle{display:none!important}.topbar-in{gap:4px;flex-wrap:nowrap}.topbar .logo{flex:none;white-space:nowrap;min-width:0;font-size:12.5px!important;gap:4px}.topbar .logo img{height:23px!important;width:auto}.topbar-actions{gap:2px;flex:none;margin-left:auto;flex-wrap:nowrap}.topbar .menu-btn{flex:0 0 34px;min-width:34px;order:99}.tn-search-placeholder{display:inline-flex!important;align-items:center;justify-content:center;flex:0 0 38px;width:38px;min-width:38px;min-height:38px;padding:8px 7px;margin-left:auto;border:none;background:transparent;color:#0f3b4d;line-height:0;order:98}.topbar-actions .tn-search-placeholder{margin-left:0}}@media(min-width:768px){.tn-search-placeholder{display:none!important}}</style>
+<link rel="preload" as="script" href="../assets/site-search.js?v=20261219-1"><style id="tn-header-critical">@media(max-width:767px){html body .topbar .top-quick:not(.top-quick-sub),html body .topbar .top-quick.top-quick-sub,html body .topbar .nav,html body .topbar .theme-toggle{display:none!important}.topbar-in{gap:4px;flex-wrap:nowrap}.topbar .logo{flex:none;white-space:nowrap;min-width:0;font-size:12.5px!important;gap:4px}.topbar .logo img{height:23px!important;width:auto}.topbar-actions{gap:2px;flex:none;margin-left:auto;flex-wrap:nowrap}.topbar .menu-btn{flex:0 0 34px;min-width:34px;order:99}.tn-search-placeholder{display:inline-flex!important;align-items:center;justify-content:center;flex:0 0 38px;width:38px;min-width:38px;min-height:38px;padding:8px 7px;margin-left:auto;border:none;background:transparent;color:#0f3b4d;line-height:0;order:98}.topbar-actions .tn-search-placeholder{margin-left:0}}@media(min-width:768px){.tn-search-placeholder{display:none!important}}</style>
+<style>
+/* ポモドーロタイマー表示修正 2026-12-19 */
+html{color-scheme:light}
+body{padding-bottom:24px!important}
+.topbar{display:flex;align-items:center;gap:12px}
+#pomoView[hidden]{display:none!important}
+#pomoView .quiz-wrap{padding-left:0;padding-right:0}
+#pomoMsg,#pomoCycles{overflow-wrap:anywhere}
+.timer-btns button{flex:1 1 200px}
+@media(max-width:700px){.timer-btns button{flex:1 1 42%}}
+</style>
 </head>
 <body>
 <div class="topbar"><span class="logo"><a href="../" aria-label="トクナビ総合トップ"><img src="../assets/tokunavi-logo.svg" alt="トクナビ" width="105" height="34"></a><a href="../junior/index.html" style="color:inherit;text-decoration:none">中学生プリント</a></span><button type="button" class="tn-search-placeholder" aria-label="検索を開く" aria-hidden="true" tabindex="-1"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true" focusable="false" width="20" height="20"><circle cx="11" cy="11" r="7"></circle><path d="M16.5 16.5 21 21"></path></svg></button></div>
-<script src="../assets/site-search.js?v=20261218-4" data-root="../" data-section="junior"></script><main class="wrap">
+<script src="../assets/site-search.js?v=20261219-1" data-root="../" data-section="junior"></script><main class="wrap">
 <nav class="crumbs"><a href="../junior/index.html">トップ</a> › ポモドーロタイマー</nav>
 <h1>ポモドーロタイマー</h1>
 <p class="fold-lead">25分集中＋5分休憩を繰り返すタイマーです。「タイマーが鳴るまでだけがんばる」と決めると始めやすくなります。短めの15分＋3分、長めの50分＋10分も選べます。</p>
@@ -1196,10 +1209,6 @@ body{padding-bottom:calc(72px + env(safe-area-inset-bottom))}
 <div class="quiz-top">
 <a class="quiz-back" id="pomoBack" href="../junior/index.html#focus">← 一覧に戻る</a>
 <span class="quiz-brand">中学生プリント｜ポモドーロタイマー</span>
-</div>
-<div class="quiz-headbox">
-<h2>ポモドーロタイマー</h2>
-<p>「25分集中して、5分休む」を繰り返すタイマーです。人間が集中しやすい時間で区切るので、ダラダラ続けるより頭に入ります。プリントやクイズを解くときに合わせて使ってください。</p>
 </div>
 <div class="pomo-card">
 <div class="pomo-mode" id="pomoMode">集中タイム</div>
@@ -1221,10 +1230,7 @@ body{padding-bottom:calc(72px + env(safe-area-inset-bottom))}
 </div>
 </div>
 </div>
-</main>
 </main><footer><a href="../junior/index.html">中学生プリント トップ</a>　／　<a href="../junior/index.html#prints">単元一覧</a>　／　<a href="faq.html">よくある質問</a>　／　<a href="print-guide.html">スマホからの印刷方法</a>　／　<a href="contact.html">お問い合わせ</a>　／　<a href="sitemap.html">サイトマップ</a> ｜ <a href="privacy.html">プライバシーポリシー</a> ｜ <a href="terms.html">利用規約・免責事項</a></footer>
-</body>
-</html>
 
 <script>
 function hideAllViews(){}

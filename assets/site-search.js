@@ -1,4 +1,4 @@
-/* トクナビ サイト横断検索 2026-12-18
+/* トクナビ サイト横断検索 2026-12-18（2026-12-19 感度向上：関連キーワード・別名・複数語）
 全ページ共通：追尾ヘッダー検索（PCバー／スマホ検索アイコン→入力バー）＋総合トップ検索エリア
 データ：assets/search-index.json（遅延読み込み） */
 (function(){
@@ -7,7 +7,7 @@ var script=document.currentScript;
 var root=(script&&script.getAttribute("data-root"))||"";
 var section=(script&&script.getAttribute("data-section"))||"";
 var isPortal=script&&script.getAttribute("data-portal")==="1";
-var INDEX_URL=root+"assets/search-index.json";
+var INDEX_URL=root+"assets/search-index.json?v=20261219-1";
 var cache=null,loading=null;
 function loadIndex(){
 if(cache)return Promise.resolve(cache);
@@ -20,27 +20,186 @@ function norm(s){
 s=(s||"").toLowerCase();
 s=s.replace(/[ァ-ヶ]/g,function(c){return String.fromCharCode(c.charCodeAt(0)-0x60);});
 s=s.replace(/[Ａ-Ｚａ-ｚ０-９]/g,function(c){return String.fromCharCode(c.charCodeAt(0)-0xfee0);});
-return s.replace(/[\s　・｜|()（）「」\-ー]/g,"");
+s=s.replace(/[ぁぃぅぇぉゃゅょっゎ]/g,function(c){return {"ぁ":"あ","ぃ":"い","ぅ":"う","ぇ":"え","ぉ":"お","ゃ":"や","ゅ":"ゆ","ょ":"よ","っ":"つ","ゎ":"わ"}[c];});
+s=s.replace(/づ/g,"ず").replace(/ぢ/g,"じ").replace(/を/g,"お").replace(/ゐ/g,"い").replace(/ゑ/g,"え");
+return s.replace(/[\s　・｜|()（）「」『』【】\-ー〜~]/g,"");
 }
-function score(e,q){
-var t=norm(e.t),r=norm(e.r),k=norm(e.k),b=norm(e.b+e.g+e.s);
+/* 別名・読み・表記ゆれ（候補には表示されない。商標名は検索インデックス側の裏側キーワードのみ） */
+var ALIASES={
+"かいこく":["開国"],"さこく":["鎖国"],"ばくまつ":["幕末"],"くろふね":["黒船"],"じょうやく":["条約"],
+"めいじいしん":["明治維新"],"えどばくふ":["江戸幕府"],"とくがわ":["徳川"],"さんきんこうたい":["参勤交代"],
+"けんちょうしょざいち":["県庁所在地"],"とどうふけんちょうしょざいち":["県庁所在地"],"都道府県庁所在地":["県庁所在地"],
+"とどうふけん":["都道府県"],"れきし":["歴史"],"ちり":["地理"],"こうみん":["公民"],"けんぽう":["憲法"],
+"せんきょ":["選挙"],"ねんきん":["年金"],"ほけん":["保険"],"ぜいきん":["税金","税"],"とうし":["投資"],
+"かけざん":["かけ算"],"掛け算":["かけ算"],"掛算":["かけ算"],"乗法":["かけ算"],
+"わりざん":["わり算"],"割り算":["わり算"],"割算":["わり算"],"除法":["わり算"],
+"たしざん":["たし算"],"足し算":["たし算"],"加法":["たし算"],
+"ひきざん":["ひき算"],"引き算":["ひき算"],"減法":["ひき算"],
+"ぶんすう":["分数"],"しょうすう":["小数"],"せいすう":["整数"],"わりあい":["割合"],
+"ひれい":["比例"],"はんぴれい":["反比例"],"かんすう":["関数"],"いちじかんすう":["一次関数"],
+"にじかんすう":["二次関数"],"いちじほうていしき":["一次方程式"],"れんりつほうていしき":["連立方程式"],
+"へいほうこん":["平方根"],"ると":["平方根"],"さんへいほう":["三平方"],"ぴたごらす":["三平方"],
+"そうじ":["相似"],"ごうどう":["合同"],"しょうめい":["証明"],"かくりつ":["確率"],
+"でんりゅう":["電流"],"でんあつ":["電圧"],"ていこう":["抵抗"],"じかい":["磁界"],
+"かがくへんか":["化学変化"],"げんし":["原子"],"ぶんし":["分子"],"いおん":["イオン"],
+"せいぶつ":["生物"],"しょくぶつ":["植物"],"どうぶつ":["動物"],"いでん":["遺伝"],
+"てんたい":["天体"],"たいようけい":["太陽系"],"てんき":["天気"],
+"かんじ":["漢字"],"ぶんぽう":["文法"],"どっかい":["読解"],"さくぶん":["作文"],
+"かんぶん":["漢文"],"こぶん":["古文"],"けいご":["敬語"],"たんか":["短歌"],"はいく":["俳句"],
+"えいごたんご":["英単語"],"英語単語":["英単語"],"えいたんご":["英単語"],
+"かこけい":["過去形"],"げんざいかんりょう":["現在完了"],"かんけいだいめいし":["関係代名詞"],
+"ふていし":["不定詞"],"じゅどうたい":["受け身"],"うけみ":["受け身"],"ひかく":["比較"],
+"せつぞくし":["接続詞"],"じょどうし":["助動詞"]
+};
+function variants(q){
+var out=[q],seen={};seen[q]=1;
+var list=ALIASES[q]||[];
+for(var i=0;i<list.length;i++){var v=norm(list[i]);if(v&&!seen[v]){seen[v]=1;out.push(v);}}
+return out;
+}
+function stripGeneric(q){
+var suffixes=["ぷりんと","プリント","もんだい","問題","れんしゅう","練習","無料","ワークシート","どりる","ドリル"];
+for(var i=0;i<suffixes.length;i++){
+var suf=norm(suffixes[i]);
+if(q.length>suf.length+1&&q.slice(-suf.length)===suf)return q.slice(0,-suf.length);
+}
+return q;
+}
+function fields(e){
+if(!e._n)e._n={t:norm(e.t),r:norm(e.r),k:norm(e.k),b:norm(e.b+e.g+e.s),
+terms:(e.k||"").split(/\s+/).map(function(x){return norm(x);})};
+return e._n;
+}
+function scoreOne(e,q){
+var f=fields(e),t=f.t,r=f.r,k=f.k,b=f.b;
 if(t===q)return 100;
 if(t.indexOf(q)===0)return 80;
 if(t.indexOf(q)>=0)return 60;
 if(r.indexOf(q)>=0)return 50;
-if(k.indexOf(q)>=0)return 40;
+/* 関連キーワード（k）は空白区切り。語そのものと一致したら部分一致より上 */
+for(var i=0;i<f.terms.length;i++){if(f.terms[i]===q)return 45;}
+if(k.indexOf(q)>=0)return 38;
 if(b.indexOf(q)>=0)return 30;
 return 0;
 }
-function search(list,query,filter){
-var q=norm(query); if(!q)return [];
+function score(e,q){
+var vs=variants(q),best=0;
+for(var i=0;i<vs.length;i++){var sc=scoreOne(e,vs[i]);if(sc>best)best=sc;}
+return best;
+}
+function fuzzyScore(e,q){
+/* 完全一致が少ないときだけ使う2文字重なり（例：少し違う言い方でも拾う） */
+if(q.length<4)return 0;
+var f=fields(e),hay=f.t+f.r+f.k+f.b,seen={},hit=0,total=0;
+for(var i=0;i<q.length-1;i++){
+var g=q.slice(i,i+2);
+if(seen[g])continue;seen[g]=1;total++;
+if(hay.indexOf(g)>=0)hit++;
+}
+if(!total||hit<3||hit/total<0.8)return 0;
+return 8+Math.round(10*hit/total);
+}
+/* 学年・学期・教科の構造化検索（例：「二年一学期社会」「中2 1学期 社会」「小6 2学期 算数」）
+学期は検索インデックスの tm（一般的な進度で付けた1〜3学期、境目の単元は両学期）で判定する */
+var NUMKANJI={"一":1,"二":2,"三":3,"四":4,"五":5,"六":6};
+function parseStructured(raw){
+var q=" "+raw+" ",term=null,grade=null,dept=null,subject=null,m;
+m=q.match(/([123一二三])\s*学期/);
+if(m){term=[NUMKANJI[m[1]]||parseInt(m[1],10)];q=q.replace(m[0]," ");}
+else if(/前期/.test(q)){term=[1];q=q.replace(/前期/g," ");}
+else if(/後期/.test(q)){term=[2,3];q=q.replace(/後期/g," ");}
+m=q.match(/(小|中)\s*([1-6一二三四五六])(?![0-9一二三四五六])/);
+if(m){dept=(m[1]==="小"?"elementary":"junior");grade=NUMKANJI[m[2]]||parseInt(m[2],10);q=q.replace(m[0]," ");}
+if(/小学生|小学校|小学/.test(q)){dept="elementary";q=q.replace(/小学生|小学校|小学/g," ");}
+if(/中学生|中学校|中学/.test(q)){dept="junior";q=q.replace(/中学生|中学校|中学/g," ");}
+if(grade===null){
+m=q.match(/([1-6一二三四五六])\s*年生?/);
+if(m){grade=NUMKANJI[m[1]]||parseInt(m[1],10);q=q.replace(m[0]," ");}
+}else{
+q=q.replace(/([1-6一二三四五六])\s*年生?/g," ");
+}
+var subjects=["算数","数学","国語","理科","社会","英語","歴史","地理","公民"];
+for(var i=0;i<subjects.length;i++){
+if(q.indexOf(subjects[i])>=0){subject=subjects[i];q=q.replace(subjects[i]," ");break;}
+}
+q=q.replace(/学期|年生|学年/g," ").trim();
+return {term:term,grade:grade,dept:dept,subject:subject,rest:q,
+any:!!(term||grade!==null||dept||subject)};
+}
+function entryGrade(e){
+var m=(e.g||"").match(/([1-6])年/);
+return m?parseInt(m[1],10):null;
+}
+function structuredSearch(list,raw,filter){
+var st=parseStructured(raw);
+if(!st.any||(!st.term&&st.grade===null))return null;
+var restTokens=st.rest?st.rest.split(/[\s　、,]+/).map(function(x){return stripGeneric(norm(x));}).filter(Boolean):[];
 var out=[];
 for(var i=0;i<list.length;i++){
 var e=list[i];
 if(filter&&filter!=="all"&&e.d!==filter)continue;
-var sc=score(e,q); if(!sc)continue;
+if(st.dept&&e.d!==st.dept)continue;
+if(st.grade!==null&&entryGrade(e)!==st.grade)continue;
+if(st.term){
+if(!e.tm)continue;
+var hit=false;
+for(var j=0;j<st.term.length;j++)if(e.tm.indexOf(st.term[j])>=0)hit=true;
+if(!hit)continue;
+}
+if(st.subject){
+var subjOk=(e.s===st.subject)||((st.subject==="歴史"||st.subject==="地理"||st.subject==="公民")&&e.s==="社会");
+if(!subjOk)continue;
+}
+var sc=50,ok=true;
+for(var k=0;k<restTokens.length;k++){
+var ts=score(e,restTokens[k]);
+if(!ts){ok=false;break;}
+sc+=ts;
+}
+if(!ok)continue;
+if(st.subject==="歴史"||st.subject==="地理"||st.subject==="公民")sc+=Math.min(score(e,norm(st.subject)),45);
+if(section&&e.d===section)sc+=1000;
+out.push({e:e,sc:sc,i:i});
+}
+if(!out.length)return null;
+out.sort(function(a,b){return b.sc-a.sc||a.i-b.i;});
+return out.slice(0,12).map(function(x){return x.e;});
+}
+function search(list,query,filter){
+var raw=(query||"").trim(); if(!raw)return [];
+var structured=structuredSearch(list,raw,filter);
+if(structured)return structured;
+var tokens=raw.split(/[\s　、,]+/).map(function(x){return stripGeneric(norm(x));}).filter(Boolean);
+if(!tokens.length)return [];
+var phrase=stripGeneric(norm(raw));
+var out=[],i,e,sc;
+for(i=0;i<list.length;i++){
+e=list[i];
+if(filter&&filter!=="all"&&e.d!==filter)continue;
+sc=0;
+var ok=true;
+for(var j=0;j<tokens.length;j++){
+var ts=score(e,tokens[j]);
+if(!ts){ok=false;break;}
+sc+=ts;
+}
+if(!ok)continue;
+if(tokens.length>1&&phrase)sc+=Math.min(score(e,phrase),60);
 if(section&&e.d===section)sc+=1000; /* 現在部門を最優先 */
 out.push({e:e,sc:sc,i:i});
+}
+if(out.length<5&&tokens.length===1){
+var have={};
+out.forEach(function(x){have[x.i]=1;});
+for(i=0;i<list.length;i++){
+e=list[i];
+if(have[i])continue;
+if(filter&&filter!=="all"&&e.d!==filter)continue;
+sc=fuzzyScore(e,tokens[0]);
+if(!sc)continue;
+if(section&&e.d===section)sc+=100;
+out.push({e:e,sc:sc,i:i});
+}
 }
 out.sort(function(a,b){return b.sc-a.sc||a.i-b.i;});
 return out.slice(0,12).map(function(x){return x.e;});
