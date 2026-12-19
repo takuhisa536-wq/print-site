@@ -1067,6 +1067,18 @@ details.unit-fold[open]>summary.unit-group:after{content:"閉じる ▴"}
 details.unit-fold>.cards{margin-top:14px}
 </style>
 
+<style id="tokunavi-pc-hero-compact">
+/* PCヒーロー圧縮（2026-12-19）：中学部トップと同じ圧縮設定にそろえる。スマホ（700px以下）は一切変えない */
+@media(min-width:701px){
+.hero-box{padding:24px max(20px,calc((100vw - 1080px)/2 + 18px)) 20px}
+.hero-box h1{font-size:clamp(24px,4vw,34px)}
+.hero-box p{font-size:14.5px;margin-top:8px}
+.hero-box .badges{margin-top:10px}
+.hero-stats{margin-top:14px;padding-top:10px}
+.hero-stats .hs b{font-size:19px}
+}
+</style>
+
 <style id="tokunavi-mobile-hero-fix">
 @media(max-width:700px){
 .topbar-in{flex-direction:row!important;flex-wrap:nowrap!important;align-items:center;gap:6px;padding:6px 0!important}

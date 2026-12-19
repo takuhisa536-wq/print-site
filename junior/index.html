@@ -3711,6 +3711,30 @@ if(location.hash) applyRoute();
 
 
 <script>
+/* ハンバーガーメニュー：開閉・リンクを押したら閉じる・Escと外側タップで閉じる */
+(function(){
+  var btn=document.getElementById('menuBtn');
+  var panel=document.getElementById('siteMenu');
+  if(!btn||!panel) return;
+  function setOpen(open){
+    panel.hidden=!open;
+    btn.setAttribute('aria-expanded', open?'true':'false');
+    btn.setAttribute('aria-label', open?'メニューを閉じる':'メニューを開く');
+    document.body.classList.toggle('menu-open', open);
+  }
+  btn.addEventListener('click', function(){ setOpen(panel.hidden); });
+  panel.addEventListener('click', function(e){
+    if(e.target.closest('a,button')) setOpen(false);
+  });
+  document.addEventListener('keydown', function(e){
+    if(e.key==='Escape' && !panel.hidden){ setOpen(false); btn.focus(); }
+  });
+  document.addEventListener('click', function(e){
+    if(!panel.hidden && !panel.contains(e.target) && !btn.contains(e.target)) setOpen(false);
+  });
+})();
+</script>
+<script>
 /* ===== 下メニュー「検索」：YouTube風の検索バーを開き、既存のキーワード検索（#kwSearch）と連動させる（スマホ・PC共通） ===== */
 (function(){
   var bar=document.getElementById('mobileSearchBar');
