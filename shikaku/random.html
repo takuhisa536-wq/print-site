@@ -283,7 +283,7 @@ body{padding-bottom:calc(72px + env(safe-area-inset-bottom))}
     <button type="button" class="btn" id="startBtn" disabled>🎮 10問ランダムで始める</button>
     <p class="note" id="loadError" hidden>問題を読み込めませんでした。通信状態を確認して、ページを開き直してください。<a href="./">資格・就職対策プリントに戻る</a></p>
   </div>
-  <p class="note">出題範囲は、お金の資格対策プリント3級600問・お金の資格対策プリント2級600問・会計対策プリント3級600問・IT基礎対策プリント600問・就活筆記試験対策600問です。お金の資格・会計の問題は非公式のオリジナル問題で、試験の主催団体とは関係がありません。就活筆記試験対策は非公式のオリジナル問題で、各検査の提供元とは関係がありません。早く答えるほど高得点で、連続正解でコンボ倍率が上がります。</p>
+  <p class="note">出題範囲は、お金の資格対策プリント3級600問・お金の資格対策プリント2級600問・会計対策プリント3級600問・IT基礎対策プリント600問・就活筆記試験対策600問です。お金の資格・会計の問題は非公式のオリジナル問題で、試験の主催団体とは関係がありません。就活筆記試験対策は非公式のオリジナル問題で、各検査の提供元とは関係がありません。早く答えるほど高得点で、連続正解でコンボ倍率が上がります。結果画面から全国ポイントランキングにも登録できます。</p>
   <!-- 忍者AdMax（資格・就職対策ランダム問題・設定画面の下） -->
   <div class="admax-slot" data-admax="random-top" role="complementary" aria-label="広告（忍者AdMax）">
   <span class="ad-label">広告</span>
@@ -313,6 +313,22 @@ body{padding-bottom:calc(72px + env(safe-area-inset-bottom))}
     <div class="k-ranktitle" id="rankTitle"></div>
     <div class="score" id="scoreText"></div>
     <p id="scoreMsg" style="margin:6px 0 0"></p>
+    <div class="k-podium" id="kPodium" hidden>
+      <div class="pod p2"><small>2位</small><span data-pod="1">―</span></div>
+      <div class="pod p1"><small>👑 1位</small><span data-pod="0">―</span></div>
+      <div class="pod p3"><small>3位</small><span data-pod="2">―</span></div>
+    </div>
+    <div class="k-rankreg" id="rankReg">
+      <p class="k-rankreg-title">🏆 全国ポイントランキングに登録</p>
+      <p class="note" id="rankStatus">ニックネームは、候補の中から選ぶだけです（自由に入力はできません）。</p>
+      <div class="k-names" id="kNames" role="radiogroup" aria-label="ニックネーム候補"></div>
+      <button type="button" class="btn" id="rankSaveBtn">この名前でランキングに登録する</button>
+    </div>
+    <div class="k-ranking" id="kRanking" hidden>
+      <h3>🏆 ポイントランキング TOP10</h3>
+      <ol id="kRankList"></ol>
+      <p class="k-myrank" id="kMyRank"></p>
+    </div>
     <div class="k-share">
       <a class="sx" id="shareX" href="#" target="_blank" rel="noopener">Xでシェア</a>
       <a class="sl" id="shareLine" href="#" target="_blank" rel="noopener">LINEでシェア</a>
@@ -335,10 +351,41 @@ body{padding-bottom:calc(72px + env(safe-area-inset-bottom))}
 </main>
 <footer><a href="./">資格・就職対策プリント トップ</a>　／　<a href="bunya.html?cert=fp3">お金の資格対策プリント3級</a>　／　<a href="bunya.html?cert=fp2">お金の資格対策プリント2級</a>　／　<a href="bunya.html?cert=boki3">会計対策プリント3級</a>　／　<a href="bunya.html?cert=itpass">IT基礎対策プリント</a>　／　<a href="bunya.html?cert=shukatsu">就活筆記試験対策</a>　／　<a href="../junior/">中学生プリント</a></footer>
 <!-- 資格・就職対策ランダム問題の問題データは questions-data.js で読み込みます（SHIKAKU_QUESTIONS）。 -->
+<!-- 全国ポイントランキング用 Firebase SDK（compat版）。メインスクリプトより前に読み込むこと（後ろだと結果表示時に未読み込みで「準備中」になる場合がある）。 -->
+<script src="https://www.gstatic.com/firebasejs/10.12.5/firebase-app-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.12.5/firebase-firestore-compat.js"></script>
 <script src="questions-data.js"></script>
 <script>
 "use strict";
 var game=null, sfxOn=true, bgmOn=false, audioCtx=null, bgmTimer=null, bgmStep=0;
+/* ▼▼▼ 全国ポイントランキング用 Firebase 設定 ▼▼▼
+   設定値は入力済みです。この宣言をコメントの中に入れないこと
+   （コメント内だと FIREBASE_CONFIG が未定義になり、常に「ランキングは準備中」表示になります）。
+   設定値をチャット等に貼らないこと。 */
+var FIREBASE_CONFIG = {
+  apiKey: "AIzaSyDXd1Z0Puyoco3avf7Yw7mty-vYs4QbN7s",
+  authDomain: "chugaku-print.firebaseapp.com",
+  projectId: "chugaku-print",
+  storageBucket: "chugaku-print.firebasestorage.app",
+  messagingSenderId: "558780974620",
+  appId: "1:558780974620:web:fecb56531b373d6b9b41d9",
+  measurementId: "G-3Z29HR0T7R"
+};
+/* ▲▲▲ Firebase 設定ここまで ▲▲▲ */
+var selectedName="", rankSaved=false, fbDb=null;
+function firebaseReady(){
+  try{return typeof firebase!=="undefined"&&FIREBASE_CONFIG.apiKey.indexOf("YOUR_")!==0&&FIREBASE_CONFIG.projectId.indexOf("YOUR_")!==0;}
+  catch(e){return false;}
+}
+function fbInit(){
+  if(!firebaseReady()) return null;
+  if(fbDb) return fbDb;
+  try{
+    if(!firebase.apps.length) firebase.initializeApp(FIREBASE_CONFIG);
+    fbDb=firebase.firestore();
+  }catch(e){fbDb=null;}
+  return fbDb;
+}
 function shuffled(a){a=a.slice();for(var i=a.length-1;i>0;i--){var j=Math.floor(Math.random()*(i+1));var t=a[i];a[i]=a[j];a[j]=t;}return a;}
 function $(id){return document.getElementById(id);}
 function filteredPool(){
@@ -401,6 +448,7 @@ function startQuiz(){ensureAudio();sfxClick();startGame(drawQuestions());}
 function startGame(drawn){
   stopQuestionTimer(); bgmStop();
   game={drawn:drawn,idx:0,score:0,streak:0,bestStreak:0,results:[],answered:false,timerId:null,qStart:0,duration:timerSeconds()*1000};
+  rankSaved=false; selectedName="";
   $('setupView').hidden=true; $('quizView').hidden=false; $('resultBox').hidden=true; $('gameRoot').hidden=false;
   var meta=$('quizMeta'); meta.innerHTML='';
   [filterLabel(),'ランダム'+drawn.length+'問','スピード勝負'].forEach(function(t,i){
@@ -514,6 +562,91 @@ function spawnConfetti(){
   }
   setTimeout(function(){box.innerHTML='';},5200);
 }
+
+function genNicknames(){
+  var pre=["疾風の","電光の","無敵の","ひらめきの","努力の","集中の","真剣な","不屈の","俊足の","堅実な"];
+  var suf=["計算マスター","お金の達人","会計ハンター","暗記キング","数字の達人","税金ハンター","ITマスター","就活戦士","クイズ番長","スピードスター","知識ハンター","合格ハンター"];
+  var out=[],guard=0;
+  while(out.length<3&&guard<60){
+    guard++;
+    var n=pre[Math.floor(Math.random()*pre.length)]+suf[Math.floor(Math.random()*suf.length)];
+    if(out.indexOf(n)<0) out.push(n);
+  }
+  return out;
+}
+function renderNicknameChoices(){
+  var box=$('kNames'); box.innerHTML=""; selectedName="";
+  genNicknames().forEach(function(n){
+    var b=document.createElement('button'); b.type='button'; b.className='k-name'; b.textContent=n;
+    b.setAttribute('role','radio'); b.setAttribute('aria-checked','false');
+    b.onclick=function(){
+      selectedName=n;
+      var all=box.querySelectorAll('.k-name');
+      for(var i=0;i<all.length;i++){all[i].classList.toggle('sel',all[i]===b);all[i].setAttribute('aria-checked',all[i]===b?'true':'false');}
+    };
+    box.appendChild(b);
+  });
+}
+function fillRanking(docs){
+  var list=$('kRankList'); list.innerHTML="";
+  docs.forEach(function(doc){
+    var li=document.createElement('li');
+    var nm=document.createElement('span'); nm.textContent=doc.name;
+    var pt=document.createElement('span'); pt.className='pts'; pt.textContent=Number(doc.score||0).toLocaleString()+" pt";
+    li.appendChild(nm); li.appendChild(pt); list.appendChild(li);
+  });
+  $('kRanking').hidden=docs.length===0;
+  var pod=$('kPodium');
+  if(docs.length>=3){
+    pod.hidden=false;
+    var spans=pod.querySelectorAll('[data-pod]');
+    for(var i=0;i<spans.length;i++){
+      var idx=Number(spans[i].getAttribute('data-pod'));
+      spans[i].textContent=docs[idx]?(docs[idx].name+"／"+Number(docs[idx].score||0).toLocaleString()+"pt"):"―";
+    }
+  }else{pod.hidden=true;}
+}
+function loadRanking(myScore){
+  var db=fbInit(); if(!db) return;
+  db.collection("shikaku_ranking_v1").orderBy("score","desc").limit(10).get().then(function(snap){
+    var docs=[]; snap.forEach(function(doc){docs.push(doc.data());});
+    fillRanking(docs);
+    if(myScore!=null){
+      db.collection("shikaku_ranking_v1").where("score",">",myScore).get().then(function(s2){
+        $('kMyRank').textContent="あなたの順位：第 "+(s2.size+1)+" 位";
+      }).catch(function(){});
+    }
+  }).catch(function(err){
+    $('rankStatus').textContent=(err&&err.code==="permission-denied")
+      ?"ランキングの読み取りが許可されていません（Firestoreルールの確認が必要です）。"
+      :"ランキングを読み込めませんでした。通信状態を確認してください。";
+  });
+}
+function saveScoreToRanking(){
+  var st=$('rankStatus');
+  if(rankSaved) return;
+  if(!selectedName){st.textContent="まず、ニックネーム候補の中から1つ選んでください。";return;}
+  var db=fbInit(); if(!db) return;
+  var saveBtn=$('rankSaveBtn');
+  saveBtn.disabled=true; st.textContent="登録しています…";
+  var correct=0; game.results.forEach(function(r){if(r.ok)correct++;});
+  db.collection("shikaku_ranking_v1").add({
+    name:selectedName,
+    score:game.score,
+    correct:correct,
+    total:game.drawn.length,
+    createdAt:firebase.firestore.FieldValue.serverTimestamp()
+  }).then(function(){
+    rankSaved=true;
+    st.textContent="登録しました！「"+selectedName+"」でランキングに載っています。";
+    loadRanking(game.score);
+  }).catch(function(err){
+    saveBtn.disabled=false;
+    st.textContent=(err&&err.code==="permission-denied")
+      ?"登録が許可されていません（Firestoreルールの確認が必要です）。"
+      :"登録できませんでした。通信状態を確認して、もう一度お試しください。";
+  });
+}
 function finishGame(){
   stopQuestionTimer(); bgmStop();
   var total=game.drawn.length, correct=0;
@@ -531,6 +664,19 @@ function finishGame(){
   var pageUrl='https://tokunavi.work/shikaku/random.html';
   $('shareX').href='https://twitter.com/intent/tweet?text='+encodeURIComponent(shareText)+'&url='+encodeURIComponent(pageUrl);
   $('shareLine').href='https://social-plugins.line.me/lineit/share?url='+encodeURIComponent(pageUrl)+'&text='+encodeURIComponent(shareText);
+  renderNicknameChoices();
+  $('kMyRank').textContent="";
+  var st=$('rankStatus'), saveBtn=$('rankSaveBtn');
+  if(firebaseReady()){
+    st.textContent="ニックネームは、候補の中から選ぶだけです（自由に入力はできません）。登録すると全国ランキングに表示されます。";
+    saveBtn.disabled=false;
+    loadRanking(null);
+  }else{
+    st.textContent="ランキングを読み込めませんでした。通信状態や広告ブロッカーを確認して、ページを再読み込みしてください。今回のスコアは上の表示で確認できます。";
+    saveBtn.disabled=true;
+    $('kRanking').hidden=true;
+    $('kPodium').hidden=true;
+  }
   rb.scrollIntoView({behavior:window.matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth',block:'start'});
 }
 function saveResultImage(){
@@ -577,6 +723,7 @@ $('bgmBtn').addEventListener('click',function(){
   this.setAttribute('aria-pressed',bgmOn?'true':'false');
   if(bgmOn){ensureAudio();if(game&&!$('gameRoot').hidden)bgmStart();}else{bgmStop();}
 });
+$('rankSaveBtn').addEventListener('click',saveScoreToRanking);
 $('retryBtn').addEventListener('click',startQuiz);
 $('retryWrongBtn').addEventListener('click',retryWrong);
 $('shareImg').addEventListener('click',saveResultImage);
