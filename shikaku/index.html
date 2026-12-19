@@ -59,6 +59,7 @@ h1,h2,h3{font-family:"Hiragino Kaku Gothic ProN","Hiragino Sans","Yu Gothic UI",
 .special-links a .sl-go{color:var(--teal);font-size:13px;font-weight:800;white-space:nowrap}
 .section{padding:22px 0}.section-head{margin-bottom:12px}.section-head h2{font-size:24px}.section-head p{margin:4px 0 0;color:var(--muted);font-size:14px}
 .filters{display:flex;gap:8px;flex-wrap:wrap;margin:10px 0 12px}.filters button{border:1px solid var(--line);background:var(--paper);border-radius:999px;padding:8px 14px;font-weight:700}.filters button.on{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+#fieldFilters[hidden]{display:none}.filters button[hidden]{display:none}
 .cards{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;align-items:stretch}@media(max-width:700px){.cards{grid-template-columns:1fr}}
 /* トップの受験・検定カード：学年カードとそろえる（3列・同じ余白・同じ角丸・上の段との隙間を広げる） */
 .cards.top-cat-cards{margin-top:32px;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
@@ -1175,7 +1176,7 @@ body{padding-bottom:calc(72px + env(safe-area-inset-bottom))}
 <section class="section" id="print-search"><div class="section-head"><h2>プリントを探す</h2><p>お金の資格対策プリント3級・お金の資格対策プリント2級・会計対策プリント3級・IT基礎対策プリント・就活筆記試験対策のプリント660枚（解説プリント60枚＋筆記プリント600枚）を、キーワードと絞り込みボタンで探せます。初めての人は、各分野の解説プリントが最初に出てきます。</p></div>
 <input type="search" class="search-input" id="kwSearch" placeholder="キーワードで探す" aria-label="キーワードで探す">
 <div class="filters" id="certFilters" role="group" aria-label="資格・就職対策で絞り込む"><button type="button" class="on" data-cert="all">全部</button><button type="button" data-cert="お金の資格対策プリント3級">お金の資格対策プリント3級</button><button type="button" data-cert="お金の資格対策プリント2級">お金の資格対策プリント2級</button><button type="button" data-cert="会計対策プリント3級">会計対策プリント3級</button><button type="button" data-cert="IT基礎対策プリント">IT基礎対策プリント</button><button type="button" data-cert="就活筆記試験対策">就活筆記試験対策</button></div>
-<div class="filters" id="fieldFilters" role="group" aria-label="分野で絞り込む"><button type="button" class="on" data-field="all">分野：全部</button><button type="button" data-field="ライフプランニングと資金計画">ライフプランニングと資金計画</button><button type="button" data-field="リスク管理">リスク管理</button><button type="button" data-field="金融資産運用">金融資産運用</button><button type="button" data-field="タックスプランニング">タックスプランニング</button><button type="button" data-field="不動産">不動産</button><button type="button" data-field="相続・事業承継">相続・事業承継</button><button type="button" data-field="ストラテジ①（企業活動・法務・経営戦略）">ストラテジ①</button><button type="button" data-field="ストラテジ②（技術戦略・ビジネスインダストリ・システム戦略）">ストラテジ②</button><button type="button" data-field="マネジメント①（開発技術・プロジェクトマネジメント）">マネジメント①</button><button type="button" data-field="マネジメント②（サービスマネジメント）">マネジメント②</button><button type="button" data-field="テクノロジ①（基礎理論・コンピュータシステム）">テクノロジ①</button><button type="button" data-field="テクノロジ②（データベース・ネットワーク・セキュリティ）">テクノロジ②</button><button type="button" data-field="簿記の基礎と仕訳">簿記の基礎と仕訳</button><button type="button" data-field="現金・預金と手形">現金・預金と手形</button><button type="button" data-field="商品売買と債権債務">商品売買と債権債務</button><button type="button" data-field="固定資産とその他の取引">固定資産とその他の取引</button><button type="button" data-field="決算整理">決算整理</button><button type="button" data-field="財務諸表と帳簿">財務諸表と帳簿</button><button type="button" data-field="言語・語彙">言語・語彙</button><button type="button" data-field="言語・読解と論理">言語・読解と論理</button><button type="button" data-field="非言語・計算">非言語・計算</button><button type="button" data-field="非言語・推論と確率">非言語・推論と確率</button><button type="button" data-field="計数・図表">計数・図表</button><button type="button" data-field="英語・図形応用">英語・図形応用</button></div>
+<div class="filters" id="fieldFilters" hidden role="group" aria-label="分野で絞り込む"><button type="button" class="on" data-field="all">分野：全部</button><button type="button" data-field="ライフプランニングと資金計画">ライフプランニングと資金計画</button><button type="button" data-field="リスク管理">リスク管理</button><button type="button" data-field="金融資産運用">金融資産運用</button><button type="button" data-field="タックスプランニング">タックスプランニング</button><button type="button" data-field="不動産">不動産</button><button type="button" data-field="相続・事業承継">相続・事業承継</button><button type="button" data-field="ストラテジ①（企業活動・法務・経営戦略）">ストラテジ①</button><button type="button" data-field="ストラテジ②（技術戦略・ビジネスインダストリ・システム戦略）">ストラテジ②</button><button type="button" data-field="マネジメント①（開発技術・プロジェクトマネジメント）">マネジメント①</button><button type="button" data-field="マネジメント②（サービスマネジメント）">マネジメント②</button><button type="button" data-field="テクノロジ①（基礎理論・コンピュータシステム）">テクノロジ①</button><button type="button" data-field="テクノロジ②（データベース・ネットワーク・セキュリティ）">テクノロジ②</button><button type="button" data-field="簿記の基礎と仕訳">簿記の基礎と仕訳</button><button type="button" data-field="現金・預金と手形">現金・預金と手形</button><button type="button" data-field="商品売買と債権債務">商品売買と債権債務</button><button type="button" data-field="固定資産とその他の取引">固定資産とその他の取引</button><button type="button" data-field="決算整理">決算整理</button><button type="button" data-field="財務諸表と帳簿">財務諸表と帳簿</button><button type="button" data-field="言語・語彙">言語・語彙</button><button type="button" data-field="言語・読解と論理">言語・読解と論理</button><button type="button" data-field="非言語・計算">非言語・計算</button><button type="button" data-field="非言語・推論と確率">非言語・推論と確率</button><button type="button" data-field="計数・図表">計数・図表</button><button type="button" data-field="英語・図形応用">英語・図形応用</button></div>
 <p class="note" id="searchCount" aria-live="polite"></p>
 <div class="cards" id="searchResults"></div>
 </section>
@@ -1274,8 +1275,24 @@ body{padding-bottom:calc(72px + env(safe-area-inset-bottom))}
   /* 絞り込みボタン（中学部の学年・教科フィルターと同じ作り） */
   var curCert = 'all';
   var curField = 'all';
-  var FIELD_CERT = {};
-  DATA.forEach(function(d){ FIELD_CERT[d.field] = d.cert; });
+  var FIELD_CERTS = {};
+  DATA.forEach(function(d){
+    if(!FIELD_CERTS[d.field]) FIELD_CERTS[d.field] = {};
+    FIELD_CERTS[d.field][d.cert] = true;
+  });
+  function fieldBelongs(field, cert){
+    return !!(FIELD_CERTS[field] && FIELD_CERTS[field][cert]);
+  }
+  /* 分野ボタンは、資格を選んだときだけ、その資格の6分野を出す（全部のときは行ごと隠す） */
+  function updateFieldVisibility(){
+    var row = document.getElementById('fieldFilters');
+    if(!row) return;
+    row.hidden = (curCert === 'all');
+    row.querySelectorAll('button').forEach(function(b){
+      var f = b.getAttribute('data-field');
+      b.hidden = !(f === 'all' || fieldBelongs(f, curCert));
+    });
+  }
   function syncButtons(id, attr, val){
     document.querySelectorAll('#' + id + ' button').forEach(function(b){
       b.classList.toggle('on', b.getAttribute(attr) === val);
@@ -1290,6 +1307,8 @@ body{padding-bottom:calc(72px + env(safe-area-inset-bottom))}
   if(initCert) curCert = initCert.getAttribute('data-cert');
   var initField = document.querySelector('#fieldFilters button.on');
   if(initField) curField = initField.getAttribute('data-field');
+  if(curCert === 'all' || (curField !== 'all' && !fieldBelongs(curField, curCert))) curField = 'all';
+  updateFieldVisibility();
   function render(){
     var q = norm(inp.value.trim());
     var terms = q ? q.split(/\s+/).filter(Boolean) : [];
@@ -1339,23 +1358,19 @@ body{padding-bottom:calc(72px + env(safe-area-inset-bottom))}
   document.querySelectorAll('#certFilters button').forEach(function(b){
     b.onclick = function(){
       curCert = b.getAttribute('data-cert');
-      /* 選んだ資格にない分野が選択中なら分野を「全部」に戻す */
-      if(curField !== 'all' && curCert !== 'all' && FIELD_CERT[curField] !== curCert){
+      /* 選んだ資格にない分野が選択中なら分野を「全部」に戻す（全部に戻したら分野も全部） */
+      if(curField !== 'all' && (curCert === 'all' || !fieldBelongs(curField, curCert))){
         curField = 'all';
         syncButtons('fieldFilters', 'data-field', curField);
       }
       syncButtons('certFilters', 'data-cert', curCert);
+      updateFieldVisibility();
       render();
     };
   });
   document.querySelectorAll('#fieldFilters button').forEach(function(b){
     b.onclick = function(){
       curField = b.getAttribute('data-field');
-      /* 分野を選んだら、その分野の資格も合わせて選択する */
-      if(curField !== 'all' && FIELD_CERT[curField]){
-        curCert = FIELD_CERT[curField];
-        syncButtons('certFilters', 'data-cert', curCert);
-      }
       syncButtons('fieldFilters', 'data-field', curField);
       render();
     };
