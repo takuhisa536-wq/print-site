@@ -113,6 +113,12 @@ h1,h2,h3{font-family:"Hiragino Kaku Gothic ProN","Hiragino Sans","Yu Gothic UI",
 .unit-grid2 .up-side{flex-direction:row;align-items:center;gap:7px}
 .unit-grid2 .up-text{font-size:13px;line-height:1.65;overflow-wrap:break-word}
 @media(max-width:380px){.unit-grid2 .unit-part:nth-child(odd){padding-right:9px}.unit-grid2 .unit-part:nth-child(even){padding-left:9px}.unit-grid2 .up-text{font-size:12.5px}}
+/* ===== 教材サムネイル試作（2026-12-19、中学部のみ）：単元カード左に代表プリント（1）の1ページ目を小さく出す。スマホは64px幅でごちゃつかせない ===== */
+.unit-card-main{display:flex;gap:12px;align-items:stretch}
+.unit-thumb{width:100px;height:141px;object-fit:cover;object-position:top;border:1px solid var(--line);border-radius:8px;flex:0 0 auto;background:#fff}
+.unit-card-text{flex:1 1 auto;min-width:0;display:flex;flex-direction:column;gap:8px}
+.unit-card-text .card-btns{margin-top:auto}
+@media(max-width:700px){.unit-card-main{gap:10px}.unit-thumb{width:64px;height:90px;border-radius:6px}}
 /* ===== 単元カードの高さそろえ：説明文の長さが違ってもカードの高さをそろえ、「単元ページを開く」を常にカード最下部にそろえる ===== */
 .unit-dir-card .unit-grid2 .up-text{min-height:4.95em}.unit-dir-card{height:100%}
 .unit-dir-card .unit-parts{flex:1 1 auto}
@@ -3159,10 +3165,10 @@ var sc=SUBJCLS[g.subject]||"";
 var testItem=null;
 if(typeof TESTS!=='undefined'){for(var ti=0;ti<TESTS.length;ti++){var tt=TESTS[ti]; if(tt.grade===g.grade&&tt.subject===g.subject&&String(tt.unit).replace(/\s*確認テスト\s*$/,'')===g.base){testItem=tt;break;}}}
 var d=document.createElement('article'); d.className='card s-'+sc+' unit-dir-card';
-d.innerHTML='<div style="display:flex;gap:5px;flex-wrap:wrap"><span class="pill">中学'+g.grade+'年</span><span class="pill '+sc+'">'+g.subject+'</span></div><h3>中'+g.grade+g.subject+'｜'+g.base+'</h3><p class="unit-meta">プリント'+grp.length+'枚'+(testItem?'＋確認テスト':'')+'・解説プリント2枚'+(g.repeats.length?'・反復ドリル'+g.repeats.length+'枚':'')+'</p>';
+d.innerHTML='<div class="unit-card-main"><img class="unit-thumb" src="../assets/thumbs/print-'+grp[0].id+'.webp" alt="" loading="lazy" decoding="async" width="240" height="339"><div class="unit-card-text"><div style="display:flex;gap:5px;flex-wrap:wrap"><span class="pill">中学'+g.grade+'年</span><span class="pill '+sc+'">'+g.subject+'</span></div><h3>中'+g.grade+g.subject+'｜'+g.base+'</h3><p class="unit-meta">プリント'+grp.length+'枚'+(testItem?'＋確認テスト':'')+'・解説プリント2枚'+(g.repeats.length?'・反復ドリル'+g.repeats.length+'枚':'')+'</p></div></div>';
 var row=document.createElement('div'); row.className='card-btns';
 var a=document.createElement('a'); a.className='view'; a.textContent='単元ページを開く'; a.href='../assets/units/'+encodeURIComponent(unitFileName(g));
-row.appendChild(a); d.appendChild(row); list.appendChild(d);
+row.appendChild(a); d.querySelector('.unit-card-text').appendChild(row); list.appendChild(d);
 });
 var pc=document.getElementById('printCount'); if(pc){pc.textContent='表示中：'+shownUnits+'単元（全'+allOrder.length+'単元・プリント全718件）';}
 if(!shownUnits) list.innerHTML='<p class="note">この組み合わせの単元はまだありません。学年や教科を変えてみてください。</p>';
