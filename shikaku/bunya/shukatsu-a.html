@@ -919,7 +919,7 @@ body{overflow-x:clip}
 .gnav-card{padding:24px 22px;box-shadow:0 2px 0 rgba(15,59,77,.06)}
 .gnav-title{font-size:23px}
 .special-links a{background:var(--paper);padding:14px 18px}
-.hero-random{margin-top:14px;display:flex;align-items:center;justify-content:space-between;gap:14px;flex-wrap:wrap;background:#0f3b4d;border-radius:16px;padding:18px 20px;color:#fff}
+.pager{display:flex;justify-content:space-between;gap:10px;margin:20px 0}.pager a{font-weight:700;text-decoration:none}.hero-random{margin-top:14px;display:flex;align-items:center;justify-content:space-between;gap:14px;flex-wrap:wrap;background:#0f3b4d;border-radius:16px;padding:18px 20px;color:#fff}
 .hero-random .hr-text b{font-size:18px;display:block;line-height:1.4}
 .hero-random .hr-text p{margin:3px 0 0;font-size:13.5px;color:#cfe6e1}
 .hero-random a{background:#ffd23f;color:#0f3b4d;font-weight:900;text-decoration:none;border-radius:10px;padding:12px 22px;min-height:48px;display:inline-flex;align-items:center;justify-content:center;white-space:nowrap}
@@ -1090,6 +1090,8 @@ body{padding-bottom:calc(72px + env(safe-area-inset-bottom))}
 <nav class="wrap menu-grid" aria-label="サイトメニュー">
 <div class="menu-group"><h3>まなぶ</h3>
 <a href="../bunya.html?cert=fp3">お金の資格対策プリント3級</a>
+<a href="../bunya.html?cert=fp2">お金の資格対策プリント2級</a>
+<a href="../bunya.html?cert=boki3">会計対策プリント3級</a>
 <a href="../bunya.html?cert=itpass">IT基礎対策プリント</a>
 <a href="../bunya.html?cert=shukatsu">就活筆記試験対策プリント</a>
 <a href="../bunya.html">分野一覧</a>
@@ -1131,6 +1133,7 @@ body{padding-bottom:calc(72px + env(safe-area-inset-bottom))}
 <!-- admax -->
 </div>
 <section class="section" id="a" aria-label="言語・語彙"><div class="section-head"><h2>言語・語彙</h2><p>解説プリント2枚と筆記プリント20枚です。初めての人は解説プリント（1）（2）からどうぞ。筆記プリントは（1）〜（4）を表示し、（5）〜（20）は折りたたんでいます。</p></div>
+<div style="display:flex;align-items:center;gap:12px;flex-wrap:wrap;margin:0 0 14px"><span class="pp-master">PDFプレビュー表示 <button type="button" class="pp-master-switch switch" role="switch" aria-checked="false" aria-label="PDFプレビューの一括オン・オフ"><span class="switch-track" aria-hidden="true"><span class="switch-knob"></span></span></button><span class="pp-master-state">オフ</span></span><span class="meta" style="flex:1 1 260px">PDFプレビューは、このスイッチ1つでこのページのカードにまとめて表示・非表示できます。</span></div>
 <div class="cards">
 <article class="card" id="print-kaisetsu-shukatsu-a-1"><div style="display:flex;gap:6px;flex-wrap:wrap"><span class="pill">初めての人はここから</span><span class="pill eng">解説プリント（1）・全3ページ</span></div><h3>就活筆記試験対策｜言語・語彙 解説プリント（1）</h3><p>初めての人はここから：二語の関係の型一覧と語彙の増やし方</p><div class="card-btns"><a class="pdf" href="../pdf/kaisetsu-shukatsu-a-1.pdf" download>PDFダウンロード</a></div></article>
 <article class="card" id="print-kaisetsu-shukatsu-a-2"><div style="display:flex;gap:6px;flex-wrap:wrap"><span class="pill">初めての人はここから</span><span class="pill eng">解説プリント（2）・全3ページ</span></div><h3>就活筆記試験対策｜言語・語彙 解説プリント（2）</h3><p>同義語・反意語・四字熟語の覚え方、空欄補充の手がかり</p><div class="card-btns"><a class="pdf" href="../pdf/kaisetsu-shukatsu-a-2.pdf" download>PDFダウンロード</a></div></article>
@@ -1164,7 +1167,23 @@ body{padding-bottom:calc(72px + env(safe-area-inset-bottom))}
 <article class="card" id="print-shukatsu-a-19"><div style="display:flex;gap:6px;flex-wrap:wrap"><span class="pill">プリント（19）</span><span class="pill eng">全10問</span></div><h3>就活筆記試験対策｜言語・語彙（19） 練習プリント</h3><div class="card-btns"><a class="pdf" href="../pdf/shukatsu-a-19.pdf" download>PDFダウンロード</a><a class="pdf sub" href="../pdf/shukatsu-a-19-kaitou.pdf" download>答えPDFをダウンロード</a></div><details class="static-qa"><summary>問題と答えを見る</summary><div class="static-qa-body"><h4>問題</h4><ol class="q-list"><li>空欄に合う語はどれか。「新製品は性能が向上した。（　）、価格は据え置かれたため買い替えを検討する人が増えた。」　ア だから　イ たとえば　ウ しかし　エ まず</li><li>空欄に合う語はどれか。「地域の祭りでは伝統的な催しが行われる。（　）、太鼓の演奏や踊りの披露がある。」　ア たとえば　イ しかし　ウ それでも　エ だから</li><li>空欄に合う語はどれか。「会議の前に資料に目を（　）おくと、質問すべき点が整理しやすい。」　ア 閉じて　イ 通して　ウ 離して　エ 回して</li><li>空欄に合う語はどれか。「彼の説明は毎回（　）分かりやすく、初めて聞く人でも内容を理解できる。」　ア めったに　イ 決して　ウ たまに　エ 非常に</li><li>空欄に合う語はどれか。「新制度の導入で手続きが（　）され、申請時間が短くなった。」　ア 簡素化　イ 複雑化　ウ 高額化　エ 長期化</li><li>空欄に合う語はどれか。「締め切りを守るため、彼は作業の順序を（　）、重要なものから取り組んだ。」　ア 見失い　イ 見送り　ウ 見直し　エ 見逃し</li><li>空欄に合う語はどれか。「提案は費用や人員の面で現実的でなく、（　）に欠けると指摘された。」　ア 偶然性　イ 普遍性　ウ 匿名性　エ 実現可能性</li><li>空欄に合う語はどれか。「この薬は副作用が少なく、安全性が（　）とされている。」　ア 重い　イ 高い　ウ 厚い　エ 遠い</li><li>空欄に合う語はどれか。「この店は駅から遠い。（　）、味が良く値段も手ごろで週末は行列ができる。」　ア それでも　イ そのため　ウ たとえば　エ まず</li><li>空欄に合う語はどれか。「議論が平行線をたどったため、司会者は論点を（　）し、合意できる部分から確認した。」　ア 拡散　イ 隠蔽　ウ 整理　エ 延期</li></ol><h4 class="static-ans">答えと解説</h4><ol class="q-list"><li>ウ（しかし）<br><span style="color:var(--muted);font-size:13px">性能が上がれば価格も上がりそうなところ、価格は据え置かれたという逆の流れなので、逆接の「しかし」が合う。</span></li><li>ア（たとえば）<br><span style="color:var(--muted);font-size:13px">後ろの文は「昔から伝わる催し」の具体例を挙げているので、例示の「たとえば」が合う。</span></li><li>イ（通して）<br><span style="color:var(--muted);font-size:13px">「目を通す」は、文章や資料をざっと読むという意味の慣用表現である。</span></li><li>エ（非常に）<br><span style="color:var(--muted);font-size:13px">「毎回」と「初めて聞く人でも理解できる」ことから、程度が大きいことを表す「非常に」が合う。「めったに」「決して」は否定表現と結びつく。</span></li><li>ア（簡素化）<br><span style="color:var(--muted);font-size:13px">申請にかかる時間が短くなったのは、手続きが簡単にされたためである。「簡素化」は物事を簡単で無駄のない形にすること。</span></li><li>ウ（見直し）<br><span style="color:var(--muted);font-size:13px">締め切りを守るために重要度の高いものから取り組むには、作業の順序を「見直す」必要がある。</span></li><li>エ（実現可能性）<br><span style="color:var(--muted);font-size:13px">費用や人員の面で現実的でない提案は、実際に実行できる見込み、すなわち「実現可能性」に欠ける。</span></li><li>イ（高い）<br><span style="color:var(--muted);font-size:13px">安全性の程度は「高い」「低い」で表す。副作用が少ないことは、安全性が高いことの根拠になる。</span></li><li>ア（それでも）<br><span style="color:var(--muted);font-size:13px">駅から遠いという不利な条件にもかかわらず行列ができるので、逆接・譲歩を表す「それでも」が合う。</span></li><li>ウ（整理）<br><span style="color:var(--muted);font-size:13px">平行線の議論を進めるには、論点を分けて「整理」し、合意できる部分から確認するのが適切である。</span></li></ol></div></details></article>
 <article class="card" id="print-shukatsu-a-20"><div style="display:flex;gap:6px;flex-wrap:wrap"><span class="pill">プリント（20）</span><span class="pill eng">全10問</span></div><h3>就活筆記試験対策｜言語・語彙（20） 練習プリント</h3><div class="card-btns"><a class="pdf" href="../pdf/shukatsu-a-20.pdf" download>PDFダウンロード</a><a class="pdf sub" href="../pdf/shukatsu-a-20-kaitou.pdf" download>答えPDFをダウンロード</a></div><details class="static-qa"><summary>問題と答えを見る</summary><div class="static-qa-body"><h4>問題</h4><ol class="q-list"><li>A 傘をさし駅へ歩いた。 B 大雨の予報を見た。 C その結果早く着いた。 D そのため早い電車に乗った。　ア D→B→A→C　イ B→A→D→C　ウ B→D→A→C　エ B→D→C→A</li><li>A 案内文を送った。 B 次に案内文を作った。 C 交流会の準備を始めた。 D まず会場と日程を決めた。　ア C→D→B→A　イ D→C→B→A　ウ C→B→D→A　エ C→D→A→B</li><li>A やがて芽が出た。 B 夏に花が咲いた。 C 春に朝顔の種をまいた。 D 芽が出るまで水をやった。　ア D→C→A→B　イ C→A→D→B　ウ C→D→B→A　エ C→D→A→B</li><li>A 数日後、用意できたと連絡が来た。 B 受付で本を渡された。 C その知らせで図書館へ寄った。 D 本を予約していた。　ア A→D→C→B　イ D→C→A→B　ウ D→A→C→B　エ D→A→B→C</li><li>A そこで増員した。 B 客にアンケートを行った。 C 待ち時間は半分になった。 D その結果、昼の待ち時間が長いと分かった。　ア B→D→A→C　イ D→B→A→C　ウ B→A→D→C　エ B→D→C→A</li><li>A このように循環につながる。　B たとえば新聞は紙の原料になる。　C また空き缶も再利用できる。　D 分別は資源を守る第一歩である。　ア B→D→C→A　イ D→C→B→A　ウ D→B→C→A　エ D→B→A→C</li><li>A 確認メール後に切符を買った。　B 当日、昼前に着いた。　C その後ホテルを予約した。　D 行き先を温泉町に決めた。　ア C→D→A→B　イ D→C→B→A　ウ D→A→C→B　エ D→C→A→B</li><li>A なぜなら、こうした日は眠気で注意が散らないからだ。　B したがって寝る時刻を守るべきだ。　C 集中には睡眠が大切である。　D たとえば十分寝た日はミスが少ない。　ア A→C→D→B　イ C→D→A→B　ウ D→C→A→B　エ C→A→D→B</li><li>A その後、子どもが遊び始めた。　B 終わりにはごみが十袋になった。　C 手袋をはめごみを拾った。　D 日曜朝、住民が公園の清掃を始めた。　ア D→B→C→A　イ C→D→B→A　ウ D→C→B→A　エ D→C→A→B</li><li>A この経験から次回は接続を試す。　B しかし音声はやはり安定しなかった。　C 開始直後、声が途切れた。　D そのため文章での確認に切り替えた。　E そこで接続し直して再開を試みた。　ア C→E→B→D→A　イ C→B→E→D→A　ウ E→C→B→D→A　エ C→E→D→B→A</li></ol><h4 class="static-ans">答えと解説</h4><ol class="q-list"><li>イ（B→A→D→C）<br><span style="color:var(--muted);font-size:13px">大雨の予報を見て傘をさして駅へ歩き、早い電車に乗った結果、早く着いたという流れである。駅へ歩く文が電車に乗る文より前に来る。「そのため」「その結果」も順番の手がかりになる。</span></li><li>ア（C→D→B→A）<br><span style="color:var(--muted);font-size:13px">交流会の準備を始める文が最初で、「まず」会場と日程、「次に」案内文を作り、最後に案内文を送る順になる。</span></li><li>エ（C→D→A→B）<br><span style="color:var(--muted);font-size:13px">種をまく、水をやる、芽が出る、花が咲くという植物の育つ順序である。「芽が出るまで」「やがて」が手がかりになる。</span></li><li>ウ（D→A→C→B）<br><span style="color:var(--muted);font-size:13px">本を予約し、用意ができた連絡が届き、「その知らせで」図書館へ寄り、受付で本を受け取る順である。</span></li><li>ア（B→D→A→C）<br><span style="color:var(--muted);font-size:13px">アンケートの「その結果」昼の待ち時間が長いと分かり、「そこで」増員し、その後の変化を述べる順である。</span></li><li>ウ（D→B→C→A）<br><span style="color:var(--muted);font-size:13px">分別の大切さという主張のあとに「たとえば」で新聞の例、「また」で空き缶の例を挙げ、「このように」でまとめる。</span></li><li>エ（D→C→A→B）<br><span style="color:var(--muted);font-size:13px">行き先を決めてからホテルを予約し、確認メールが届いたあとに切符を買い、当日に到着する順である。</span></li><li>イ（C→D→A→B）<br><span style="color:var(--muted);font-size:13px">睡眠が大切だという主張、「たとえば」で十分寝た日の例、「なぜなら」でその理由、「したがって」で結論という論説の型である。「こうした日」が例の文を受けているため、理由の文は例の後に来る。</span></li><li>ウ（D→C→B→A）<br><span style="color:var(--muted);font-size:13px">清掃を始める、ごみを拾い集める、作業の終わりに袋の数を示す、「その後」の公園の様子という時間の流れである。</span></li><li>ア（C→E→B→D→A）<br><span style="color:var(--muted);font-size:13px">声が途切れたので接続し直して再開を試みたが、「しかし」やはり安定せず、「そのため」文章での確認に切り替え、「この経験から」次回の対策を決める順である。</span></li></ol></div></details></article>
 </div></details></section>
+<div class="quiz-report" id="quizReport">
+<button type="button" class="quiz-report-toggle" id="quizReportToggle" aria-expanded="false" aria-controls="quizReportPanel">問題の不備を報告する</button>
+<div class="quiz-report-panel" id="quizReportPanel" hidden>
+<h3>問題の不備を報告する</h3>
+<p class="note" style="margin:0">問題文・答え・解説の間違いなどに気づいたら教えてください。分野名・プリント名は自動で入ります。送り先は GitHub Issues です（GitHubアカウントが必要です）。</p>
+<div class="qr-field"><label for="qrPrint">報告するプリント</label><select class="qr-select" id="qrPrint"></select></div>
+<div class="qr-field"><label for="qrDetail">どこがおかしいか（分かる範囲でOK）</label><textarea class="qr-textarea" id="qrDetail" placeholder="例：答えが選択肢の中にない／問題文の数字が間違っている気がする"></textarea></div>
+<div class="qr-field"><label>報告文（自動で作られます）</label><div class="qr-report-text" id="qrText"></div></div>
+<div class="qr-btns">
+<button type="button" class="qr-copy" id="qrCopy">報告文をコピー</button>
+<a class="qr-github" id="qrGithub" href="#" target="_blank" rel="noopener">GitHub Issuesで報告する</a>
+</div>
+<p class="qr-done" id="qrDone" aria-live="polite"></p>
+</div>
+</div>
 <div class="hero-random"><div class="hr-text"><b>ランダム問題で力試し</b><p>就活筆記試験対策の600問から10問をランダム出題します。</p></div><a href="../random.html?cert=shukatsu">ランダム問題を開く →</a></div>
+<nav class="pager" aria-label="前後の分野"><span></span><a href="shukatsu-b.html">次の分野 →<br>言語・読解と論理</a></nav>
 <p class="note" style="margin-top:14px"><a href="../bunya.html?cert=shukatsu">分野一覧（就活筆記試験対策）に戻る</a>　／　<a href="../">資格・就職対策トップ</a></p>
 <!-- 忍者AdMax（就活筆記試験対策・言語・語彙・下部） -->
 <div class="admax-slot" data-admax="shikaku-bottom" role="complementary" aria-label="広告（忍者AdMax）">
@@ -1175,7 +1194,7 @@ body{padding-bottom:calc(72px + env(safe-area-inset-bottom))}
 </div>
 </main>
 
-<footer><div class="wrap">トクナビ｜資格・就職対策無料プリント — 資格試験と就活筆記試験のための無料学習プリントです。お金の資格対策プリント3級・IT基礎対策プリント・就活筆記試験対策公開中です。プリントはご家庭・職場でそのまま使えます。<br><a href="../../junior/">中学生プリント</a> ｜ <a href="../../elementary/">小学生プリント</a> ｜ <a href="../bunya.html">分野一覧</a> ｜ <a href="#top">トップへ戻る</a> ｜ <a href="../#howto">使い方</a><br><a href="../../assets/faq.html">よくある質問</a> ｜ <a href="../../assets/print-guide.html">スマホからの印刷方法</a> ｜ <a href="../../assets/contact.html">お問い合わせ</a> ｜ <a href="../../assets/sitemap.html">サイトマップ</a></div></footer>
+<footer><div class="wrap">トクナビ｜資格・就職対策無料プリント — 資格試験と就活筆記試験のための無料学習プリントです。お金の資格対策プリント3級・お金の資格対策プリント2級・会計対策プリント3級・IT基礎対策プリント・就活筆記試験対策公開中です。プリントはご家庭・職場でそのまま使えます。<br><a href="../../junior/">中学生プリント</a> ｜ <a href="../../elementary/">小学生プリント</a> ｜ <a href="../bunya.html">分野一覧</a> ｜ <a href="#top">トップへ戻る</a> ｜ <a href="../#howto">使い方</a><br><a href="../../assets/faq.html">よくある質問</a> ｜ <a href="../../assets/print-guide.html">スマホからの印刷方法</a> ｜ <a href="../../assets/contact.html">お問い合わせ</a> ｜ <a href="../../assets/sitemap.html">サイトマップ</a></div></footer>
 <div class="mobile-search-backdrop" id="mobileSearchBackdrop"></div>
 <div class="mobile-search-bar" id="mobileSearchBar" role="search" aria-label="プリント検索">
   <div class="msb-row">
@@ -1296,6 +1315,84 @@ body{padding-bottom:calc(72px + env(safe-area-inset-bottom))}
 </script>
 <script>
 (function(){
+})();
+</script>
+<script>
+/* ===== このページのPDFプレビュー（上部のスイッチ1つで一括表示・非表示。中学部単元ページと同じ形） ===== */
+var previewMasterOn=false;
+function addCardPreview(card,pdfUrl){
+var panel=document.createElement('div'); panel.className='pdf-preview'; panel.hidden=!previewMasterOn;
+var frame=document.createElement('iframe'); frame.title='PDFプレビュー'; frame.loading='lazy'; frame.setAttribute('data-pdf-src',pdfUrl);
+if(previewMasterOn)frame.setAttribute('src',pdfUrl);
+panel.appendChild(frame);
+card.appendChild(panel);
+}
+function setPreviewMaster(on){
+previewMasterOn=on;
+document.body.classList.toggle('pp-off',!on);
+document.querySelectorAll('.pp-master-switch').forEach(function(sw){
+sw.setAttribute('aria-checked',on?'true':'false');
+var wrap=sw.closest('.pp-master'); var st=wrap?wrap.querySelector('.pp-master-state'):null;
+if(st)st.textContent=on?'オン':'オフ';
+});
+document.querySelectorAll('.card .pdf-preview').forEach(function(panel){
+panel.hidden=!on;
+if(on){
+var frame=panel.querySelector('iframe');
+if(frame&&!frame.getAttribute('src')){var u=frame.getAttribute('data-pdf-src'); if(u)frame.setAttribute('src',u);}
+}
+});
+}
+document.querySelectorAll('.pp-master-switch').forEach(function(sw){
+sw.onclick=function(){setPreviewMaster(sw.getAttribute('aria-checked')!=='true');};
+});
+document.querySelectorAll('.card').forEach(function(card){
+var a=card.querySelector('.card-btns a[href$=".pdf"]');
+if(a)addCardPreview(card,a.getAttribute('href'));
+});
+setPreviewMaster(false);
+
+/* ===== 問題の不備を報告する（中学部クイズ画面の報告パネルと同じ形。分野ページ用） ===== */
+(function(){
+var toggle=document.getElementById('quizReportToggle');
+var panel=document.getElementById('quizReportPanel');
+var sel=document.getElementById('qrPrint');
+var detail=document.getElementById('qrDetail');
+var text=document.getElementById('qrText');
+var copy=document.getElementById('qrCopy');
+var gh=document.getElementById('qrGithub');
+var done=document.getElementById('qrDone');
+if(!toggle||!panel||!sel||!detail||!text||!copy||!gh) return;
+var h1=document.querySelector('h1');
+var pageName=h1?h1.textContent.trim():document.title;
+document.querySelectorAll('.card[id^="print-"] h3').forEach(function(h){
+var o=document.createElement('option');
+o.value=h.textContent.trim(); o.textContent=h.textContent.trim();
+sel.appendChild(o);
+});
+function reportText(){
+return '【問題の不備報告】\n分野ページ：'+pageName+'\nプリント：'+sel.value+'\nURL：'+location.href.split('#')[0]+'\n内容：'+(detail.value.trim()||'（未入力）');
+}
+function sync(){
+var t=reportText();
+text.textContent=t;
+gh.href='https://github.com/takuhisa536-wq/print-site/issues/new?title='+encodeURIComponent('問題の不備報告：'+sel.value)+'&body='+encodeURIComponent(t);
+}
+toggle.addEventListener('click',function(){
+var open=panel.hidden;
+panel.hidden=!open;
+toggle.setAttribute('aria-expanded',open?'true':'false');
+if(open)sync();
+});
+sel.addEventListener('change',sync);
+detail.addEventListener('input',sync);
+copy.addEventListener('click',function(){
+var t=reportText();
+function ok(){ if(done)done.textContent='報告文をコピーしました。'; }
+if(navigator.clipboard&&navigator.clipboard.writeText){ navigator.clipboard.writeText(t).then(ok,function(){ if(done)done.textContent='コピーできませんでした。報告文を選んでコピーしてください。'; }); }
+else{ if(done)done.textContent='コピーできませんでした。報告文を選んでコピーしてください。'; }
+});
+sync();
 })();
 </script>
 </body>

@@ -391,7 +391,7 @@ function $(id){return document.getElementById(id);}
 function filteredPool(){
   var cert=$('selCert').value, field=$('selField').value;
   return SHIKAKU_QUESTIONS.filter(function(q){
-    return (cert==='all'||q.cert===cert)&&(field==='all'||q.field===field);
+    return (cert==='all'||q.cert===cert)&&(field==='all'||(q.cert+'|'+q.field)===field);
   });
 }
 function refreshFields(){
@@ -399,7 +399,7 @@ function refreshFields(){
   SHIKAKU_QUESTIONS.forEach(function(q){
     if(cert!=='all'&&q.cert!==cert) return;
     var k=q.certName+'｜'+q.field;
-    if(!seen[k]){seen[k]=1;fields.push({v:q.field,label:cert==='all'?k:q.field});}
+    if(!seen[k]){seen[k]=1;fields.push({v:q.cert+'|'+q.field,label:cert==='all'?k:q.field});}
   });
   sel.innerHTML='<option value="all">すべての分野</option>';
   fields.forEach(function(f){var o=document.createElement('option');o.value=f.v;o.textContent=f.label;sel.appendChild(o);});

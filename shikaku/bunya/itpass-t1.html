@@ -919,7 +919,7 @@ body{overflow-x:clip}
 .gnav-card{padding:24px 22px;box-shadow:0 2px 0 rgba(15,59,77,.06)}
 .gnav-title{font-size:23px}
 .special-links a{background:var(--paper);padding:14px 18px}
-.hero-random{margin-top:14px;display:flex;align-items:center;justify-content:space-between;gap:14px;flex-wrap:wrap;background:#0f3b4d;border-radius:16px;padding:18px 20px;color:#fff}
+.pager{display:flex;justify-content:space-between;gap:10px;margin:20px 0}.pager a{font-weight:700;text-decoration:none}.hero-random{margin-top:14px;display:flex;align-items:center;justify-content:space-between;gap:14px;flex-wrap:wrap;background:#0f3b4d;border-radius:16px;padding:18px 20px;color:#fff}
 .hero-random .hr-text b{font-size:18px;display:block;line-height:1.4}
 .hero-random .hr-text p{margin:3px 0 0;font-size:13.5px;color:#cfe6e1}
 .hero-random a{background:#ffd23f;color:#0f3b4d;font-weight:900;text-decoration:none;border-radius:10px;padding:12px 22px;min-height:48px;display:inline-flex;align-items:center;justify-content:center;white-space:nowrap}
@@ -1090,6 +1090,8 @@ body{padding-bottom:calc(72px + env(safe-area-inset-bottom))}
 <nav class="wrap menu-grid" aria-label="サイトメニュー">
 <div class="menu-group"><h3>まなぶ</h3>
 <a href="../bunya.html?cert=fp3">お金の資格対策プリント3級</a>
+<a href="../bunya.html?cert=fp2">お金の資格対策プリント2級</a>
+<a href="../bunya.html?cert=boki3">会計対策プリント3級</a>
 <a href="../bunya.html?cert=itpass">IT基礎対策プリント</a>
 <a href="../bunya.html?cert=shukatsu">就活筆記試験対策プリント</a>
 <a href="../bunya.html">分野一覧</a>
@@ -1131,6 +1133,7 @@ body{padding-bottom:calc(72px + env(safe-area-inset-bottom))}
 <!-- admax -->
 </div>
 <section class="section" id="t1" aria-label="テクノロジ①（基礎理論・コンピュータシステム）"><div class="section-head"><h2>テクノロジ①（基礎理論・コンピュータシステム）</h2><p>解説プリント2枚と筆記プリント20枚です。初めての人は解説プリント（1）（2）からどうぞ。筆記プリントは（1）〜（4）を表示し、（5）〜（20）は折りたたんでいます。</p></div>
+<div style="display:flex;align-items:center;gap:12px;flex-wrap:wrap;margin:0 0 14px"><span class="pp-master">PDFプレビュー表示 <button type="button" class="pp-master-switch switch" role="switch" aria-checked="false" aria-label="PDFプレビューの一括オン・オフ"><span class="switch-track" aria-hidden="true"><span class="switch-knob"></span></span></button><span class="pp-master-state">オフ</span></span><span class="meta" style="flex:1 1 260px">PDFプレビューは、このスイッチ1つでこのページのカードにまとめて表示・非表示できます。</span></div>
 <div class="cards">
 <article class="card" id="print-kaisetsu-itpass-t1-1"><div style="display:flex;gap:6px;flex-wrap:wrap"><span class="pill">初めての人はここから</span><span class="pill jpn">解説プリント（1）・全3ページ</span></div><h3>IT基礎対策プリント｜テクノロジ① 解説プリント（1）</h3><p>基礎理論・コンピュータシステム ― 数の表し方からアルゴリズムまで ／ 初めての人はここから</p><div class="card-btns"><a class="pdf" href="../pdf/kaisetsu-itpass-t1-1.pdf" download>PDFダウンロード</a></div></article>
 <article class="card" id="print-kaisetsu-itpass-t1-2"><div style="display:flex;gap:6px;flex-wrap:wrap"><span class="pill">初めての人はここから</span><span class="pill jpn">解説プリント（2）・全3ページ</span></div><h3>IT基礎対策プリント｜テクノロジ① 解説プリント（2）</h3><p>基礎理論・コンピュータシステム ― 装置・OS・信頼性と情報デザイン ／ 総合練習つき</p><div class="card-btns"><a class="pdf" href="../pdf/kaisetsu-itpass-t1-2.pdf" download>PDFダウンロード</a></div></article>
@@ -1164,7 +1167,23 @@ body{padding-bottom:calc(72px + env(safe-area-inset-bottom))}
 <article class="card" id="print-itpass-t1-19"><div style="display:flex;gap:6px;flex-wrap:wrap"><span class="pill">プリント（19）</span><span class="pill jpn">全10問</span></div><h3>IT基礎対策プリント｜テクノロジ①（19） 練習プリント</h3><div class="card-btns"><a class="pdf" href="../pdf/itpass-t1-19.pdf" download>PDFダウンロード</a><a class="pdf sub" href="../pdf/itpass-t1-19-kaitou.pdf" download>答えPDFをダウンロード</a></div><details class="static-qa"><summary>問題と答えを見る</summary><div class="static-qa-body"><h4>問題</h4><ol class="q-list"><li>年齢や障害の有無などにかかわらず、できるだけ多くの人が利用できるようにするデザインの考え方を（　）デザインという。</li><li>ウィンドウやアイコン、ボタンなどを画面に表示し、マウスなどで操作する利用者インタフェースを（　）という。アルファベット3文字で答えよう。</li><li>障害の有無などにかかわらず、情報やサービスを利用できる度合いを（　）という。</li><li>複数の選択肢の中から、1つだけを選ぶときに使う丸い選択部品を（　）という。</li><li>写真などの静止画像を、人の目に分かりにくい情報を削る非可逆圧縮で保存する代表的な形式を（　）という。アルファベット4文字で答えよう。</li><li>静止画像を可逆圧縮で保存でき、フルカラーや透過にも対応する形式を（　）という。アルファベット3文字で答えよう。</li><li>音声データを非可逆圧縮して保存する代表的な形式を（　）という。アルファベットと数字で答えよう。</li><li>動画や音声を圧縮して記録・伝送するための代表的な規格の総称を（　）という。アルファベット4文字で答えよう。</li><li>横800画素、縦600画素で、1画素あたり8ビットの画像のデータ量を求めよう。単位はバイトで答えること。</li><li>1画素を4ビットで表すとき、表現できる色の数を求めよう。単位は色で答えること。</li></ol><h4 class="static-ans">答えと解説</h4><ol class="q-list"><li>ユニバーサル<br><span style="color:var(--muted);font-size:13px">ユニバーサルデザインは、最初から多様な利用者を想定して設計する考え方である。</span></li><li>GUI<br><span style="color:var(--muted);font-size:13px">GUIはGraphical User Interfaceの略。文字だけで操作する方式と対比される。</span></li><li>アクセシビリティ<br><span style="color:var(--muted);font-size:13px">アクセシビリティは利用できるかどうか・しやすさの度合い。使いやすさ全般を指すユーザビリティと区別する。</span></li><li>ラジオボタン<br><span style="color:var(--muted);font-size:13px">ラジオボタンは1つだけ選択する部品。複数を選べるチェックボックスと使い分ける。</span></li><li>JPEG<br><span style="color:var(--muted);font-size:13px">JPEGは写真向きの非可逆圧縮形式。圧縮で失われた情報は元に戻らない。</span></li><li>PNG<br><span style="color:var(--muted);font-size:13px">PNGは可逆圧縮の静止画像形式。劣化なしに保存でき、透過表示にも使える。</span></li><li>MP3<br><span style="color:var(--muted);font-size:13px">MP3は音声の非可逆圧縮形式。人に聞こえにくい成分などを削って容量を減らす。</span></li><li>MPEG<br><span style="color:var(--muted);font-size:13px">MPEGは動画圧縮の規格群。H.264やH.265なども動画圧縮の方式として知られる。</span></li><li>480,000バイト<br><span style="color:var(--muted);font-size:13px">画素数は800×600＝480,000画素。1画素8ビット＝1バイトなので、480,000×1＝480,000バイト。</span></li><li>16色<br><span style="color:var(--muted);font-size:13px">4ビットでは2の4乗通りを表せる。2×2×2×2＝16なので16色である。RGB各8ビットなら合計24ビットになる。</span></li></ol></div></details></article>
 <article class="card" id="print-itpass-t1-20"><div style="display:flex;gap:6px;flex-wrap:wrap"><span class="pill">プリント（20）</span><span class="pill jpn">全10問</span></div><h3>IT基礎対策プリント｜テクノロジ①（20） 練習プリント</h3><div class="card-btns"><a class="pdf" href="../pdf/itpass-t1-20.pdf" download>PDFダウンロード</a><a class="pdf sub" href="../pdf/itpass-t1-20-kaitou.pdf" download>答えPDFをダウンロード</a></div><details class="static-qa"><summary>問題と答えを見る</summary><div class="static-qa-body"><h4>問題</h4><ol class="q-list"><li>2進数の110110を10進数に変換した値を答えよう。</li><li>16進数のB4を10進数に変換した値を答えよう。ただし、Bは10進数の11を表す。</li><li>A＝1、B＝0のとき、論理式「（A AND B）OR（NOT B）」の結果を0か1で答えよう。</li><li>ビット列1011と0110について、対応するビットごとに排他的論理和（XOR）を取った結果を4ビットで答えよう。</li><li>稼働率0.9の装置Aに、稼働率0.8の装置BとCを並列にした部分を直列に接続した。全体の稼働率を求めよう。</li><li>ソースコードが公開され、ライセンス条件のもとで利用・改変・再配布ができるソフトウェアを（　）という。アルファベット3文字で答えよう。</li><li>改変したソフトウェアを配布するとき、同じライセンス条件でソースコードを公開することなどを求める代表的なOSSライセンスを（　）という。アルファベット3文字で答えよう。</li><li>改変・再配布の際にも、元の自由を保つ条件を次へ引き継がせる考え方を（　）という。</li><li>クロック周波数が4GHzのCPUは、1秒間に（　）億回のクロック信号を発する。</li><li>整列済みのデータについて、中央の値と比較しながら探索範囲を半分ずつ絞っていく探索方法を（　）という。</li></ol><h4 class="static-ans">答えと解説</h4><ol class="q-list"><li>54<br><span style="color:var(--muted);font-size:13px">110110は32＋16＋0＋4＋2＋0＝54。右端から1、2、4、8、16、32の重みで計算する。</span></li><li>180<br><span style="color:var(--muted);font-size:13px">B4＝11×16＋4＝176＋4＝180。</span></li><li>1<br><span style="color:var(--muted);font-size:13px">A AND B＝1 AND 0＝0、NOT B＝1。0 OR 1＝1になる。</span></li><li>1101<br><span style="color:var(--muted);font-size:13px">XORは2つの値が異なるとき1、同じとき0。左から1と0で1、0と1で1、1と1で0、1と0で1となり1101。</span></li><li>0.864<br><span style="color:var(--muted);font-size:13px">BとCの並列部分は1−（1−0.8）×（1−0.8）＝1−0.04＝0.96。Aと直列なので0.9×0.96＝0.864。</span></li><li>OSS<br><span style="color:var(--muted);font-size:13px">OSSはOpen Source Softwareの略。無料であること自体ではなく、ソース公開とライセンス条件が要点である。</span></li><li>GPL<br><span style="color:var(--muted);font-size:13px">GPLはGeneral Public Licenseの略。条件を守れば利用・改変・配布ができるが、配布時には条件が付く。</span></li><li>コピーレフト<br><span style="color:var(--muted);font-size:13px">コピーレフトは、改変物にも同じ自由を保証させる考え方。GPLが代表例である。</span></li><li>40<br><span style="color:var(--muted);font-size:13px">1GHzは1秒間に10億回。4GHzでは10億×4＝40億回になる。</span></li><li>2分探索<br><span style="color:var(--muted);font-size:13px">2分探索はデータが整列済みであることが前提。未整列なら線形探索などが使われる。</span></li></ol></div></details></article>
 </div></details></section>
+<div class="quiz-report" id="quizReport">
+<button type="button" class="quiz-report-toggle" id="quizReportToggle" aria-expanded="false" aria-controls="quizReportPanel">問題の不備を報告する</button>
+<div class="quiz-report-panel" id="quizReportPanel" hidden>
+<h3>問題の不備を報告する</h3>
+<p class="note" style="margin:0">問題文・答え・解説の間違いなどに気づいたら教えてください。分野名・プリント名は自動で入ります。送り先は GitHub Issues です（GitHubアカウントが必要です）。</p>
+<div class="qr-field"><label for="qrPrint">報告するプリント</label><select class="qr-select" id="qrPrint"></select></div>
+<div class="qr-field"><label for="qrDetail">どこがおかしいか（分かる範囲でOK）</label><textarea class="qr-textarea" id="qrDetail" placeholder="例：答えが選択肢の中にない／問題文の数字が間違っている気がする"></textarea></div>
+<div class="qr-field"><label>報告文（自動で作られます）</label><div class="qr-report-text" id="qrText"></div></div>
+<div class="qr-btns">
+<button type="button" class="qr-copy" id="qrCopy">報告文をコピー</button>
+<a class="qr-github" id="qrGithub" href="#" target="_blank" rel="noopener">GitHub Issuesで報告する</a>
+</div>
+<p class="qr-done" id="qrDone" aria-live="polite"></p>
+</div>
+</div>
 <div class="hero-random"><div class="hr-text"><b>ランダム問題で力試し</b><p>IT基礎対策プリントの600問から10問をランダム出題します。</p></div><a href="../random.html?cert=itpass">ランダム問題を開く →</a></div>
+<nav class="pager" aria-label="前後の分野"><a href="itpass-m2.html">← 前の分野<br>マネジメント②（サービスマネジメント）</a><a href="itpass-t2.html">次の分野 →<br>テクノロジ②（データベース・ネットワーク・セキュリティ）</a></nav>
 <p class="note" style="margin-top:14px"><a href="../bunya.html?cert=itpass">分野一覧（IT基礎対策プリント）に戻る</a>　／　<a href="../">資格・就職対策トップ</a></p>
 <!-- 忍者AdMax（IT基礎対策プリント・テクノロジ①（基礎理論・コンピュータシステム）・下部） -->
 <div class="admax-slot" data-admax="shikaku-bottom" role="complementary" aria-label="広告（忍者AdMax）">
@@ -1175,7 +1194,7 @@ body{padding-bottom:calc(72px + env(safe-area-inset-bottom))}
 </div>
 </main>
 
-<footer><div class="wrap">トクナビ｜資格・就職対策無料プリント — 資格試験と就活筆記試験のための無料学習プリントです。お金の資格対策プリント3級・IT基礎対策プリント・就活筆記試験対策公開中です。プリントはご家庭・職場でそのまま使えます。<br><a href="../../junior/">中学生プリント</a> ｜ <a href="../../elementary/">小学生プリント</a> ｜ <a href="../bunya.html">分野一覧</a> ｜ <a href="#top">トップへ戻る</a> ｜ <a href="../#howto">使い方</a><br><a href="../../assets/faq.html">よくある質問</a> ｜ <a href="../../assets/print-guide.html">スマホからの印刷方法</a> ｜ <a href="../../assets/contact.html">お問い合わせ</a> ｜ <a href="../../assets/sitemap.html">サイトマップ</a></div></footer>
+<footer><div class="wrap">トクナビ｜資格・就職対策無料プリント — 資格試験と就活筆記試験のための無料学習プリントです。お金の資格対策プリント3級・お金の資格対策プリント2級・会計対策プリント3級・IT基礎対策プリント・就活筆記試験対策公開中です。プリントはご家庭・職場でそのまま使えます。<br><a href="../../junior/">中学生プリント</a> ｜ <a href="../../elementary/">小学生プリント</a> ｜ <a href="../bunya.html">分野一覧</a> ｜ <a href="#top">トップへ戻る</a> ｜ <a href="../#howto">使い方</a><br><a href="../../assets/faq.html">よくある質問</a> ｜ <a href="../../assets/print-guide.html">スマホからの印刷方法</a> ｜ <a href="../../assets/contact.html">お問い合わせ</a> ｜ <a href="../../assets/sitemap.html">サイトマップ</a></div></footer>
 <div class="mobile-search-backdrop" id="mobileSearchBackdrop"></div>
 <div class="mobile-search-bar" id="mobileSearchBar" role="search" aria-label="プリント検索">
   <div class="msb-row">
@@ -1296,6 +1315,84 @@ body{padding-bottom:calc(72px + env(safe-area-inset-bottom))}
 </script>
 <script>
 (function(){
+})();
+</script>
+<script>
+/* ===== このページのPDFプレビュー（上部のスイッチ1つで一括表示・非表示。中学部単元ページと同じ形） ===== */
+var previewMasterOn=false;
+function addCardPreview(card,pdfUrl){
+var panel=document.createElement('div'); panel.className='pdf-preview'; panel.hidden=!previewMasterOn;
+var frame=document.createElement('iframe'); frame.title='PDFプレビュー'; frame.loading='lazy'; frame.setAttribute('data-pdf-src',pdfUrl);
+if(previewMasterOn)frame.setAttribute('src',pdfUrl);
+panel.appendChild(frame);
+card.appendChild(panel);
+}
+function setPreviewMaster(on){
+previewMasterOn=on;
+document.body.classList.toggle('pp-off',!on);
+document.querySelectorAll('.pp-master-switch').forEach(function(sw){
+sw.setAttribute('aria-checked',on?'true':'false');
+var wrap=sw.closest('.pp-master'); var st=wrap?wrap.querySelector('.pp-master-state'):null;
+if(st)st.textContent=on?'オン':'オフ';
+});
+document.querySelectorAll('.card .pdf-preview').forEach(function(panel){
+panel.hidden=!on;
+if(on){
+var frame=panel.querySelector('iframe');
+if(frame&&!frame.getAttribute('src')){var u=frame.getAttribute('data-pdf-src'); if(u)frame.setAttribute('src',u);}
+}
+});
+}
+document.querySelectorAll('.pp-master-switch').forEach(function(sw){
+sw.onclick=function(){setPreviewMaster(sw.getAttribute('aria-checked')!=='true');};
+});
+document.querySelectorAll('.card').forEach(function(card){
+var a=card.querySelector('.card-btns a[href$=".pdf"]');
+if(a)addCardPreview(card,a.getAttribute('href'));
+});
+setPreviewMaster(false);
+
+/* ===== 問題の不備を報告する（中学部クイズ画面の報告パネルと同じ形。分野ページ用） ===== */
+(function(){
+var toggle=document.getElementById('quizReportToggle');
+var panel=document.getElementById('quizReportPanel');
+var sel=document.getElementById('qrPrint');
+var detail=document.getElementById('qrDetail');
+var text=document.getElementById('qrText');
+var copy=document.getElementById('qrCopy');
+var gh=document.getElementById('qrGithub');
+var done=document.getElementById('qrDone');
+if(!toggle||!panel||!sel||!detail||!text||!copy||!gh) return;
+var h1=document.querySelector('h1');
+var pageName=h1?h1.textContent.trim():document.title;
+document.querySelectorAll('.card[id^="print-"] h3').forEach(function(h){
+var o=document.createElement('option');
+o.value=h.textContent.trim(); o.textContent=h.textContent.trim();
+sel.appendChild(o);
+});
+function reportText(){
+return '【問題の不備報告】\n分野ページ：'+pageName+'\nプリント：'+sel.value+'\nURL：'+location.href.split('#')[0]+'\n内容：'+(detail.value.trim()||'（未入力）');
+}
+function sync(){
+var t=reportText();
+text.textContent=t;
+gh.href='https://github.com/takuhisa536-wq/print-site/issues/new?title='+encodeURIComponent('問題の不備報告：'+sel.value)+'&body='+encodeURIComponent(t);
+}
+toggle.addEventListener('click',function(){
+var open=panel.hidden;
+panel.hidden=!open;
+toggle.setAttribute('aria-expanded',open?'true':'false');
+if(open)sync();
+});
+sel.addEventListener('change',sync);
+detail.addEventListener('input',sync);
+copy.addEventListener('click',function(){
+var t=reportText();
+function ok(){ if(done)done.textContent='報告文をコピーしました。'; }
+if(navigator.clipboard&&navigator.clipboard.writeText){ navigator.clipboard.writeText(t).then(ok,function(){ if(done)done.textContent='コピーできませんでした。報告文を選んでコピーしてください。'; }); }
+else{ if(done)done.textContent='コピーできませんでした。報告文を選んでコピーしてください。'; }
+});
+sync();
 })();
 </script>
 </body>

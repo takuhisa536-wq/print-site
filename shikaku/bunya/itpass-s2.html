@@ -919,7 +919,7 @@ body{overflow-x:clip}
 .gnav-card{padding:24px 22px;box-shadow:0 2px 0 rgba(15,59,77,.06)}
 .gnav-title{font-size:23px}
 .special-links a{background:var(--paper);padding:14px 18px}
-.hero-random{margin-top:14px;display:flex;align-items:center;justify-content:space-between;gap:14px;flex-wrap:wrap;background:#0f3b4d;border-radius:16px;padding:18px 20px;color:#fff}
+.pager{display:flex;justify-content:space-between;gap:10px;margin:20px 0}.pager a{font-weight:700;text-decoration:none}.hero-random{margin-top:14px;display:flex;align-items:center;justify-content:space-between;gap:14px;flex-wrap:wrap;background:#0f3b4d;border-radius:16px;padding:18px 20px;color:#fff}
 .hero-random .hr-text b{font-size:18px;display:block;line-height:1.4}
 .hero-random .hr-text p{margin:3px 0 0;font-size:13.5px;color:#cfe6e1}
 .hero-random a{background:#ffd23f;color:#0f3b4d;font-weight:900;text-decoration:none;border-radius:10px;padding:12px 22px;min-height:48px;display:inline-flex;align-items:center;justify-content:center;white-space:nowrap}
@@ -1090,6 +1090,8 @@ body{padding-bottom:calc(72px + env(safe-area-inset-bottom))}
 <nav class="wrap menu-grid" aria-label="サイトメニュー">
 <div class="menu-group"><h3>まなぶ</h3>
 <a href="../bunya.html?cert=fp3">お金の資格対策プリント3級</a>
+<a href="../bunya.html?cert=fp2">お金の資格対策プリント2級</a>
+<a href="../bunya.html?cert=boki3">会計対策プリント3級</a>
 <a href="../bunya.html?cert=itpass">IT基礎対策プリント</a>
 <a href="../bunya.html?cert=shukatsu">就活筆記試験対策プリント</a>
 <a href="../bunya.html">分野一覧</a>
@@ -1131,6 +1133,7 @@ body{padding-bottom:calc(72px + env(safe-area-inset-bottom))}
 <!-- admax -->
 </div>
 <section class="section" id="s2" aria-label="ストラテジ②（技術戦略・ビジネスインダストリ・システム戦略）"><div class="section-head"><h2>ストラテジ②（技術戦略・ビジネスインダストリ・システム戦略）</h2><p>解説プリント2枚と筆記プリント20枚です。初めての人は解説プリント（1）（2）からどうぞ。筆記プリントは（1）〜（4）を表示し、（5）〜（20）は折りたたんでいます。</p></div>
+<div style="display:flex;align-items:center;gap:12px;flex-wrap:wrap;margin:0 0 14px"><span class="pp-master">PDFプレビュー表示 <button type="button" class="pp-master-switch switch" role="switch" aria-checked="false" aria-label="PDFプレビューの一括オン・オフ"><span class="switch-track" aria-hidden="true"><span class="switch-knob"></span></span></button><span class="pp-master-state">オフ</span></span><span class="meta" style="flex:1 1 260px">PDFプレビューは、このスイッチ1つでこのページのカードにまとめて表示・非表示できます。</span></div>
 <div class="cards">
 <article class="card" id="print-kaisetsu-itpass-s2-1"><div style="display:flex;gap:6px;flex-wrap:wrap"><span class="pill">初めての人はここから</span><span class="pill jpn">解説プリント（1）・全3ページ</span></div><h3>IT基礎対策プリント｜ストラテジ② 解説プリント（1）</h3><p>ストラテジ② 技術戦略・ビジネスインダストリ・システム戦略 ／ 初めての人はここから</p><div class="card-btns"><a class="pdf" href="../pdf/kaisetsu-itpass-s2-1.pdf" download>PDFダウンロード</a></div></article>
 <article class="card" id="print-kaisetsu-itpass-s2-2"><div style="display:flex;gap:6px;flex-wrap:wrap"><span class="pill">初めての人はここから</span><span class="pill jpn">解説プリント（2）・全3ページ</span></div><h3>IT基礎対策プリント｜ストラテジ② 解説プリント（2）</h3><p>ストラテジ② システム戦略・システム企画 ／ 初めての人はここから</p><div class="card-btns"><a class="pdf" href="../pdf/kaisetsu-itpass-s2-2.pdf" download>PDFダウンロード</a></div></article>
@@ -1164,7 +1167,23 @@ body{padding-bottom:calc(72px + env(safe-area-inset-bottom))}
 <article class="card" id="print-itpass-s2-19"><div style="display:flex;gap:6px;flex-wrap:wrap"><span class="pill">プリント（19）</span><span class="pill jpn">全10問</span></div><h3>IT基礎対策プリント｜ストラテジ②（19） 練習プリント</h3><div class="card-btns"><a class="pdf" href="../pdf/itpass-s2-19.pdf" download>PDFダウンロード</a><a class="pdf sub" href="../pdf/itpass-s2-19-kaitou.pdf" download>答えPDFをダウンロード</a></div><details class="static-qa"><summary>問題と答えを見る</summary><div class="static-qa-body"><h4>問題</h4><ol class="q-list"><li>新しい業務を誰がいつどのように進めるかなど、業務そのものに対する要求を（　）という。</li><li>入力・検索・帳票出力など、システムが備えるべき機能に関する要求を（　）という。</li><li>性能・可用性・セキュリティなど、機能以外の品質に関する要求を（　）という。</li><li>「受注データを登録し、受注一覧を検索できること」は、（　）要件である。</li><li>「画面の応答時間を3秒以内にすること」は、（　）要件である。</li><li>利用者のニーズを把握するため、利用部門に直接話を聞いて調査する方法を（　）という。</li><li>要件を整理して文書化し、発注側と開発側で合意する文書を（　）という。</li><li>要件定義で決めた内容を関係者が確認し、認識のずれをなくすために行う検討会を（　）という。</li><li>稼働率99.9％を目標とする。30日（720時間）で許容される停止時間は最大で（　）分である。</li><li>要件と設計・テストとの対応関係を表にまとめ、漏れや影響範囲を確認できるようにしたものを（　）マトリクスという。</li></ol><h4 class="static-ans">答えと解説</h4><ol class="q-list"><li>業務要件<br><span style="color:var(--muted);font-size:13px">業務の進め方や規則・制約に関する要求が業務要件である。</span></li><li>機能要件<br><span style="color:var(--muted);font-size:13px">「何ができるか」を定めるのが機能要件である。</span></li><li>非機能要件<br><span style="color:var(--muted);font-size:13px">「どの水準で動くか」を定めるのが非機能要件である。</span></li><li>機能<br><span style="color:var(--muted);font-size:13px">登録・検索という機能そのものなので機能要件である。</span></li><li>非機能<br><span style="color:var(--muted);font-size:13px">応答時間は性能に関する品質条件なので非機能要件である。</span></li><li>ヒアリング<br><span style="color:var(--muted);font-size:13px">関係者から直接聞き取る調査がヒアリングである。</span></li><li>要件定義書<br><span style="color:var(--muted);font-size:13px">要件を明記し合意の根拠とする文書が要件定義書である。</span></li><li>レビュー<br><span style="color:var(--muted);font-size:13px">レビューで内容を確認し、合意形成を図る。</span></li><li>43.2<br><span style="color:var(--muted);font-size:13px">720×（1−0.999）＝0.72時間。0.72×60＝43.2分である。</span></li><li>トレーサビリティ<br><span style="color:var(--muted);font-size:13px">トレーサビリティマトリクスで対応関係を追跡可能にし、要件の漏れや変更の影響範囲を確認できる。</span></li></ol></div></details></article>
 <article class="card" id="print-itpass-s2-20"><div style="display:flex;gap:6px;flex-wrap:wrap"><span class="pill">プリント（20）</span><span class="pill jpn">全10問</span></div><h3>IT基礎対策プリント｜ストラテジ②（20） 練習プリント</h3><div class="card-btns"><a class="pdf" href="../pdf/itpass-s2-20.pdf" download>PDFダウンロード</a><a class="pdf sub" href="../pdf/itpass-s2-20-kaitou.pdf" download>答えPDFをダウンロード</a></div><details class="static-qa"><summary>問題と答えを見る</summary><div class="static-qa-body"><h4>問題</h4><ol class="q-list"><li>調達の初期に、実現方法や製品、概算費用などの情報提供をベンダに依頼する文書を（　）という。</li><li>要件や納期、評価基準などを示して、具体的なシステム提案をベンダに依頼する文書を（　）という。</li><li>RFPを受けてベンダが実現方式・体制・スケジュール・費用などをまとめて提出する文書を（　）という。</li><li>ベンダが製品や作業にかかる金額を提示する文書を（　）という。</li><li>提案を比較する際に、あらかじめ決めておく判断の物差しを（　）基準という。</li><li>価格だけでなく技術力や体制なども含めて総合的に評価して選定する方式を（　）という。</li><li>環境負荷の小さい製品やサービスを優先して購入・調達することを（　）という。</li><li>技術点80点（重み60％）と価格点60点（重み40％）の加重合計は（　）点である。</li><li>A案は初期費用1,200万円・運用費年200万円、B案は初期費用900万円・運用費年300万円。5年総額が安いのは（　）である。</li><li>ベンダを選定した後、作業範囲・金額・納期などの条件を定めて（　）を結ぶ。</li></ol><h4 class="static-ans">答えと解説</h4><ol class="q-list"><li>RFI<br><span style="color:var(--muted);font-size:13px">RFIは情報提供依頼書で、情報収集が目的である。</span></li><li>RFP<br><span style="color:var(--muted);font-size:13px">RFPは提案依頼書で、具体的な提案を求める。</span></li><li>提案書<br><span style="color:var(--muted);font-size:13px">ベンダが提出する実現案の文書が提案書である。</span></li><li>見積書<br><span style="color:var(--muted);font-size:13px">金額を提示する文書が見積書である。</span></li><li>評価<br><span style="color:var(--muted);font-size:13px">評価基準を事前に定めることで公平に比較できる。</span></li><li>総合評価方式<br><span style="color:var(--muted);font-size:13px">価格と内容の両面で評価するのが総合評価方式である。</span></li><li>グリーン調達<br><span style="color:var(--muted);font-size:13px">環境配慮を調達条件に含めるのがグリーン調達である。</span></li><li>72<br><span style="color:var(--muted);font-size:13px">80×0.6＋60×0.4＝48＋24＝72点である。</span></li><li>A案<br><span style="color:var(--muted);font-size:13px">A案は1,200＋200×5＝2,200万円、B案は900＋300×5＝2,400万円。A案が安い。</span></li><li>契約<br><span style="color:var(--muted);font-size:13px">選定後は条件を定めて契約を結び、作業を開始する。</span></li></ol></div></details></article>
 </div></details></section>
+<div class="quiz-report" id="quizReport">
+<button type="button" class="quiz-report-toggle" id="quizReportToggle" aria-expanded="false" aria-controls="quizReportPanel">問題の不備を報告する</button>
+<div class="quiz-report-panel" id="quizReportPanel" hidden>
+<h3>問題の不備を報告する</h3>
+<p class="note" style="margin:0">問題文・答え・解説の間違いなどに気づいたら教えてください。分野名・プリント名は自動で入ります。送り先は GitHub Issues です（GitHubアカウントが必要です）。</p>
+<div class="qr-field"><label for="qrPrint">報告するプリント</label><select class="qr-select" id="qrPrint"></select></div>
+<div class="qr-field"><label for="qrDetail">どこがおかしいか（分かる範囲でOK）</label><textarea class="qr-textarea" id="qrDetail" placeholder="例：答えが選択肢の中にない／問題文の数字が間違っている気がする"></textarea></div>
+<div class="qr-field"><label>報告文（自動で作られます）</label><div class="qr-report-text" id="qrText"></div></div>
+<div class="qr-btns">
+<button type="button" class="qr-copy" id="qrCopy">報告文をコピー</button>
+<a class="qr-github" id="qrGithub" href="#" target="_blank" rel="noopener">GitHub Issuesで報告する</a>
+</div>
+<p class="qr-done" id="qrDone" aria-live="polite"></p>
+</div>
+</div>
 <div class="hero-random"><div class="hr-text"><b>ランダム問題で力試し</b><p>IT基礎対策プリントの600問から10問をランダム出題します。</p></div><a href="../random.html?cert=itpass">ランダム問題を開く →</a></div>
+<nav class="pager" aria-label="前後の分野"><a href="itpass-s1.html">← 前の分野<br>ストラテジ①（企業活動・法務・経営戦略）</a><a href="itpass-m1.html">次の分野 →<br>マネジメント①（開発技術・プロジェクトマネジメント）</a></nav>
 <p class="note" style="margin-top:14px"><a href="../bunya.html?cert=itpass">分野一覧（IT基礎対策プリント）に戻る</a>　／　<a href="../">資格・就職対策トップ</a></p>
 <!-- 忍者AdMax（IT基礎対策プリント・ストラテジ②（技術戦略・ビジネスインダストリ・システム戦略）・下部） -->
 <div class="admax-slot" data-admax="shikaku-bottom" role="complementary" aria-label="広告（忍者AdMax）">
@@ -1175,7 +1194,7 @@ body{padding-bottom:calc(72px + env(safe-area-inset-bottom))}
 </div>
 </main>
 
-<footer><div class="wrap">トクナビ｜資格・就職対策無料プリント — 資格試験と就活筆記試験のための無料学習プリントです。お金の資格対策プリント3級・IT基礎対策プリント・就活筆記試験対策公開中です。プリントはご家庭・職場でそのまま使えます。<br><a href="../../junior/">中学生プリント</a> ｜ <a href="../../elementary/">小学生プリント</a> ｜ <a href="../bunya.html">分野一覧</a> ｜ <a href="#top">トップへ戻る</a> ｜ <a href="../#howto">使い方</a><br><a href="../../assets/faq.html">よくある質問</a> ｜ <a href="../../assets/print-guide.html">スマホからの印刷方法</a> ｜ <a href="../../assets/contact.html">お問い合わせ</a> ｜ <a href="../../assets/sitemap.html">サイトマップ</a></div></footer>
+<footer><div class="wrap">トクナビ｜資格・就職対策無料プリント — 資格試験と就活筆記試験のための無料学習プリントです。お金の資格対策プリント3級・お金の資格対策プリント2級・会計対策プリント3級・IT基礎対策プリント・就活筆記試験対策公開中です。プリントはご家庭・職場でそのまま使えます。<br><a href="../../junior/">中学生プリント</a> ｜ <a href="../../elementary/">小学生プリント</a> ｜ <a href="../bunya.html">分野一覧</a> ｜ <a href="#top">トップへ戻る</a> ｜ <a href="../#howto">使い方</a><br><a href="../../assets/faq.html">よくある質問</a> ｜ <a href="../../assets/print-guide.html">スマホからの印刷方法</a> ｜ <a href="../../assets/contact.html">お問い合わせ</a> ｜ <a href="../../assets/sitemap.html">サイトマップ</a></div></footer>
 <div class="mobile-search-backdrop" id="mobileSearchBackdrop"></div>
 <div class="mobile-search-bar" id="mobileSearchBar" role="search" aria-label="プリント検索">
   <div class="msb-row">
@@ -1296,6 +1315,84 @@ body{padding-bottom:calc(72px + env(safe-area-inset-bottom))}
 </script>
 <script>
 (function(){
+})();
+</script>
+<script>
+/* ===== このページのPDFプレビュー（上部のスイッチ1つで一括表示・非表示。中学部単元ページと同じ形） ===== */
+var previewMasterOn=false;
+function addCardPreview(card,pdfUrl){
+var panel=document.createElement('div'); panel.className='pdf-preview'; panel.hidden=!previewMasterOn;
+var frame=document.createElement('iframe'); frame.title='PDFプレビュー'; frame.loading='lazy'; frame.setAttribute('data-pdf-src',pdfUrl);
+if(previewMasterOn)frame.setAttribute('src',pdfUrl);
+panel.appendChild(frame);
+card.appendChild(panel);
+}
+function setPreviewMaster(on){
+previewMasterOn=on;
+document.body.classList.toggle('pp-off',!on);
+document.querySelectorAll('.pp-master-switch').forEach(function(sw){
+sw.setAttribute('aria-checked',on?'true':'false');
+var wrap=sw.closest('.pp-master'); var st=wrap?wrap.querySelector('.pp-master-state'):null;
+if(st)st.textContent=on?'オン':'オフ';
+});
+document.querySelectorAll('.card .pdf-preview').forEach(function(panel){
+panel.hidden=!on;
+if(on){
+var frame=panel.querySelector('iframe');
+if(frame&&!frame.getAttribute('src')){var u=frame.getAttribute('data-pdf-src'); if(u)frame.setAttribute('src',u);}
+}
+});
+}
+document.querySelectorAll('.pp-master-switch').forEach(function(sw){
+sw.onclick=function(){setPreviewMaster(sw.getAttribute('aria-checked')!=='true');};
+});
+document.querySelectorAll('.card').forEach(function(card){
+var a=card.querySelector('.card-btns a[href$=".pdf"]');
+if(a)addCardPreview(card,a.getAttribute('href'));
+});
+setPreviewMaster(false);
+
+/* ===== 問題の不備を報告する（中学部クイズ画面の報告パネルと同じ形。分野ページ用） ===== */
+(function(){
+var toggle=document.getElementById('quizReportToggle');
+var panel=document.getElementById('quizReportPanel');
+var sel=document.getElementById('qrPrint');
+var detail=document.getElementById('qrDetail');
+var text=document.getElementById('qrText');
+var copy=document.getElementById('qrCopy');
+var gh=document.getElementById('qrGithub');
+var done=document.getElementById('qrDone');
+if(!toggle||!panel||!sel||!detail||!text||!copy||!gh) return;
+var h1=document.querySelector('h1');
+var pageName=h1?h1.textContent.trim():document.title;
+document.querySelectorAll('.card[id^="print-"] h3').forEach(function(h){
+var o=document.createElement('option');
+o.value=h.textContent.trim(); o.textContent=h.textContent.trim();
+sel.appendChild(o);
+});
+function reportText(){
+return '【問題の不備報告】\n分野ページ：'+pageName+'\nプリント：'+sel.value+'\nURL：'+location.href.split('#')[0]+'\n内容：'+(detail.value.trim()||'（未入力）');
+}
+function sync(){
+var t=reportText();
+text.textContent=t;
+gh.href='https://github.com/takuhisa536-wq/print-site/issues/new?title='+encodeURIComponent('問題の不備報告：'+sel.value)+'&body='+encodeURIComponent(t);
+}
+toggle.addEventListener('click',function(){
+var open=panel.hidden;
+panel.hidden=!open;
+toggle.setAttribute('aria-expanded',open?'true':'false');
+if(open)sync();
+});
+sel.addEventListener('change',sync);
+detail.addEventListener('input',sync);
+copy.addEventListener('click',function(){
+var t=reportText();
+function ok(){ if(done)done.textContent='報告文をコピーしました。'; }
+if(navigator.clipboard&&navigator.clipboard.writeText){ navigator.clipboard.writeText(t).then(ok,function(){ if(done)done.textContent='コピーできませんでした。報告文を選んでコピーしてください。'; }); }
+else{ if(done)done.textContent='コピーできませんでした。報告文を選んでコピーしてください。'; }
+});
+sync();
 })();
 </script>
 </body>

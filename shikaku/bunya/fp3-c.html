@@ -919,7 +919,7 @@ body{overflow-x:clip}
 .gnav-card{padding:24px 22px;box-shadow:0 2px 0 rgba(15,59,77,.06)}
 .gnav-title{font-size:23px}
 .special-links a{background:var(--paper);padding:14px 18px}
-.hero-random{margin-top:14px;display:flex;align-items:center;justify-content:space-between;gap:14px;flex-wrap:wrap;background:#0f3b4d;border-radius:16px;padding:18px 20px;color:#fff}
+.pager{display:flex;justify-content:space-between;gap:10px;margin:20px 0}.pager a{font-weight:700;text-decoration:none}.hero-random{margin-top:14px;display:flex;align-items:center;justify-content:space-between;gap:14px;flex-wrap:wrap;background:#0f3b4d;border-radius:16px;padding:18px 20px;color:#fff}
 .hero-random .hr-text b{font-size:18px;display:block;line-height:1.4}
 .hero-random .hr-text p{margin:3px 0 0;font-size:13.5px;color:#cfe6e1}
 .hero-random a{background:#ffd23f;color:#0f3b4d;font-weight:900;text-decoration:none;border-radius:10px;padding:12px 22px;min-height:48px;display:inline-flex;align-items:center;justify-content:center;white-space:nowrap}
@@ -1090,6 +1090,8 @@ body{padding-bottom:calc(72px + env(safe-area-inset-bottom))}
 <nav class="wrap menu-grid" aria-label="サイトメニュー">
 <div class="menu-group"><h3>まなぶ</h3>
 <a href="../bunya.html?cert=fp3">お金の資格対策プリント3級</a>
+<a href="../bunya.html?cert=fp2">お金の資格対策プリント2級</a>
+<a href="../bunya.html?cert=boki3">会計対策プリント3級</a>
 <a href="../bunya.html?cert=itpass">IT基礎対策プリント</a>
 <a href="../bunya.html?cert=shukatsu">就活筆記試験対策プリント</a>
 <a href="../bunya.html">分野一覧</a>
@@ -1131,6 +1133,7 @@ body{padding-bottom:calc(72px + env(safe-area-inset-bottom))}
 <!-- admax -->
 </div>
 <section class="section" id="c" aria-label="金融資産運用"><div class="section-head"><h2>金融資産運用</h2><p>解説プリント2枚と筆記プリント20枚です。初めての人は解説プリント（1）（2）からどうぞ。筆記プリントは（1）〜（4）を表示し、（5）〜（20）は折りたたんでいます。</p></div>
+<div style="display:flex;align-items:center;gap:12px;flex-wrap:wrap;margin:0 0 14px"><span class="pp-master">PDFプレビュー表示 <button type="button" class="pp-master-switch switch" role="switch" aria-checked="false" aria-label="PDFプレビューの一括オン・オフ"><span class="switch-track" aria-hidden="true"><span class="switch-knob"></span></span></button><span class="pp-master-state">オフ</span></span><span class="meta" style="flex:1 1 260px">PDFプレビューは、このスイッチ1つでこのページのカードにまとめて表示・非表示できます。</span></div>
 <div class="cards">
 <article class="card" id="print-kaisetsu-fp3-c-1"><div style="display:flex;gap:6px;flex-wrap:wrap"><span class="pill">初めての人はここから</span><span class="pill math">解説プリント（1）・全3ページ</span></div><h3>お金の資格対策プリント3級｜金融資産運用 解説プリント（1）</h3><p>お金の資格対策プリント3級 学科 金融資産運用（C分野）／ 初めての人はここから（1）全体像・経済指標・金利・債券・株式（2026年時点）</p><div class="card-btns"><a class="pdf" href="../pdf/kaisetsu-fp3-c-1.pdf" download>PDFダウンロード</a></div></article>
 <article class="card" id="print-kaisetsu-fp3-c-2"><div style="display:flex;gap:6px;flex-wrap:wrap"><span class="pill">初めての人はここから</span><span class="pill math">解説プリント（2）・全3ページ</span></div><h3>お金の資格対策プリント3級｜金融資産運用 解説プリント（2）</h3><p>お金の資格対策プリント3級 学科 金融資産運用（C分野）／ 初めての人はここから（2）投資信託・NISA・税金・安全網（2026年時点）</p><div class="card-btns"><a class="pdf" href="../pdf/kaisetsu-fp3-c-2.pdf" download>PDFダウンロード</a></div></article>
@@ -1164,7 +1167,23 @@ body{padding-bottom:calc(72px + env(safe-area-inset-bottom))}
 <article class="card" id="print-fp3-c-19"><div style="display:flex;gap:6px;flex-wrap:wrap"><span class="pill">プリント（19）</span><span class="pill math">全10問</span></div><h3>お金の資格対策プリント3級｜金融資産運用（19） 練習プリント</h3><div class="card-btns"><a class="pdf" href="../pdf/fp3-c-19.pdf" download>PDFダウンロード</a><a class="pdf sub" href="../pdf/fp3-c-19-kaitou.pdf" download>答えPDFをダウンロード</a></div><details class="static-qa"><summary>問題と答えを見る</summary><div class="static-qa-body"><h4>問題</h4><ol class="q-list"><li>2026年分、元本500万円・年利率0.8％（単利）・1年の定期預金の利子に20.315％が源泉徴収される場合、源泉徴収額は（　）円である。</li><li>大口株主等でない個人が上場株式1,500株分の配当金（1株40円）を受け取り、20.315％が源泉徴収される場合、税引後の受取額は（　）円である。</li><li>上場株式500株を1株1,700円で買い、1株2,060円で全て売った。手数料等を除き、譲渡益に20.315％が課税される場合、税額は（　）円である。</li><li>同じ年に上場株式Aの譲渡益280,000円とBの譲渡損120,000円が生じた。損益通算後の譲渡益に20.315％が課税される場合、税額は（　）円である。</li><li>繰り越された上場株式等の譲渡損失110,000円がある年に、譲渡益310,000円が生じた。繰越控除後の譲渡益に20.315％が課税される場合、税額は（　）円である。</li><li>8,000米ドルをTTS1米ドル＝142円で預け入れ、TTB1米ドル＝136円で全額払い出した外貨預金の為替差損は（　）円である（利息・税金は除く）。</li><li>7,500米ドルを年利率2％（単利）で1年預けた外貨預金の税引前元利合計を、TTB1米ドル＝148円で換算すると（　）円である。</li><li>公募株式投資信託40万口を保有し、個別元本は1万口当たり10,800円である。分配前の基準価額11,100円から1万口当たり500円が分配された場合、普通分配金の合計額は（　）円である（他の変動はなし）。</li><li>公募株式投資信託35万口に1万口当たり320円の普通分配金が支払われ、20.315％が源泉徴収される場合、税引後の受取額は（　）円である（税額の1円未満切捨て）。</li><li>外貨建MMF5,000米ドル分を1米ドル＝145円で買い、5,200米ドル分を150円で売った。売却益に20.315％が課税される場合、税額は（　）円である（手数料等は除く、税額の1円未満切捨て）。</li></ol><h4 class="static-ans">答えと解説</h4><ol class="q-list"><li>8,126円<br><span style="color:var(--muted);font-size:13px">税引前の利子は500万円×0.8％＝40,000円です。源泉徴収額は40,000円×20.315％＝8,126円で、内訳は所得税・復興特別所得税15.315％分と住民税5％分です。</span></li><li>47,811円<br><span style="color:var(--muted);font-size:13px">税引前の配当金は40円×1,500株＝60,000円、源泉徴収額は60,000円×20.315％＝12,189円です。受取額は60,000円－12,189円＝47,811円です。</span></li><li>36,567円<br><span style="color:var(--muted);font-size:13px">譲渡益は（2,060円－1,700円）×500株＝180,000円です。税額は180,000円×20.315％＝36,567円で、上場株式等の譲渡益は申告分離課税の対象です。</span></li><li>32,504円<br><span style="color:var(--muted);font-size:13px">損益通算後の譲渡益は280,000円－120,000円＝160,000円です。税額は160,000円×20.315％＝32,504円です。</span></li><li>40,630円<br><span style="color:var(--muted);font-size:13px">繰越控除後の譲渡益は310,000円－110,000円＝200,000円です。税額は200,000円×20.315％＝40,630円です。譲渡損失の繰越控除は、要件を満たせば翌年以後3年間適用できます。</span></li><li>48,000円<br><span style="color:var(--muted);font-size:13px">預入時の円貨額は8,000米ドル×142円＝1,136,000円、払出時の円貨額は8,000米ドル×136円＝1,088,000円です。差額48,000円が為替差損で、預入時はTTS、払出時はTTBを使う点に注意します。</span></li><li>1,132,200円<br><span style="color:var(--muted);font-size:13px">税引前の元利合計は7,500米ドル×（1＋2％）＝7,650米ドルです。円換算額は7,650米ドル×148円＝1,132,200円です。実際には利息部分に源泉徴収が行われます。</span></li><li>12,000円<br><span style="color:var(--muted);font-size:13px">分配後の基準価額は11,100円－500円＝10,600円で、個別元本10,800円を200円下回ります。1万口当たりの特別分配金は200円、普通分配金は500円－200円＝300円となり、合計は300円×40＝12,000円です。特別分配金は非課税です。</span></li><li>8,925円<br><span style="color:var(--muted);font-size:13px">普通分配金の合計額は320円×35＝11,200円です。源泉徴収額は11,200円×20.315％＝2,275.28円を切り捨てて2,275円となり、受取額は11,200円－2,275円＝8,925円です。</span></li><li>11,173円<br><span style="color:var(--muted);font-size:13px">購入額は5,000米ドル×145円＝725,000円、売却額は5,200米ドル×150円＝780,000円で、売却益は55,000円です。税額は55,000円×20.315％＝11,173.25円を切り捨てて11,173円です。外貨建MMFの売却益は、外貨預金の為替差益と異なり申告分離課税の対象です。</span></li></ol></div></details></article>
 <article class="card" id="print-fp3-c-20"><div style="display:flex;gap:6px;flex-wrap:wrap"><span class="pill">プリント（20）</span><span class="pill math">全10問</span></div><h3>お金の資格対策プリント3級｜金融資産運用（20） 練習プリント</h3><div class="card-btns"><a class="pdf" href="../pdf/fp3-c-20.pdf" download>PDFダウンロード</a><a class="pdf sub" href="../pdf/fp3-c-20-kaitou.pdf" download>答えPDFをダウンロード</a></div><details class="static-qa"><summary>問題と答えを見る</summary><div class="static-qa-body"><h4>問題</h4><ol class="q-list"><li>名目金利が年2.4％、物価上昇率が年1.6％の場合、実質金利は概算で年（　）％である。</li><li>1つの金融機関に決済用預金400万円、利息の付く普通預金700万円、定期預金600万円がある。破綻時に預金保険で保護される元本は最大で（　）万円である（利息等は除く）。</li><li>額面100円、表面利率年1.8％の既発債を残存期間4年で94円で買い、償還価格100円で償還まで保有する。最終利回りは年（　）％である。単利計算、税金・手数料は考えず、小数第2位まで求めること。</li><li>株価3,500円、発行済株式数（自己株式を除く）1,200万株の会社の時価総額は（　）億円である。</li><li>投資信託の個別元本が1万口当たり12,300円、分配前の基準価額が12,800円で、分配金900円が支払われた。普通分配金は（　）円、特別分配金は（　）円である（いずれも1万口当たり）。</li><li>3,000米ドルをTTS148円で預け入れ、後にTTB152円で払い出した。利息と税金を考えない場合、為替差益は（　）円である。</li><li>プット・オプションをプレミアム45,000円で買い、権利行使のメリットがなく権利を放棄した。手数料・税金を考えない場合、損失は（　）円である。</li><li>資産Aに70％（期待収益率年5％）、資産Bに30％（期待収益率年1％）投資するポートフォリオの期待収益率は年（　）％である。</li><li>2026年にNISAのつみたて投資枠で100万円、成長投資枠で200万円投資した。その年の残りの年間投資枠は、つみたて投資枠（　）万円、成長投資枠（　）万円である。</li><li>上場会社の役職員などが、職務に関して知った未公表の重要事実を利用して、その会社の株式を公表前に売買することを（　）という。</li></ol><h4 class="static-ans">答えと解説</h4><ol class="q-list"><li>0.8％<br><span style="color:var(--muted);font-size:13px">実質金利は概算で名目金利－物価上昇率なので、2.4％－1.6％＝0.8％です。物価上昇率が名目金利を上回ると、実質金利はマイナスになります。</span></li><li>1,400万円<br><span style="color:var(--muted);font-size:13px">決済用預金400万円は全額保護されます。利息の付く普通預金と定期預金は一般預金等として合算され、元本1,000万円まで保護されるため、合計は400万円＋1,000万円＝1,400万円です。</span></li><li>3.51％<br><span style="color:var(--muted);font-size:13px">最終利回りは（1.8＋（100－94）÷4）÷94×100＝3.3÷94×100＝3.5106…％となり、約3.51％です。額面より安く買うため、償還差益が利回りを押し上げます。</span></li><li>420億円<br><span style="color:var(--muted);font-size:13px">時価総額は株価×発行済株式数なので、3,500円×1,200万株＝420億円です。株価の高さだけでは会社の規模は分かりません。</span></li><li>500円・400円<br><span style="color:var(--muted);font-size:13px">分配金落ち後の基準価額は12,800円－900円＝11,900円で、個別元本12,300円を400円下回るため、特別分配金は400円、残りの500円が普通分配金です。普通分配金は課税対象、特別分配金は非課税です。</span></li><li>12,000円<br><span style="color:var(--muted);font-size:13px">預入額は3,000米ドル×148円＝444,000円、払出額は3,000米ドル×152円＝456,000円なので、為替差益は456,000円－444,000円＝12,000円です。預入時はTTS、払出時はTTBを使います。</span></li><li>45,000円<br><span style="color:var(--muted);font-size:13px">オプションの買い手は権利を放棄できるため、損失は最初に支払ったプレミアムに限定されます。したがって損失は45,000円です。</span></li><li>3.8％<br><span style="color:var(--muted);font-size:13px">ポートフォリオの期待収益率は、各資産の期待収益率を投資割合で加重平均して求めます。5％×70％＋1％×30％＝3.8％です。</span></li><li>20万円・40万円<br><span style="color:var(--muted);font-size:13px">2026年時点の年間投資枠は、つみたて投資枠120万円、成長投資枠240万円です。残りはそれぞれ120万円－100万円＝20万円、240万円－200万円＝40万円です。</span></li><li>インサイダー取引<br><span style="color:var(--muted);font-size:13px">インサイダー取引は、会社関係者などが未公表の重要事実を知って公表前に売買する行為で、金融商品取引法で禁止されています。情報を受け取った人が取引した場合も規制の対象となります。</span></li></ol></div></details></article>
 </div></details></section>
+<div class="quiz-report" id="quizReport">
+<button type="button" class="quiz-report-toggle" id="quizReportToggle" aria-expanded="false" aria-controls="quizReportPanel">問題の不備を報告する</button>
+<div class="quiz-report-panel" id="quizReportPanel" hidden>
+<h3>問題の不備を報告する</h3>
+<p class="note" style="margin:0">問題文・答え・解説の間違いなどに気づいたら教えてください。分野名・プリント名は自動で入ります。送り先は GitHub Issues です（GitHubアカウントが必要です）。</p>
+<div class="qr-field"><label for="qrPrint">報告するプリント</label><select class="qr-select" id="qrPrint"></select></div>
+<div class="qr-field"><label for="qrDetail">どこがおかしいか（分かる範囲でOK）</label><textarea class="qr-textarea" id="qrDetail" placeholder="例：答えが選択肢の中にない／問題文の数字が間違っている気がする"></textarea></div>
+<div class="qr-field"><label>報告文（自動で作られます）</label><div class="qr-report-text" id="qrText"></div></div>
+<div class="qr-btns">
+<button type="button" class="qr-copy" id="qrCopy">報告文をコピー</button>
+<a class="qr-github" id="qrGithub" href="#" target="_blank" rel="noopener">GitHub Issuesで報告する</a>
+</div>
+<p class="qr-done" id="qrDone" aria-live="polite"></p>
+</div>
+</div>
 <div class="hero-random"><div class="hr-text"><b>ランダム問題で力試し</b><p>お金の資格対策プリント3級の600問から10問をランダム出題します。</p></div><a href="../random.html?cert=fp3">ランダム問題を開く →</a></div>
+<nav class="pager" aria-label="前後の分野"><a href="fp3-b.html">← 前の分野<br>リスク管理</a><a href="fp3-d.html">次の分野 →<br>タックスプランニング</a></nav>
 <p class="note" style="margin-top:14px"><a href="../bunya.html?cert=fp3">分野一覧（お金の資格対策プリント3級）に戻る</a>　／　<a href="../">資格・就職対策トップ</a></p>
 <!-- 忍者AdMax（お金の資格対策プリント3級・金融資産運用・下部） -->
 <div class="admax-slot" data-admax="shikaku-bottom" role="complementary" aria-label="広告（忍者AdMax）">
@@ -1175,7 +1194,7 @@ body{padding-bottom:calc(72px + env(safe-area-inset-bottom))}
 </div>
 </main>
 
-<footer><div class="wrap">トクナビ｜資格・就職対策無料プリント — 資格試験と就活筆記試験のための無料学習プリントです。お金の資格対策プリント3級・IT基礎対策プリント・就活筆記試験対策公開中です。プリントはご家庭・職場でそのまま使えます。<br><a href="../../junior/">中学生プリント</a> ｜ <a href="../../elementary/">小学生プリント</a> ｜ <a href="../bunya.html">分野一覧</a> ｜ <a href="#top">トップへ戻る</a> ｜ <a href="../#howto">使い方</a><br><a href="../../assets/faq.html">よくある質問</a> ｜ <a href="../../assets/print-guide.html">スマホからの印刷方法</a> ｜ <a href="../../assets/contact.html">お問い合わせ</a> ｜ <a href="../../assets/sitemap.html">サイトマップ</a></div></footer>
+<footer><div class="wrap">トクナビ｜資格・就職対策無料プリント — 資格試験と就活筆記試験のための無料学習プリントです。お金の資格対策プリント3級・お金の資格対策プリント2級・会計対策プリント3級・IT基礎対策プリント・就活筆記試験対策公開中です。プリントはご家庭・職場でそのまま使えます。<br><a href="../../junior/">中学生プリント</a> ｜ <a href="../../elementary/">小学生プリント</a> ｜ <a href="../bunya.html">分野一覧</a> ｜ <a href="#top">トップへ戻る</a> ｜ <a href="../#howto">使い方</a><br><a href="../../assets/faq.html">よくある質問</a> ｜ <a href="../../assets/print-guide.html">スマホからの印刷方法</a> ｜ <a href="../../assets/contact.html">お問い合わせ</a> ｜ <a href="../../assets/sitemap.html">サイトマップ</a></div></footer>
 <div class="mobile-search-backdrop" id="mobileSearchBackdrop"></div>
 <div class="mobile-search-bar" id="mobileSearchBar" role="search" aria-label="プリント検索">
   <div class="msb-row">
@@ -1296,6 +1315,84 @@ body{padding-bottom:calc(72px + env(safe-area-inset-bottom))}
 </script>
 <script>
 (function(){
+})();
+</script>
+<script>
+/* ===== このページのPDFプレビュー（上部のスイッチ1つで一括表示・非表示。中学部単元ページと同じ形） ===== */
+var previewMasterOn=false;
+function addCardPreview(card,pdfUrl){
+var panel=document.createElement('div'); panel.className='pdf-preview'; panel.hidden=!previewMasterOn;
+var frame=document.createElement('iframe'); frame.title='PDFプレビュー'; frame.loading='lazy'; frame.setAttribute('data-pdf-src',pdfUrl);
+if(previewMasterOn)frame.setAttribute('src',pdfUrl);
+panel.appendChild(frame);
+card.appendChild(panel);
+}
+function setPreviewMaster(on){
+previewMasterOn=on;
+document.body.classList.toggle('pp-off',!on);
+document.querySelectorAll('.pp-master-switch').forEach(function(sw){
+sw.setAttribute('aria-checked',on?'true':'false');
+var wrap=sw.closest('.pp-master'); var st=wrap?wrap.querySelector('.pp-master-state'):null;
+if(st)st.textContent=on?'オン':'オフ';
+});
+document.querySelectorAll('.card .pdf-preview').forEach(function(panel){
+panel.hidden=!on;
+if(on){
+var frame=panel.querySelector('iframe');
+if(frame&&!frame.getAttribute('src')){var u=frame.getAttribute('data-pdf-src'); if(u)frame.setAttribute('src',u);}
+}
+});
+}
+document.querySelectorAll('.pp-master-switch').forEach(function(sw){
+sw.onclick=function(){setPreviewMaster(sw.getAttribute('aria-checked')!=='true');};
+});
+document.querySelectorAll('.card').forEach(function(card){
+var a=card.querySelector('.card-btns a[href$=".pdf"]');
+if(a)addCardPreview(card,a.getAttribute('href'));
+});
+setPreviewMaster(false);
+
+/* ===== 問題の不備を報告する（中学部クイズ画面の報告パネルと同じ形。分野ページ用） ===== */
+(function(){
+var toggle=document.getElementById('quizReportToggle');
+var panel=document.getElementById('quizReportPanel');
+var sel=document.getElementById('qrPrint');
+var detail=document.getElementById('qrDetail');
+var text=document.getElementById('qrText');
+var copy=document.getElementById('qrCopy');
+var gh=document.getElementById('qrGithub');
+var done=document.getElementById('qrDone');
+if(!toggle||!panel||!sel||!detail||!text||!copy||!gh) return;
+var h1=document.querySelector('h1');
+var pageName=h1?h1.textContent.trim():document.title;
+document.querySelectorAll('.card[id^="print-"] h3').forEach(function(h){
+var o=document.createElement('option');
+o.value=h.textContent.trim(); o.textContent=h.textContent.trim();
+sel.appendChild(o);
+});
+function reportText(){
+return '【問題の不備報告】\n分野ページ：'+pageName+'\nプリント：'+sel.value+'\nURL：'+location.href.split('#')[0]+'\n内容：'+(detail.value.trim()||'（未入力）');
+}
+function sync(){
+var t=reportText();
+text.textContent=t;
+gh.href='https://github.com/takuhisa536-wq/print-site/issues/new?title='+encodeURIComponent('問題の不備報告：'+sel.value)+'&body='+encodeURIComponent(t);
+}
+toggle.addEventListener('click',function(){
+var open=panel.hidden;
+panel.hidden=!open;
+toggle.setAttribute('aria-expanded',open?'true':'false');
+if(open)sync();
+});
+sel.addEventListener('change',sync);
+detail.addEventListener('input',sync);
+copy.addEventListener('click',function(){
+var t=reportText();
+function ok(){ if(done)done.textContent='報告文をコピーしました。'; }
+if(navigator.clipboard&&navigator.clipboard.writeText){ navigator.clipboard.writeText(t).then(ok,function(){ if(done)done.textContent='コピーできませんでした。報告文を選んでコピーしてください。'; }); }
+else{ if(done)done.textContent='コピーできませんでした。報告文を選んでコピーしてください。'; }
+});
+sync();
 })();
 </script>
 </body>

@@ -919,7 +919,7 @@ body{overflow-x:clip}
 .gnav-card{padding:24px 22px;box-shadow:0 2px 0 rgba(15,59,77,.06)}
 .gnav-title{font-size:23px}
 .special-links a{background:var(--paper);padding:14px 18px}
-.hero-random{margin-top:14px;display:flex;align-items:center;justify-content:space-between;gap:14px;flex-wrap:wrap;background:#0f3b4d;border-radius:16px;padding:18px 20px;color:#fff}
+.pager{display:flex;justify-content:space-between;gap:10px;margin:20px 0}.pager a{font-weight:700;text-decoration:none}.hero-random{margin-top:14px;display:flex;align-items:center;justify-content:space-between;gap:14px;flex-wrap:wrap;background:#0f3b4d;border-radius:16px;padding:18px 20px;color:#fff}
 .hero-random .hr-text b{font-size:18px;display:block;line-height:1.4}
 .hero-random .hr-text p{margin:3px 0 0;font-size:13.5px;color:#cfe6e1}
 .hero-random a{background:#ffd23f;color:#0f3b4d;font-weight:900;text-decoration:none;border-radius:10px;padding:12px 22px;min-height:48px;display:inline-flex;align-items:center;justify-content:center;white-space:nowrap}
@@ -1090,6 +1090,8 @@ body{padding-bottom:calc(72px + env(safe-area-inset-bottom))}
 <nav class="wrap menu-grid" aria-label="サイトメニュー">
 <div class="menu-group"><h3>まなぶ</h3>
 <a href="../bunya.html?cert=fp3">お金の資格対策プリント3級</a>
+<a href="../bunya.html?cert=fp2">お金の資格対策プリント2級</a>
+<a href="../bunya.html?cert=boki3">会計対策プリント3級</a>
 <a href="../bunya.html?cert=itpass">IT基礎対策プリント</a>
 <a href="../bunya.html?cert=shukatsu">就活筆記試験対策プリント</a>
 <a href="../bunya.html">分野一覧</a>
@@ -1131,6 +1133,7 @@ body{padding-bottom:calc(72px + env(safe-area-inset-bottom))}
 <!-- admax -->
 </div>
 <section class="section" id="f" aria-label="相続・事業承継"><div class="section-head"><h2>相続・事業承継</h2><p>解説プリント2枚と筆記プリント20枚です。初めての人は解説プリント（1）（2）からどうぞ。筆記プリントは（1）〜（4）を表示し、（5）〜（20）は折りたたんでいます。</p></div>
+<div style="display:flex;align-items:center;gap:12px;flex-wrap:wrap;margin:0 0 14px"><span class="pp-master">PDFプレビュー表示 <button type="button" class="pp-master-switch switch" role="switch" aria-checked="false" aria-label="PDFプレビューの一括オン・オフ"><span class="switch-track" aria-hidden="true"><span class="switch-knob"></span></span></button><span class="pp-master-state">オフ</span></span><span class="meta" style="flex:1 1 260px">PDFプレビューは、このスイッチ1つでこのページのカードにまとめて表示・非表示できます。</span></div>
 <div class="cards">
 <article class="card" id="print-kaisetsu-fp3-f-1"><div style="display:flex;gap:6px;flex-wrap:wrap"><span class="pill">初めての人はここから</span><span class="pill math">解説プリント（1）・全3ページ</span></div><h3>お金の資格対策プリント3級｜相続・事業承継 解説プリント（1）</h3><p>贈与の税金と、相続人の決まり方（2026年分）／ 練習問題6問</p><div class="card-btns"><a class="pdf" href="../pdf/kaisetsu-fp3-f-1.pdf" download>PDFダウンロード</a></div></article>
 <article class="card" id="print-kaisetsu-fp3-f-2"><div style="display:flex;gap:6px;flex-wrap:wrap"><span class="pill">初めての人はここから</span><span class="pill math">解説プリント（2）・全3ページ</span></div><h3>お金の資格対策プリント3級｜相続・事業承継 解説プリント（2）</h3><p>相続税の計算の流れと財産の評価（2026年中の相続開始を前提）／ 総合練習7問</p><div class="card-btns"><a class="pdf" href="../pdf/kaisetsu-fp3-f-2.pdf" download>PDFダウンロード</a></div></article>
@@ -1164,7 +1167,23 @@ body{padding-bottom:calc(72px + env(safe-area-inset-bottom))}
 <article class="card" id="print-fp3-f-19"><div style="display:flex;gap:6px;flex-wrap:wrap"><span class="pill">プリント（19）</span><span class="pill math">全10問</span></div><h3>お金の資格対策プリント3級｜相続・事業承継（19） 練習プリント</h3><div class="card-btns"><a class="pdf" href="../pdf/fp3-f-19.pdf" download>PDFダウンロード</a><a class="pdf sub" href="../pdf/fp3-f-19-kaitou.pdf" download>答えPDFをダウンロード</a></div><details class="static-qa"><summary>問題と答えを見る</summary><div class="static-qa-body"><h4>問題</h4><ol class="q-list"><li>2026年1月1日現在32歳の子が父から現金910万円だけ贈与され、暦年課税を適用する。特例税率（基礎控除後800万円：30％、控除90万円）による贈与税額は（　）万円である。</li><li>2026年中に叔父から395万円、叔母から265万円の現金贈与を受け、他はない。一般税率（基礎控除後550万円：30％、控除65万円）による贈与税額は（　）万円である。</li><li>2026年1月1日現在68歳の父から同日35歳の子へ現金2,860万円だけ贈与し、相続時精算課税を初めて選択した。特別控除は未使用、他の特定贈与者はいない。贈与税額は（　）万円である。</li><li>相続人が配偶者と子3人だけで、遺留分を算定するための財産の価額が9,600万円である場合、子1人の遺留分の額は（　）万円である。</li><li>相続人が配偶者と子2人だけで、債務等の控除後の課税価格の合計額が11,400万円である場合、課税遺産総額は（　）万円である。</li><li>相続人は配偶者と子2人だけ、課税遺産総額は8,400万円である。速算表（3,000万円以下：15％・控除50万円、5,000万円以下：20％・控除200万円）による相続税の総額は（　）万円である。</li><li>相続人は配偶者と子2人だけ、課税価格の合計30,000万円、配偶者の課税価格は分割済み21,000万円、相続税の総額6,000万円。配偶者の税額軽減だけ適用した場合の納付税額は（　）万円である。</li><li>自宅敷地300㎡（評価額7,500万円）を配偶者が取得し、特定居住用宅地等として特例の要件を満たして全て選択した場合、課税価格に算入される価額は（　）万円である。</li><li>路線価28万円／㎡、地積250㎡で補正のない貸家建付地がある。借地権割合60％、借家権割合30％、賃貸割合80％の場合、評価額は（　）万円である。</li><li>相続人は配偶者と子2人だけ。被相続人が契約者・保険料負担者・被保険者の死亡保険金2,700万円を配偶者が受け取り、他はない。課税価格に算入される額は（　）万円である。</li></ol><h4 class="static-ans">答えと解説</h4><ol class="q-list"><li>150万円<br><span style="color:var(--muted);font-size:13px">直系尊属である父から18歳以上の子への贈与なので特例税率を使います。（910万円－110万円）×30％－90万円＝150万円です。</span></li><li>100万円<br><span style="color:var(--muted);font-size:13px">贈与は贈与者ごとではなく、1年間に受けた財産を合計して計算します。（395万円＋265万円－110万円）×30％－65万円＝100万円です。</span></li><li>50万円<br><span style="color:var(--muted);font-size:13px">年110万円の基礎控除と累計2,500万円の特別控除を引いた残りに一律20％がかかります。（2,860万円－110万円－2,500万円）×20％＝50万円です。</span></li><li>800万円<br><span style="color:var(--muted);font-size:13px">子1人の法定相続分は2分の1÷3人＝6分の1で、遺留分はその2分の1です。9,600万円×6分の1×2分の1＝800万円です。</span></li><li>6,600万円<br><span style="color:var(--muted);font-size:13px">基礎控除額は3,000万円＋600万円×3人＝4,800万円です。11,400万円－4,800万円＝6,600万円が課税遺産総額です。</span></li><li>1,170万円<br><span style="color:var(--muted);font-size:13px">法定相続分で分けると配偶者4,200万円、子は各2,100万円です。配偶者分640万円＋子分265万円×2人＝1,170万円です。</span></li><li>1,000万円<br><span style="color:var(--muted);font-size:13px">配偶者の算出税額は6,000万円×21,000万円÷30,000万円＝4,200万円、税額軽減額は法定相続分相当額1億5,000万円と1億6,000万円の多い方を使い6,000万円×16,000万円÷30,000万円＝3,200万円です。差引き1,000万円を納付します。</span></li><li>1,500万円<br><span style="color:var(--muted);font-size:13px">特定居住用宅地等は330㎡まで評価額の80％が減額されるため、算入額は20％分です。7,500万円×20％＝1,500万円です。</span></li><li>5,992万円<br><span style="color:var(--muted);font-size:13px">自用地としての価額は28万円×250㎡＝7,000万円です。7,000万円×（1－60％×30％×80％）＝5,992万円です。</span></li><li>1,200万円<br><span style="color:var(--muted);font-size:13px">死亡保険金の非課税限度額は500万円×法定相続人3人＝1,500万円です。2,700万円－1,500万円＝1,200万円が課税価格に算入されます。</span></li></ol></div></details></article>
 <article class="card" id="print-fp3-f-20"><div style="display:flex;gap:6px;flex-wrap:wrap"><span class="pill">プリント（20）</span><span class="pill math">全10問</span></div><h3>お金の資格対策プリント3級｜相続・事業承継（20） 練習プリント</h3><div class="card-btns"><a class="pdf" href="../pdf/fp3-f-20.pdf" download>PDFダウンロード</a><a class="pdf sub" href="../pdf/fp3-f-20-kaitou.pdf" download>答えPDFをダウンロード</a></div><details class="static-qa"><summary>問題と答えを見る</summary><div class="static-qa-body"><h4>問題</h4><ol class="q-list"><li>教育資金の一括贈与の非課税は2026年3月31日までの拠出で終了した。2026年4月1日以後の新規拠出で特例を受けることは（　）。</li><li>遺産分割協議で法定相続分と異なる割合で分けるには、原則として相続人（　）の合意が必要である。</li><li>公正証書遺言は原本が公証役場に保管されるため、死亡後の検認手続は（　）。</li><li>推定相続人が被相続人の生存中に遺留分を放棄するには、（　）の許可が必要である。</li><li>相続人が配偶者と子3人、課税遺産総額12,000万円。速算表（1,000万円超3,000万円以下：15％・控除50万円、5,000万円超1億円以下：30％・控除700万円）による相続税の総額は（　）万円である。</li><li>71歳の一般障害者である法定相続人が要件を満たして相続した場合の障害者控除額は（　）万円である。過去の控除はない。</li><li>貸付事業用宅地等360㎡（評価額9,000万円）に小規模宅地等の特例を限度面積まで適用した場合、課税価格に算入される金額は（　）万円である。</li><li>上場株式600株。課税時期の終値2,850円、当月の月平均2,790円、前月2,910円、前々月2,760円の場合、相続税評価額は（　）円である。</li><li>被相続人が保険料を全額負担した生命保険で、相続を放棄した子が死亡保険金1,900万円を受け取った場合、課税価格に算入される金額は（　）万円である。</li><li>遺留分に関する民法の特例で、後継者に贈与された自社株式の遺留分算定への算入価額を合意時の時価に固定する合意を（　）という。</li></ol><h4 class="static-ans">答えと解説</h4><ol class="q-list"><li>できない<br><span style="color:var(--muted);font-size:13px">教育資金の一括贈与の非課税措置は適用期限が延長されず、2026年3月31日で終了しました。同日までに適用を受けた分には引き続き特例が適用されますが、2026年4月1日以後の新規拠出には適用できません。</span></li><li>全員<br><span style="color:var(--muted);font-size:13px">法定相続分は協議がまとまらない場合の基準であり、相続人全員が合意すれば、法定相続分と異なる割合で分割できます。一部の相続人を除いた協議は原則として有効になりません。</span></li><li>不要<br><span style="color:var(--muted);font-size:13px">公正証書遺言は公証人が作成し原本が公証役場に保管されるため、家庭裁判所の検認は不要です。自筆証書遺言は、法務局の保管制度を利用した場合を除き、原則として検認が必要です。</span></li><li>家庭裁判所<br><span style="color:var(--muted);font-size:13px">相続開始前の遺留分の放棄は、家庭裁判所の許可を受けたときに限り効力を生じます。被相続人や他の相続人との私的な約束だけでは放棄できません。</span></li><li>1,850万円<br><span style="color:var(--muted);font-size:13px">法定相続分で分けると配偶者6,000万円、子は各2,000万円です。配偶者分は6,000万円×30％－700万円＝1,100万円、子1人分は2,000万円×15％－50万円＝250万円で、合計1,100万円＋250万円×3人＝1,850万円です。</span></li><li>140万円<br><span style="color:var(--muted);font-size:13px">一般障害者の障害者控除は、85歳に達するまでの年数1年につき10万円です。（85歳－71歳）×10万円＝140万円となります。特別障害者の場合は1年につき20万円です。</span></li><li>6,500万円<br><span style="color:var(--muted);font-size:13px">貸付事業用宅地等は200㎡までの部分について評価額の50％が減額されます。減額分は9,000万円×200㎡÷360㎡×50％＝2,500万円で、算入額は9,000万円－2,500万円＝6,500万円です。</span></li><li>1,656,000円<br><span style="color:var(--muted);font-size:13px">上場株式は原則として、課税時期の終値と当月・前月・前々月の終値の月平均額の合計4つの価格のうち最も低い額で評価します。最も低い2,760円×600株＝1,656,000円です。</span></li><li>1,900万円<br><span style="color:var(--muted);font-size:13px">相続を放棄した人は相続人ではないため、死亡保険金の非課税限度額（500万円×法定相続人の数）は適用されません。受け取った1,900万円の全額が課税価格に算入されます。なお、保険金自体は受取人固有の財産として受け取ることができます。</span></li><li>固定合意<br><span style="color:var(--muted);font-size:13px">固定合意により、自社株式の価額が合意後に上昇しても、遺留分算定の基礎財産には合意時の時価で算入されます。基礎財産から自社株式等を除外する合意は除外合意です。</span></li></ol></div></details></article>
 </div></details></section>
+<div class="quiz-report" id="quizReport">
+<button type="button" class="quiz-report-toggle" id="quizReportToggle" aria-expanded="false" aria-controls="quizReportPanel">問題の不備を報告する</button>
+<div class="quiz-report-panel" id="quizReportPanel" hidden>
+<h3>問題の不備を報告する</h3>
+<p class="note" style="margin:0">問題文・答え・解説の間違いなどに気づいたら教えてください。分野名・プリント名は自動で入ります。送り先は GitHub Issues です（GitHubアカウントが必要です）。</p>
+<div class="qr-field"><label for="qrPrint">報告するプリント</label><select class="qr-select" id="qrPrint"></select></div>
+<div class="qr-field"><label for="qrDetail">どこがおかしいか（分かる範囲でOK）</label><textarea class="qr-textarea" id="qrDetail" placeholder="例：答えが選択肢の中にない／問題文の数字が間違っている気がする"></textarea></div>
+<div class="qr-field"><label>報告文（自動で作られます）</label><div class="qr-report-text" id="qrText"></div></div>
+<div class="qr-btns">
+<button type="button" class="qr-copy" id="qrCopy">報告文をコピー</button>
+<a class="qr-github" id="qrGithub" href="#" target="_blank" rel="noopener">GitHub Issuesで報告する</a>
+</div>
+<p class="qr-done" id="qrDone" aria-live="polite"></p>
+</div>
+</div>
 <div class="hero-random"><div class="hr-text"><b>ランダム問題で力試し</b><p>お金の資格対策プリント3級の600問から10問をランダム出題します。</p></div><a href="../random.html?cert=fp3">ランダム問題を開く →</a></div>
+<nav class="pager" aria-label="前後の分野"><a href="fp3-e.html">← 前の分野<br>不動産</a><span></span></nav>
 <p class="note" style="margin-top:14px"><a href="../bunya.html?cert=fp3">分野一覧（お金の資格対策プリント3級）に戻る</a>　／　<a href="../">資格・就職対策トップ</a></p>
 <!-- 忍者AdMax（お金の資格対策プリント3級・相続・事業承継・下部） -->
 <div class="admax-slot" data-admax="shikaku-bottom" role="complementary" aria-label="広告（忍者AdMax）">
@@ -1175,7 +1194,7 @@ body{padding-bottom:calc(72px + env(safe-area-inset-bottom))}
 </div>
 </main>
 
-<footer><div class="wrap">トクナビ｜資格・就職対策無料プリント — 資格試験と就活筆記試験のための無料学習プリントです。お金の資格対策プリント3級・IT基礎対策プリント・就活筆記試験対策公開中です。プリントはご家庭・職場でそのまま使えます。<br><a href="../../junior/">中学生プリント</a> ｜ <a href="../../elementary/">小学生プリント</a> ｜ <a href="../bunya.html">分野一覧</a> ｜ <a href="#top">トップへ戻る</a> ｜ <a href="../#howto">使い方</a><br><a href="../../assets/faq.html">よくある質問</a> ｜ <a href="../../assets/print-guide.html">スマホからの印刷方法</a> ｜ <a href="../../assets/contact.html">お問い合わせ</a> ｜ <a href="../../assets/sitemap.html">サイトマップ</a></div></footer>
+<footer><div class="wrap">トクナビ｜資格・就職対策無料プリント — 資格試験と就活筆記試験のための無料学習プリントです。お金の資格対策プリント3級・お金の資格対策プリント2級・会計対策プリント3級・IT基礎対策プリント・就活筆記試験対策公開中です。プリントはご家庭・職場でそのまま使えます。<br><a href="../../junior/">中学生プリント</a> ｜ <a href="../../elementary/">小学生プリント</a> ｜ <a href="../bunya.html">分野一覧</a> ｜ <a href="#top">トップへ戻る</a> ｜ <a href="../#howto">使い方</a><br><a href="../../assets/faq.html">よくある質問</a> ｜ <a href="../../assets/print-guide.html">スマホからの印刷方法</a> ｜ <a href="../../assets/contact.html">お問い合わせ</a> ｜ <a href="../../assets/sitemap.html">サイトマップ</a></div></footer>
 <div class="mobile-search-backdrop" id="mobileSearchBackdrop"></div>
 <div class="mobile-search-bar" id="mobileSearchBar" role="search" aria-label="プリント検索">
   <div class="msb-row">
@@ -1296,6 +1315,84 @@ body{padding-bottom:calc(72px + env(safe-area-inset-bottom))}
 </script>
 <script>
 (function(){
+})();
+</script>
+<script>
+/* ===== このページのPDFプレビュー（上部のスイッチ1つで一括表示・非表示。中学部単元ページと同じ形） ===== */
+var previewMasterOn=false;
+function addCardPreview(card,pdfUrl){
+var panel=document.createElement('div'); panel.className='pdf-preview'; panel.hidden=!previewMasterOn;
+var frame=document.createElement('iframe'); frame.title='PDFプレビュー'; frame.loading='lazy'; frame.setAttribute('data-pdf-src',pdfUrl);
+if(previewMasterOn)frame.setAttribute('src',pdfUrl);
+panel.appendChild(frame);
+card.appendChild(panel);
+}
+function setPreviewMaster(on){
+previewMasterOn=on;
+document.body.classList.toggle('pp-off',!on);
+document.querySelectorAll('.pp-master-switch').forEach(function(sw){
+sw.setAttribute('aria-checked',on?'true':'false');
+var wrap=sw.closest('.pp-master'); var st=wrap?wrap.querySelector('.pp-master-state'):null;
+if(st)st.textContent=on?'オン':'オフ';
+});
+document.querySelectorAll('.card .pdf-preview').forEach(function(panel){
+panel.hidden=!on;
+if(on){
+var frame=panel.querySelector('iframe');
+if(frame&&!frame.getAttribute('src')){var u=frame.getAttribute('data-pdf-src'); if(u)frame.setAttribute('src',u);}
+}
+});
+}
+document.querySelectorAll('.pp-master-switch').forEach(function(sw){
+sw.onclick=function(){setPreviewMaster(sw.getAttribute('aria-checked')!=='true');};
+});
+document.querySelectorAll('.card').forEach(function(card){
+var a=card.querySelector('.card-btns a[href$=".pdf"]');
+if(a)addCardPreview(card,a.getAttribute('href'));
+});
+setPreviewMaster(false);
+
+/* ===== 問題の不備を報告する（中学部クイズ画面の報告パネルと同じ形。分野ページ用） ===== */
+(function(){
+var toggle=document.getElementById('quizReportToggle');
+var panel=document.getElementById('quizReportPanel');
+var sel=document.getElementById('qrPrint');
+var detail=document.getElementById('qrDetail');
+var text=document.getElementById('qrText');
+var copy=document.getElementById('qrCopy');
+var gh=document.getElementById('qrGithub');
+var done=document.getElementById('qrDone');
+if(!toggle||!panel||!sel||!detail||!text||!copy||!gh) return;
+var h1=document.querySelector('h1');
+var pageName=h1?h1.textContent.trim():document.title;
+document.querySelectorAll('.card[id^="print-"] h3').forEach(function(h){
+var o=document.createElement('option');
+o.value=h.textContent.trim(); o.textContent=h.textContent.trim();
+sel.appendChild(o);
+});
+function reportText(){
+return '【問題の不備報告】\n分野ページ：'+pageName+'\nプリント：'+sel.value+'\nURL：'+location.href.split('#')[0]+'\n内容：'+(detail.value.trim()||'（未入力）');
+}
+function sync(){
+var t=reportText();
+text.textContent=t;
+gh.href='https://github.com/takuhisa536-wq/print-site/issues/new?title='+encodeURIComponent('問題の不備報告：'+sel.value)+'&body='+encodeURIComponent(t);
+}
+toggle.addEventListener('click',function(){
+var open=panel.hidden;
+panel.hidden=!open;
+toggle.setAttribute('aria-expanded',open?'true':'false');
+if(open)sync();
+});
+sel.addEventListener('change',sync);
+detail.addEventListener('input',sync);
+copy.addEventListener('click',function(){
+var t=reportText();
+function ok(){ if(done)done.textContent='報告文をコピーしました。'; }
+if(navigator.clipboard&&navigator.clipboard.writeText){ navigator.clipboard.writeText(t).then(ok,function(){ if(done)done.textContent='コピーできませんでした。報告文を選んでコピーしてください。'; }); }
+else{ if(done)done.textContent='コピーできませんでした。報告文を選んでコピーしてください。'; }
+});
+sync();
 })();
 </script>
 </body>

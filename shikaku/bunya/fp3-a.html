@@ -919,7 +919,7 @@ body{overflow-x:clip}
 .gnav-card{padding:24px 22px;box-shadow:0 2px 0 rgba(15,59,77,.06)}
 .gnav-title{font-size:23px}
 .special-links a{background:var(--paper);padding:14px 18px}
-.hero-random{margin-top:14px;display:flex;align-items:center;justify-content:space-between;gap:14px;flex-wrap:wrap;background:#0f3b4d;border-radius:16px;padding:18px 20px;color:#fff}
+.pager{display:flex;justify-content:space-between;gap:10px;margin:20px 0}.pager a{font-weight:700;text-decoration:none}.hero-random{margin-top:14px;display:flex;align-items:center;justify-content:space-between;gap:14px;flex-wrap:wrap;background:#0f3b4d;border-radius:16px;padding:18px 20px;color:#fff}
 .hero-random .hr-text b{font-size:18px;display:block;line-height:1.4}
 .hero-random .hr-text p{margin:3px 0 0;font-size:13.5px;color:#cfe6e1}
 .hero-random a{background:#ffd23f;color:#0f3b4d;font-weight:900;text-decoration:none;border-radius:10px;padding:12px 22px;min-height:48px;display:inline-flex;align-items:center;justify-content:center;white-space:nowrap}
@@ -1090,6 +1090,8 @@ body{padding-bottom:calc(72px + env(safe-area-inset-bottom))}
 <nav class="wrap menu-grid" aria-label="サイトメニュー">
 <div class="menu-group"><h3>まなぶ</h3>
 <a href="../bunya.html?cert=fp3">お金の資格対策プリント3級</a>
+<a href="../bunya.html?cert=fp2">お金の資格対策プリント2級</a>
+<a href="../bunya.html?cert=boki3">会計対策プリント3級</a>
 <a href="../bunya.html?cert=itpass">IT基礎対策プリント</a>
 <a href="../bunya.html?cert=shukatsu">就活筆記試験対策プリント</a>
 <a href="../bunya.html">分野一覧</a>
@@ -1131,6 +1133,7 @@ body{padding-bottom:calc(72px + env(safe-area-inset-bottom))}
 <!-- admax -->
 </div>
 <section class="section" id="a" aria-label="ライフプランニングと資金計画"><div class="section-head"><h2>ライフプランニングと資金計画</h2><p>解説プリント2枚と筆記プリント20枚です。初めての人は解説プリント（1）（2）からどうぞ。筆記プリントは（1）〜（4）を表示し、（5）〜（20）は折りたたんでいます。</p></div>
+<div style="display:flex;align-items:center;gap:12px;flex-wrap:wrap;margin:0 0 14px"><span class="pp-master">PDFプレビュー表示 <button type="button" class="pp-master-switch switch" role="switch" aria-checked="false" aria-label="PDFプレビューの一括オン・オフ"><span class="switch-track" aria-hidden="true"><span class="switch-knob"></span></span></button><span class="pp-master-state">オフ</span></span><span class="meta" style="flex:1 1 260px">PDFプレビューは、このスイッチ1つでこのページのカードにまとめて表示・非表示できます。</span></div>
 <div class="cards">
 <article class="card" id="print-kaisetsu-fp3-a-1"><div style="display:flex;gap:6px;flex-wrap:wrap"><span class="pill">初めての人はここから</span><span class="pill math">解説プリント（1）・全3ページ</span></div><h3>お金の資格対策プリント3級｜ライフプランニングと資金計画 解説プリント（1）</h3><p>初めての人はここから：家計の見方・6つの係数・社会保険の入口</p><div class="card-btns"><a class="pdf" href="../pdf/kaisetsu-fp3-a-1.pdf" download>PDFダウンロード</a></div></article>
 <article class="card" id="print-kaisetsu-fp3-a-2"><div style="display:flex;gap:6px;flex-wrap:wrap"><span class="pill">初めての人はここから</span><span class="pill math">解説プリント（2）・全3ページ</span></div><h3>お金の資格対策プリント3級｜ライフプランニングと資金計画 解説プリント（2）</h3><p>公的年金・iDeCo・教育と住宅の資金・ローンとカード</p><div class="card-btns"><a class="pdf" href="../pdf/kaisetsu-fp3-a-2.pdf" download>PDFダウンロード</a></div></article>
@@ -1164,7 +1167,23 @@ body{padding-bottom:calc(72px + env(safe-area-inset-bottom))}
 <article class="card" id="print-fp3-a-19"><div style="display:flex;gap:6px;flex-wrap:wrap"><span class="pill">プリント（19）</span><span class="pill math">全10問</span></div><h3>お金の資格対策プリント3級｜ライフプランニングと資金計画（19） 練習プリント</h3><div class="card-btns"><a class="pdf" href="../pdf/fp3-a-19.pdf" download>PDFダウンロード</a><a class="pdf sub" href="../pdf/fp3-a-19-kaitou.pdf" download>答えPDFをダウンロード</a></div><details class="static-qa"><summary>問題と答えを見る</summary><div class="static-qa-body"><h4>問題</h4><ol class="q-list"><li>現在250万円と毎年年末30万円の積立を、ともに年利3％で10年複利運用する。終価係数1.344、年金終価係数11.464を用いると、10年後の合計額は（　）円である。</li><li>8年後に400万円を準備する。年利2％で複利運用し各年の終わりに積み立てる。減債基金係数（8年）0.117を用いると、毎年の積立額は（　）円である。</li><li>1,200万円を年利3％で運用しながら15年間、各年の終わりに均等額を取り崩す。資本回収係数（15年）0.084を用いると、毎年の取崩額は（　）円である。</li><li>年末に120万円ずつ20年間受け取るには、年金現価係数（2％・20年）16.351より現在1,962万1,200円必要である。貯蓄1,500万円なら不足額は（　）円である。</li><li>2026年度の老齢基礎年金の満額（昭和31年4月2日以後生まれ）を847,300円とする。保険料納付済期間384月・免除期間なしの場合、年額は（　）円である。</li><li>65歳からの老齢基礎年金が年額900,000円の人が68歳まで36か月繰り下げた場合、増額後の年額は（　）円である。</li><li>1962年4月2日以後生まれで65歳からの老齢年金が年額800,000円の人が62歳まで36か月繰り上げた場合、減額後の年額は（　）円である。</li><li>傷病手当金について、支給開始日前12か月の標準報酬月額の平均が45万円、給与支払いなし、支給対象日数25日の場合、合計額は（　）円である。</li><li>育児休業給付金について、休業開始前6か月の賃金合計216万円、支給日数30日、開始から180日以内で賃金支払いなしの場合、支給額は（　）円である。</li><li>標準報酬月額40万円、健康保険料率10％、厚生年金保険料率18.3％、ともに労使折半とする。本人の両保険料の合計は月額（　）円である。</li></ol><h4 class="static-ans">答えと解説</h4><ol class="q-list"><li>6,799,200円<br><span style="color:var(--muted);font-size:13px">一括分は250万円×1.344＝3,360,000円、積立分は30万円×11.464＝3,439,200円で、合計は6,799,200円です。一括分と積立分に使う係数を分けるのがポイントです。</span></li><li>468,000円<br><span style="color:var(--muted);font-size:13px">毎年の積立額＝将来の目標額×減債基金係数なので、400万円×0.117＝468,000円です。積立元本の合計374万4,000円に運用益が加わる計算です。</span></li><li>1,008,000円<br><span style="color:var(--muted);font-size:13px">毎年の取崩額＝現在の元金×資本回収係数なので、1,200万円×0.084＝1,008,000円です。元金を15で割った80万円より多いのは、取り崩すまでの運用益が含まれるためです。</span></li><li>4,621,200円<br><span style="color:var(--muted);font-size:13px">必要な元本は120万円×16.351＝19,621,200円で、不足額は19,621,200円−15,000,000円＝4,621,200円です。受取総額2,400万円より元本が少なくて済むのは運用益が見込めるためです。</span></li><li>677,840円<br><span style="color:var(--muted);font-size:13px">老齢基礎年金は満額×保険料納付済月数÷480月で計算するため、847,300円×384月÷480月＝677,840円です。免除期間がある場合は、その種類に応じた割合で年金額に反映されます。</span></li><li>1,126,800円<br><span style="color:var(--muted);font-size:13px">繰下げ増額率は1か月につき0.7％なので、36か月では25.2％増額されます。900,000円×（1＋0.252）＝1,126,800円です。</span></li><li>684,800円<br><span style="color:var(--muted);font-size:13px">1962年4月2日以後生まれの人の繰上げ減額率は1か月につき0.4％なので、36か月では14.4％減額されます。800,000円×（1−0.144）＝684,800円で、減額率は生涯変わりません。</span></li><li>250,000円<br><span style="color:var(--muted);font-size:13px">傷病手当金の1日当たりの額は、標準報酬月額の平均額÷30日×3分の2です。45万円÷30日×3分の2＝10,000円となり、25日分では250,000円です。</span></li><li>241,200円<br><span style="color:var(--muted);font-size:13px">休業開始時賃金日額は216万円÷180日＝12,000円です。休業開始から180日目までの給付率は67％なので、12,000円×30日×67％＝241,200円です。</span></li><li>56,600円<br><span style="color:var(--muted);font-size:13px">健康保険料の本人負担は40万円×10％÷2＝20,000円、厚生年金保険料の本人負担は40万円×18.3％÷2＝36,600円で、合計は56,600円です。いずれも事業主と折半します。</span></li></ol></div></details></article>
 <article class="card" id="print-fp3-a-20"><div style="display:flex;gap:6px;flex-wrap:wrap"><span class="pill">プリント（20）</span><span class="pill math">全10問</span></div><h3>お金の資格対策プリント3級｜ライフプランニングと資金計画（20） 練習プリント</h3><div class="card-btns"><a class="pdf" href="../pdf/fp3-a-20.pdf" download>PDFダウンロード</a><a class="pdf sub" href="../pdf/fp3-a-20-kaitou.pdf" download>答えPDFをダウンロード</a></div><details class="static-qa"><summary>問題と答えを見る</summary><div class="static-qa-body"><h4>問題</h4><ol class="q-list"><li>毎年年末に40万円ずつ5年間積み立て、年利3％で複利運用する。年利3％・5年の年金終価係数を5.309として計算すると、5年後の元利合計額は（　）円である（税金・手数料は考慮しない）。</li><li>健康保険の傷病手当金について、支給開始日の以前12か月間の標準報酬月額の平均額が54万円の場合、1日当たりの支給額は（　）円である。</li><li>38歳で勤務先の倒産により離職した特定受給資格者で、雇用保険の被保険者であった期間が7年である場合、基本手当の所定給付日数は（　）日である。</li><li>市町村の区域内に住所を有する68歳の人は、介護保険の第（　）号被保険者であり、要介護認定を受ければ原因を問わず給付の対象となる。</li><li>本来の年金額が120万円の老齢基礎年金を、65歳から30か月繰り下げて受給する場合、増額後の年金額は（　）円である（加算額等は考慮しない）。</li><li>遺族基礎年金における「子」とは、原則として（　）歳になった年度の3月31日までにある未婚の人をいう（20歳未満で障害等級1級または2級の状態にある場合を除く）。</li><li>iDeCo（個人型確定拠出年金）に月額20,000円（年額240,000円）の掛金を拠出した場合、その全額が（　）控除として所得控除の対象となる。</li><li>67歳の人の公的年金等の収入金額が年300万円で、公的年金等に係る雑所得以外の所得金額が1,000万円以下である場合、公的年金等に係る雑所得の金額は（　）円である。</li><li>日本政策金融公庫の国の教育ローン（教育一般貸付）では、自宅外通学や大学院、海外留学などの特例に該当する場合、融資限度額は学生・生徒1人につき（　）万円以内である。</li><li>住宅ローンで300万円を一部繰上返済し、毎月の返済額10万円を変えずに完済時期を2年早める方法を（　）型という。</li></ol><h4 class="static-ans">答えと解説</h4><ol class="q-list"><li>2,123,600円<br><span style="color:var(--muted);font-size:13px">毎年の積立額に年金終価係数を乗じます。400,000円×5.309＝2,123,600円です。</span></li><li>12,000円<br><span style="color:var(--muted);font-size:13px">傷病手当金の日額は、標準報酬月額の平均額÷30×2/3です。540,000円÷30×2/3＝12,000円です。</span></li><li>180日<br><span style="color:var(--muted);font-size:13px">特定受給資格者は離職時の年齢と被保険者期間で日数が決まります。35歳以上45歳未満・5年以上10年未満は180日です。</span></li><li>1<br><span style="color:var(--muted);font-size:13px">65歳以上の人は介護保険の第1号被保険者です。40歳以上65歳未満の医療保険加入者は第2号被保険者で、給付は特定疾病が原因の場合に限られます。</span></li><li>1,452,000円<br><span style="color:var(--muted);font-size:13px">繰下げの増額率は1か月につき0.7％です。0.7％×30か月＝21％増額となり、120万円×1.21＝1,452,000円です。</span></li><li>18歳<br><span style="color:var(--muted);font-size:13px">遺族基礎年金の「子」は、18歳になった年度の3月31日までにある人、または20歳未満で障害等級1級・2級の状態にある人をいいます。</span></li><li>小規模企業共済等掛金<br><span style="color:var(--muted);font-size:13px">iDeCoの掛金は小規模企業共済等掛金控除として全額が所得控除されます。年額240,000円を拠出すれば240,000円が控除対象となり、原則として60歳まで引き出すことはできません。</span></li><li>1,900,000円<br><span style="color:var(--muted);font-size:13px">65歳以上で公的年金等の収入が110万円超330万円未満の場合、雑所得は収入金額－110万円です。300万円－110万円＝190万円です。</span></li><li>450万円<br><span style="color:var(--muted);font-size:13px">国の教育ローンは学生・生徒1人につき原則350万円以内で、自宅外通学や修業年限5年以上の大学・大学院、海外留学などの場合は450万円以内となります。返済期間は20年以内です。</span></li><li>期間短縮<br><span style="color:var(--muted);font-size:13px">期間短縮型は毎回の返済額を変えずに期間を短くします。返済期間を変えずに毎回の返済額を減らすのは返済額軽減型です。</span></li></ol></div></details></article>
 </div></details></section>
+<div class="quiz-report" id="quizReport">
+<button type="button" class="quiz-report-toggle" id="quizReportToggle" aria-expanded="false" aria-controls="quizReportPanel">問題の不備を報告する</button>
+<div class="quiz-report-panel" id="quizReportPanel" hidden>
+<h3>問題の不備を報告する</h3>
+<p class="note" style="margin:0">問題文・答え・解説の間違いなどに気づいたら教えてください。分野名・プリント名は自動で入ります。送り先は GitHub Issues です（GitHubアカウントが必要です）。</p>
+<div class="qr-field"><label for="qrPrint">報告するプリント</label><select class="qr-select" id="qrPrint"></select></div>
+<div class="qr-field"><label for="qrDetail">どこがおかしいか（分かる範囲でOK）</label><textarea class="qr-textarea" id="qrDetail" placeholder="例：答えが選択肢の中にない／問題文の数字が間違っている気がする"></textarea></div>
+<div class="qr-field"><label>報告文（自動で作られます）</label><div class="qr-report-text" id="qrText"></div></div>
+<div class="qr-btns">
+<button type="button" class="qr-copy" id="qrCopy">報告文をコピー</button>
+<a class="qr-github" id="qrGithub" href="#" target="_blank" rel="noopener">GitHub Issuesで報告する</a>
+</div>
+<p class="qr-done" id="qrDone" aria-live="polite"></p>
+</div>
+</div>
 <div class="hero-random"><div class="hr-text"><b>ランダム問題で力試し</b><p>お金の資格対策プリント3級の600問から10問をランダム出題します。</p></div><a href="../random.html?cert=fp3">ランダム問題を開く →</a></div>
+<nav class="pager" aria-label="前後の分野"><span></span><a href="fp3-b.html">次の分野 →<br>リスク管理</a></nav>
 <p class="note" style="margin-top:14px"><a href="../bunya.html?cert=fp3">分野一覧（お金の資格対策プリント3級）に戻る</a>　／　<a href="../">資格・就職対策トップ</a></p>
 <!-- 忍者AdMax（お金の資格対策プリント3級・ライフプランニングと資金計画・下部） -->
 <div class="admax-slot" data-admax="shikaku-bottom" role="complementary" aria-label="広告（忍者AdMax）">
@@ -1175,7 +1194,7 @@ body{padding-bottom:calc(72px + env(safe-area-inset-bottom))}
 </div>
 </main>
 
-<footer><div class="wrap">トクナビ｜資格・就職対策無料プリント — 資格試験と就活筆記試験のための無料学習プリントです。お金の資格対策プリント3級・IT基礎対策プリント・就活筆記試験対策公開中です。プリントはご家庭・職場でそのまま使えます。<br><a href="../../junior/">中学生プリント</a> ｜ <a href="../../elementary/">小学生プリント</a> ｜ <a href="../bunya.html">分野一覧</a> ｜ <a href="#top">トップへ戻る</a> ｜ <a href="../#howto">使い方</a><br><a href="../../assets/faq.html">よくある質問</a> ｜ <a href="../../assets/print-guide.html">スマホからの印刷方法</a> ｜ <a href="../../assets/contact.html">お問い合わせ</a> ｜ <a href="../../assets/sitemap.html">サイトマップ</a></div></footer>
+<footer><div class="wrap">トクナビ｜資格・就職対策無料プリント — 資格試験と就活筆記試験のための無料学習プリントです。お金の資格対策プリント3級・お金の資格対策プリント2級・会計対策プリント3級・IT基礎対策プリント・就活筆記試験対策公開中です。プリントはご家庭・職場でそのまま使えます。<br><a href="../../junior/">中学生プリント</a> ｜ <a href="../../elementary/">小学生プリント</a> ｜ <a href="../bunya.html">分野一覧</a> ｜ <a href="#top">トップへ戻る</a> ｜ <a href="../#howto">使い方</a><br><a href="../../assets/faq.html">よくある質問</a> ｜ <a href="../../assets/print-guide.html">スマホからの印刷方法</a> ｜ <a href="../../assets/contact.html">お問い合わせ</a> ｜ <a href="../../assets/sitemap.html">サイトマップ</a></div></footer>
 <div class="mobile-search-backdrop" id="mobileSearchBackdrop"></div>
 <div class="mobile-search-bar" id="mobileSearchBar" role="search" aria-label="プリント検索">
   <div class="msb-row">
@@ -1296,6 +1315,84 @@ body{padding-bottom:calc(72px + env(safe-area-inset-bottom))}
 </script>
 <script>
 (function(){
+})();
+</script>
+<script>
+/* ===== このページのPDFプレビュー（上部のスイッチ1つで一括表示・非表示。中学部単元ページと同じ形） ===== */
+var previewMasterOn=false;
+function addCardPreview(card,pdfUrl){
+var panel=document.createElement('div'); panel.className='pdf-preview'; panel.hidden=!previewMasterOn;
+var frame=document.createElement('iframe'); frame.title='PDFプレビュー'; frame.loading='lazy'; frame.setAttribute('data-pdf-src',pdfUrl);
+if(previewMasterOn)frame.setAttribute('src',pdfUrl);
+panel.appendChild(frame);
+card.appendChild(panel);
+}
+function setPreviewMaster(on){
+previewMasterOn=on;
+document.body.classList.toggle('pp-off',!on);
+document.querySelectorAll('.pp-master-switch').forEach(function(sw){
+sw.setAttribute('aria-checked',on?'true':'false');
+var wrap=sw.closest('.pp-master'); var st=wrap?wrap.querySelector('.pp-master-state'):null;
+if(st)st.textContent=on?'オン':'オフ';
+});
+document.querySelectorAll('.card .pdf-preview').forEach(function(panel){
+panel.hidden=!on;
+if(on){
+var frame=panel.querySelector('iframe');
+if(frame&&!frame.getAttribute('src')){var u=frame.getAttribute('data-pdf-src'); if(u)frame.setAttribute('src',u);}
+}
+});
+}
+document.querySelectorAll('.pp-master-switch').forEach(function(sw){
+sw.onclick=function(){setPreviewMaster(sw.getAttribute('aria-checked')!=='true');};
+});
+document.querySelectorAll('.card').forEach(function(card){
+var a=card.querySelector('.card-btns a[href$=".pdf"]');
+if(a)addCardPreview(card,a.getAttribute('href'));
+});
+setPreviewMaster(false);
+
+/* ===== 問題の不備を報告する（中学部クイズ画面の報告パネルと同じ形。分野ページ用） ===== */
+(function(){
+var toggle=document.getElementById('quizReportToggle');
+var panel=document.getElementById('quizReportPanel');
+var sel=document.getElementById('qrPrint');
+var detail=document.getElementById('qrDetail');
+var text=document.getElementById('qrText');
+var copy=document.getElementById('qrCopy');
+var gh=document.getElementById('qrGithub');
+var done=document.getElementById('qrDone');
+if(!toggle||!panel||!sel||!detail||!text||!copy||!gh) return;
+var h1=document.querySelector('h1');
+var pageName=h1?h1.textContent.trim():document.title;
+document.querySelectorAll('.card[id^="print-"] h3').forEach(function(h){
+var o=document.createElement('option');
+o.value=h.textContent.trim(); o.textContent=h.textContent.trim();
+sel.appendChild(o);
+});
+function reportText(){
+return '【問題の不備報告】\n分野ページ：'+pageName+'\nプリント：'+sel.value+'\nURL：'+location.href.split('#')[0]+'\n内容：'+(detail.value.trim()||'（未入力）');
+}
+function sync(){
+var t=reportText();
+text.textContent=t;
+gh.href='https://github.com/takuhisa536-wq/print-site/issues/new?title='+encodeURIComponent('問題の不備報告：'+sel.value)+'&body='+encodeURIComponent(t);
+}
+toggle.addEventListener('click',function(){
+var open=panel.hidden;
+panel.hidden=!open;
+toggle.setAttribute('aria-expanded',open?'true':'false');
+if(open)sync();
+});
+sel.addEventListener('change',sync);
+detail.addEventListener('input',sync);
+copy.addEventListener('click',function(){
+var t=reportText();
+function ok(){ if(done)done.textContent='報告文をコピーしました。'; }
+if(navigator.clipboard&&navigator.clipboard.writeText){ navigator.clipboard.writeText(t).then(ok,function(){ if(done)done.textContent='コピーできませんでした。報告文を選んでコピーしてください。'; }); }
+else{ if(done)done.textContent='コピーできませんでした。報告文を選んでコピーしてください。'; }
+});
+sync();
 })();
 </script>
 </body>

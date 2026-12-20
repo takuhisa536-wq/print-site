@@ -919,7 +919,7 @@ body{overflow-x:clip}
 .gnav-card{padding:24px 22px;box-shadow:0 2px 0 rgba(15,59,77,.06)}
 .gnav-title{font-size:23px}
 .special-links a{background:var(--paper);padding:14px 18px}
-.hero-random{margin-top:14px;display:flex;align-items:center;justify-content:space-between;gap:14px;flex-wrap:wrap;background:#0f3b4d;border-radius:16px;padding:18px 20px;color:#fff}
+.pager{display:flex;justify-content:space-between;gap:10px;margin:20px 0}.pager a{font-weight:700;text-decoration:none}.hero-random{margin-top:14px;display:flex;align-items:center;justify-content:space-between;gap:14px;flex-wrap:wrap;background:#0f3b4d;border-radius:16px;padding:18px 20px;color:#fff}
 .hero-random .hr-text b{font-size:18px;display:block;line-height:1.4}
 .hero-random .hr-text p{margin:3px 0 0;font-size:13.5px;color:#cfe6e1}
 .hero-random a{background:#ffd23f;color:#0f3b4d;font-weight:900;text-decoration:none;border-radius:10px;padding:12px 22px;min-height:48px;display:inline-flex;align-items:center;justify-content:center;white-space:nowrap}
@@ -1090,6 +1090,8 @@ body{padding-bottom:calc(72px + env(safe-area-inset-bottom))}
 <nav class="wrap menu-grid" aria-label="サイトメニュー">
 <div class="menu-group"><h3>まなぶ</h3>
 <a href="../bunya.html?cert=fp3">お金の資格対策プリント3級</a>
+<a href="../bunya.html?cert=fp2">お金の資格対策プリント2級</a>
+<a href="../bunya.html?cert=boki3">会計対策プリント3級</a>
 <a href="../bunya.html?cert=itpass">IT基礎対策プリント</a>
 <a href="../bunya.html?cert=shukatsu">就活筆記試験対策プリント</a>
 <a href="../bunya.html">分野一覧</a>
@@ -1131,6 +1133,7 @@ body{padding-bottom:calc(72px + env(safe-area-inset-bottom))}
 <!-- admax -->
 </div>
 <section class="section" id="b" aria-label="言語・読解と論理"><div class="section-head"><h2>言語・読解と論理</h2><p>解説プリント2枚と筆記プリント20枚です。初めての人は解説プリント（1）（2）からどうぞ。筆記プリントは（1）〜（4）を表示し、（5）〜（20）は折りたたんでいます。</p></div>
+<div style="display:flex;align-items:center;gap:12px;flex-wrap:wrap;margin:0 0 14px"><span class="pp-master">PDFプレビュー表示 <button type="button" class="pp-master-switch switch" role="switch" aria-checked="false" aria-label="PDFプレビューの一括オン・オフ"><span class="switch-track" aria-hidden="true"><span class="switch-knob"></span></span></button><span class="pp-master-state">オフ</span></span><span class="meta" style="flex:1 1 260px">PDFプレビューは、このスイッチ1つでこのページのカードにまとめて表示・非表示できます。</span></div>
 <div class="cards">
 <article class="card" id="print-kaisetsu-shukatsu-b-1"><div style="display:flex;gap:6px;flex-wrap:wrap"><span class="pill">初めての人はここから</span><span class="pill eng">解説プリント（1）・全3ページ</span></div><h3>就活筆記試験対策｜言語・読解と論理 解説プリント（1）</h3><p>初めての人はここから：論理的読解の判定基準（書いてある／矛盾／判断できない）</p><div class="card-btns"><a class="pdf" href="../pdf/kaisetsu-shukatsu-b-1.pdf" download>PDFダウンロード</a></div></article>
 <article class="card" id="print-kaisetsu-shukatsu-b-2"><div style="display:flex;gap:6px;flex-wrap:wrap"><span class="pill">初めての人はここから</span><span class="pill eng">解説プリント（2）・全3ページ</span></div><h3>就活筆記試験対策｜言語・読解と論理 解説プリント（2）</h3><p>初めての人はここから：趣旨判定・趣旨把握と長文読解の読み方</p><div class="card-btns"><a class="pdf" href="../pdf/kaisetsu-shukatsu-b-2.pdf" download>PDFダウンロード</a></div></article>
@@ -1164,7 +1167,23 @@ body{padding-bottom:calc(72px + env(safe-area-inset-bottom))}
 <article class="card" id="print-shukatsu-b-19"><div style="display:flex;gap:6px;flex-wrap:wrap"><span class="pill">プリント（19）</span><span class="pill eng">全10問</span></div><h3>就活筆記試験対策｜言語・読解と論理（19） 練習プリント</h3><div class="card-btns"><a class="pdf" href="../pdf/shukatsu-b-19.pdf" download>PDFダウンロード</a><a class="pdf sub" href="../pdf/shukatsu-b-19-kaitou.pdf" download>答えPDFをダウンロード</a></div><details class="static-qa"><summary>問題と答えを見る</summary><div class="static-qa-body"><h4>問題</h4><ol class="q-list"><li>正しい順序を選べ。　A 事業後、増水は弱まり水鳥も戻り、湿地回復は防災と生態系に役立つと示された。　B 湿地は雨水を蓄えて増水を和らげるが、開発地域では面積が大きく減った。　C そこで市は使われなくなった田を湿地に戻し、川との水路もつなぎ直した。　D 面積が減ると雨水の受け皿が失われ、大雨で下流の住宅地へ水が流れ込みやすくなった。　ア B→C→D→A　イ D→B→C→A　ウ B→D→C→A　エ B→D→A→C</li><li>正しい順序を選べ。　A このため当館では説明文を短い文に分け、中学生に読んでもらい分かりにくい箇所を聞いた。　B 書き換え後、説明文の前で足を止める来館者が増え、疑問に先回りする大切さが分かった。　C 展示の楽しさは説明文の分かりやすさに左右され、専門用語が多い文は読む意欲を失わせる。　D 聞き取りでは「なぜ大切なのか」がない点が指摘され、各展示に暮らしとのつながりを加えた。　ア A→C→D→B　イ C→A→D→B　ウ C→D→A→B　エ D→C→A→B</li><li>正しい順序を選べ。　A 窓口の紹介で六つの店が開業し、共同チラシを作る動きも生まれた。　B 対策として、まず所有者と出店希望者を結ぶ相談窓口が設けられ、条件を早く共有できた。　C 人の流れが戻ると既存の店も営業時間を延ばし、街全体の循環が立て直され始めた。　D 空き店舗が増えると買い物客が減り、残った店の売り上げも落ちる悪循環が生まれる。　ア D→A→B→C　イ B→D→A→C　ウ D→B→C→A　エ D→B→A→C</li><li>正しい順序を選べ。　A 予報の精度は観測地点の数だけでは決まらず、数値を正しく比較できなければ変化を見誤る。　B そのため観測機関は機器の交換や移設の日時と理由を台帳に残し、長期変化を調べる際に照合する。　C たとえば気温計が日陰から日なたへ移れば、実際の気温が同じでも数値は上がる。　D 精密な機器と並んで観測条件をそろえる管理が、予報と研究の信頼性を支えている。　ア A→C→B→D　イ A→B→C→D　ウ C→A→B→D　エ A→C→D→B</li><li>正しい順序を選べ。　A 蔵の温湿度が安定すれば微生物の働きも一定に保たれ、急な変化は発酵にむらを生じさせる。　B 味噌の味は原料だけでなく微生物で決まり、蔵ごとに住み着く菌の組み合わせが異なる。　C 近年は温度を機械で管理する蔵も増えたが、蔵ごとの菌を生かす考え方は変わっていない。　D そこで蔵元は仕込みの時期を季節に合わせ、風の通りを調整して環境を保ってきた。　ア B→D→A→C　イ A→B→D→C　ウ B→A→D→C　エ B→A→C→D</li><li>正しい順序を選べ。　A 実際、ある部署では招集時に「決めること」を一行で書き、報告は文書で共有する決まりを作った。　B その結果、会議時間は減り決定のやり直しも減り、集まる理由を研ぎ澄ます大切さが分かった。　C むしろ問題は会議の多さではなく目的の曖昧さであり、決める事項が明確なら短時間でも議論は深まる。　D 在宅勤務では会議を減らすこと自体が目的になりがちだが、連絡不足の手戻りは仕事を遅らせる。　ア D→A→C→B　イ D→C→B→A　ウ C→D→A→B　エ D→C→A→B</li><li>正しい順序を選べ。　A 台帳が整えば補修の優先順位を根拠を持って決められ、造る技術と記録の両輪が橋を長持ちさせる。　B ところが記録が紙のまま散在していると過去と比較できないため、橋ごとに写真と測定値を集約し始めた。　C 橋の寿命は建設時の強さだけでは決まらず、雨水や凍結防止剤が内部の鉄筋を傷める。　D 点検では表面だけでなく内部の空洞も調べ、小さな異常で見つければ補修費を抑えられる。　ア C→B→D→A　イ C→D→B→A　ウ D→C→B→A　エ C→D→A→B</li><li>正しい順序を選べ。　A さらに購入の時期や頻度まで聞けば、漠然とした好意と来月買う好意の違いも分かる。　B 「買いたいか」とだけ尋ねると、費用の負担がないため意欲が実際より高く出やすい。　C 調査の価値は答えの数ではなく現実の選択に近い場面を作れるかで決まる。　D この偏りを減らすには価格を示し、既存の商品とのどちらを選ぶかを問う必要がある。　ア B→D→A→C　イ B→A→D→C　ウ D→B→A→C　エ B→D→C→A</li><li>正しい順序を選べ。　A この判断を支えるのが原文全体の調子であり、一文の正確さだけでなく印象の流れも保つ必要がある。　B たとえば祝いの慣用句をそのまま訳すと場面とのつながりが見えず、役割の近い言い回しに置き換える。　C 翻訳とは言葉の対応表ではなく、意味と印象を別の言語で再構成する仕事である。　D ただし置き換えが過ぎると原文の時代や土地の空気が失われ、寄せ具合は作品ごとに分かれる。　E 翻訳では言葉の置き換えだけでは伝わらず、文化的背景を前提とする表現は直訳で誤解を招く。　ア E→D→B→A→C　イ B→E→D→A→C　ウ E→B→D→C→A　エ E→B→D→A→C</li><li>正しい順序を選べ。　A この状態を改善するのが間伐であり、一部を切ることで残った木に光と栄養が行き渡る。　B そこで地域では製材所と工務店が連携し、地元材を住宅に使う取り組みが始まった。　C 木を使うことが山を守る循環が生まれれば間伐は続けられ、保全は使い続けることでもある。　D 植林地の木が込み合うと日光が地面に届かず、下草が育たず土が流れやすくなる。　E しかし切り出した木の使い道がなければ間伐の費用は山主の負担になり、作業は続かない。　ア D→E→A→B→C　イ D→A→B→E→C　ウ D→A→E→B→C　エ A→D→E→B→C</li></ol><h4 class="static-ans">答えと解説</h4><ol class="q-list"><li>ウ（B→D→C→A）<br><span style="color:var(--muted);font-size:13px">湿地の働きと面積の減少（B）から、その影響（D）、「そこで」始めた回復事業（C）、事業後の結果とまとめ（A）へ進む。対策の前に影響が置かれる点が鍵である。</span></li><li>イ（C→A→D→B）<br><span style="color:var(--muted);font-size:13px">説明文の分かりやすさという問題提起（C）の後、「このため」書き換えと聞き取りを行い（A）、聞き取りの指摘を受けて一文を加え（D）、結果と要点（B）で結ぶ。</span></li><li>エ（D→B→A→C）<br><span style="color:var(--muted);font-size:13px">悪循環という課題（D）に対し「対策として」相談窓口を設け（B）、その紹介で店が開業し（A）、街全体の循環が戻るまとめ（C）につながる。</span></li><li>ア（A→C→B→D）<br><span style="color:var(--muted);font-size:13px">精度は地点数だけでは決まらないという主張（A）を、設置場所の例（C）で具体化し、「そのため」の台帳管理（B）、管理の大切さの結論（D）へ進む。</span></li><li>ウ（B→A→D→C）<br><span style="color:var(--muted);font-size:13px">味を決める微生物という前提（B）、温度・湿度の影響（A）、「そこで」の蔵元の工夫（D）、機械管理の時代でも変わらない考え方（C）の順である。</span></li><li>エ（D→C→A→B）<br><span style="color:var(--muted);font-size:13px">回数削減が目的化する危うさ（D）から、問題の本質は目的の曖昧さだと捉え直し（C）、「実際」の部署の工夫（A）、「その結果」の結論（B）へ進む。</span></li><li>イ（C→D→B→A）<br><span style="color:var(--muted);font-size:13px">点検の必要性（C）、点検方法（D）、「ところが」記録が散在する問題と台帳集約（B）、台帳が整った先のまとめ（A）の順である。「ところが」はDの後に来る。</span></li><li>ア（B→D→A→C）<br><span style="color:var(--muted);font-size:13px">意欲が高く出る偏り（B）を示し、「この偏りを減らすには」と価格と選択を問う工夫（D）、「さらに」時期や頻度（A）、設問設計の結論（C）へ進む。</span></li><li>エ（E→B→D→A→C）<br><span style="color:var(--muted);font-size:13px">直訳の限界（E）を慣用句の例（B）で示し、「ただし」置き換え過ぎへの留保（D）、判断を支える調子の把握（A）、翻訳の定義の結論（C）で結ぶ。</span></li><li>ウ（D→A→E→B→C）<br><span style="color:var(--muted);font-size:13px">込み合った植林地の問題（D）、改善策の間伐（A）、「しかし」費用負担の課題（E）、「そこで」の地元材活用（B）、循環のまとめ（C）の順である。</span></li></ol></div></details></article>
 <article class="card" id="print-shukatsu-b-20"><div style="display:flex;gap:6px;flex-wrap:wrap"><span class="pill">プリント（20）</span><span class="pill eng">全10問</span></div><h3>就活筆記試験対策｜言語・読解と論理（20） 練習プリント</h3><div class="card-btns"><a class="pdf" href="../pdf/shukatsu-b-20.pdf" download>PDFダウンロード</a><a class="pdf sub" href="../pdf/shukatsu-b-20-kaitou.pdf" download>答えPDFをダウンロード</a></div><details class="static-qa"><summary>問題と答えを見る</summary><div class="static-qa-body"><h4>問題</h4><ol class="q-list"><li>次の文章を読んで、後の問いに答えよ。<br>独創性は、他者の影響を一切受けないことだと考えられがちである。しかし、優れた仕事の多くは、先人の型や手本を深く学ぶことから始まる。型をなぞる過程で、なぜその形が選ばれたのか、どこに工夫の余地があるのかが見えてくる。問題は模倣そのものではなく、理由を考えずに表面だけを写し、手本と違うことを恐れて止まってしまうことにある。型を理解したうえで、あえて外れたり組み替えたりするとき、模倣は独創への足場になる。<br>問1 本文1の要旨として最も適切なものはどれか。<br>ア 独創性とは、他者の影響を一切受けないことである。　イ 型を理解して模倣することは、独創への足場になりうる。　ウ 手本を学ぶと、工夫の余地は見えなくなる。　エ 表面だけを写すことが、優れた仕事の始まりである。</li><li>本文1について、筆者の主張に最も近いものはどれか。<br>ア 手本とは違うことを恐れず、型の理由を考えて組み替えるべきである。　イ 先人の型は、理由を考えずにそのまま守るべきである。　ウ 独創を目指すなら、手本を学ぶ段階を省くべきである。　エ 模倣は独創の妨げになるため、避けるべきである。</li><li>本文1で筆者が問題だと述べていることはどれか。<br>ア 先人の型や手本を深く学ぶこと。　イ 型が選ばれた理由を考えること。　ウ 理由を考えず表面だけを写し、手本と違うことを恐れて止まること。　エ 型を理解したうえで組み替えること。</li><li>本文1の内容に合うものはどれか。<br>ア 独創性は、他者の影響のなさで測れる。　イ 型をなぞると、工夫の余地は決して見えない。　ウ 模倣そのものが、常に独創を妨げる。　エ 優れた仕事は、手本を学ぶことから始まることが多い。</li><li>本文1の題名として最も適切なものはどれか。<br>ア 手本を捨てる勇気　イ 型を守ることの大切さ　ウ 影響を受けない独創性　エ 模倣は独創への足場になる</li><li>次の文章を読んで、後の問いに答えよ。<br>写真や文書を大量に保存できるようになったが、記録を残すことと過去を覚えていることは同じではない。作られた背景や残された理由という文脈を失えば、資料の意味を取り違えやすい。量が多すぎれば、重要な記録が埋もれてしまう。かといって選別にも、その時点では価値が分からないものを捨てる危険がある。大切なのは、文脈を添えて残し、時を置いて読み直すことである。記録は保管だけでは記憶にならず、現在の問いを持って解釈し直されて初めて、過去と現在をつなぐ。<br>問6 本文2の要旨として最も適切なものはどれか。<br>ア 記録は多ければ多いほど、過去を正確に覚えたことになる。　イ 記録は文脈を保ち読み直されて初めて、記憶としての役割を果たす。　ウ 保存技術の発達で、意味の取り違えはなくなった。　エ 記録を減らせば、重要なものだけが自然に残る。</li><li>本文2について、筆者の主張に最も近いものはどれか。<br>ア 価値が分からない記録は、早めにすべて捨てるべきである。　イ 記録の背景は、解釈の妨げになるため残すべきではない。　ウ 文脈を添えて残し、時間を置いて見直す営みを続けるべきである。　エ 過去を覚えるため、現在の問いを持ち込むべきではない。</li><li>本文2で筆者が問題視していることはどれか。<br>ア 保存技術が発達したこと自体。　イ 文脈を失ったり量に埋もれたりした記録は、そのままでは意味を持ちにくいこと。　ウ 記録を現在の視点で読み直すこと。　エ 選別に価値判断が入ること自体。</li><li>本文2の内容に合うものはどれか。<br>ア 選別には危険があるため、記録は一切減らしてはならない。　イ 背景がなくても、資料は後から正確に理解できる。　ウ 量が多すぎると、重要な記録が埋もれることがある。　エ 保管だけで、記録は過去と現在をつなぐ。</li><li>本文2の筆者の考えに沿った対応として最も適切なものはどれか。<br>ア 資料に作成の経緯を添え、数年後に見直して整理し直す。　イ 量を優先し、背景の説明は付けない。　ウ 今価値が分からない資料はすべて削除する。　エ 一度保存した資料は二度と開かない。</li></ol><h4 class="static-ans">答えと解説</h4><ol class="q-list"><li>イ（型を理解して模倣することは、独創への足場になりうる）<br><span style="color:var(--muted);font-size:13px">型を理解したうえで外れたり組み替えたりするとき、模倣は独創への足場になるというのが本文の中心である。</span></li><li>ア（手本とは違うことを恐れず、型の理由を考えて組み替えるべきである）<br><span style="color:var(--muted);font-size:13px">筆者は型の理由を考え、手本と違うことを恐れて止まらないことを求めている。</span></li><li>ウ（理由を考えず表面だけを写し、手本と違うことを恐れて止まること）<br><span style="color:var(--muted);font-size:13px">問題は模倣そのものではなく、理由を考えず表面だけを写して止まることだと明記されている。</span></li><li>エ（優れた仕事は、手本を学ぶことから始まることが多い）<br><span style="color:var(--muted);font-size:13px">「優れた仕事の多くは、先人の型や手本を深く学ぶことから始まる」と本文にある。</span></li><li>エ（模倣は独創への足場になる）<br><span style="color:var(--muted);font-size:13px">本文全体は模倣を独創への足場として捉え直す内容であり、エが題名として適切である。</span></li><li>イ（記録は文脈を保ち読み直されて初めて、記憶としての役割を果たす）<br><span style="color:var(--muted);font-size:13px">記録は保管だけでは記憶にならず、文脈を保ち読み直され解釈されて役割を果たす、というのが要旨である。</span></li><li>ウ（文脈を添えて残し、時間を置いて見直す営みを続けるべきである）<br><span style="color:var(--muted);font-size:13px">文脈を添えて残し、時を置いて読み直すことが大切だと筆者は述べている。</span></li><li>イ（文脈を失ったり量に埋もれたりした記録は、そのままでは意味を持ちにくいこと）<br><span style="color:var(--muted);font-size:13px">文脈の喪失による取り違えと、量の多さによる埋没の二点が問題として挙げられている。</span></li><li>ウ（量が多すぎると、重要な記録が埋もれることがある）<br><span style="color:var(--muted);font-size:13px">本文に「量が多すぎれば、重要な記録が埋もれてしまう」とある。アは一切減らすなとは述べていない。</span></li><li>ア（資料に作成の経緯を添え、数年後に見直して整理し直す）<br><span style="color:var(--muted);font-size:13px">経緯という文脈を添えて残し、時を置いて見直す対応が筆者の主張に沿っている。</span></li></ol></div></details></article>
 </div></details></section>
+<div class="quiz-report" id="quizReport">
+<button type="button" class="quiz-report-toggle" id="quizReportToggle" aria-expanded="false" aria-controls="quizReportPanel">問題の不備を報告する</button>
+<div class="quiz-report-panel" id="quizReportPanel" hidden>
+<h3>問題の不備を報告する</h3>
+<p class="note" style="margin:0">問題文・答え・解説の間違いなどに気づいたら教えてください。分野名・プリント名は自動で入ります。送り先は GitHub Issues です（GitHubアカウントが必要です）。</p>
+<div class="qr-field"><label for="qrPrint">報告するプリント</label><select class="qr-select" id="qrPrint"></select></div>
+<div class="qr-field"><label for="qrDetail">どこがおかしいか（分かる範囲でOK）</label><textarea class="qr-textarea" id="qrDetail" placeholder="例：答えが選択肢の中にない／問題文の数字が間違っている気がする"></textarea></div>
+<div class="qr-field"><label>報告文（自動で作られます）</label><div class="qr-report-text" id="qrText"></div></div>
+<div class="qr-btns">
+<button type="button" class="qr-copy" id="qrCopy">報告文をコピー</button>
+<a class="qr-github" id="qrGithub" href="#" target="_blank" rel="noopener">GitHub Issuesで報告する</a>
+</div>
+<p class="qr-done" id="qrDone" aria-live="polite"></p>
+</div>
+</div>
 <div class="hero-random"><div class="hr-text"><b>ランダム問題で力試し</b><p>就活筆記試験対策の600問から10問をランダム出題します。</p></div><a href="../random.html?cert=shukatsu">ランダム問題を開く →</a></div>
+<nav class="pager" aria-label="前後の分野"><a href="shukatsu-a.html">← 前の分野<br>言語・語彙</a><a href="shukatsu-c.html">次の分野 →<br>非言語・計算</a></nav>
 <p class="note" style="margin-top:14px"><a href="../bunya.html?cert=shukatsu">分野一覧（就活筆記試験対策）に戻る</a>　／　<a href="../">資格・就職対策トップ</a></p>
 <!-- 忍者AdMax（就活筆記試験対策・言語・読解と論理・下部） -->
 <div class="admax-slot" data-admax="shikaku-bottom" role="complementary" aria-label="広告（忍者AdMax）">
@@ -1175,7 +1194,7 @@ body{padding-bottom:calc(72px + env(safe-area-inset-bottom))}
 </div>
 </main>
 
-<footer><div class="wrap">トクナビ｜資格・就職対策無料プリント — 資格試験と就活筆記試験のための無料学習プリントです。お金の資格対策プリント3級・IT基礎対策プリント・就活筆記試験対策公開中です。プリントはご家庭・職場でそのまま使えます。<br><a href="../../junior/">中学生プリント</a> ｜ <a href="../../elementary/">小学生プリント</a> ｜ <a href="../bunya.html">分野一覧</a> ｜ <a href="#top">トップへ戻る</a> ｜ <a href="../#howto">使い方</a><br><a href="../../assets/faq.html">よくある質問</a> ｜ <a href="../../assets/print-guide.html">スマホからの印刷方法</a> ｜ <a href="../../assets/contact.html">お問い合わせ</a> ｜ <a href="../../assets/sitemap.html">サイトマップ</a></div></footer>
+<footer><div class="wrap">トクナビ｜資格・就職対策無料プリント — 資格試験と就活筆記試験のための無料学習プリントです。お金の資格対策プリント3級・お金の資格対策プリント2級・会計対策プリント3級・IT基礎対策プリント・就活筆記試験対策公開中です。プリントはご家庭・職場でそのまま使えます。<br><a href="../../junior/">中学生プリント</a> ｜ <a href="../../elementary/">小学生プリント</a> ｜ <a href="../bunya.html">分野一覧</a> ｜ <a href="#top">トップへ戻る</a> ｜ <a href="../#howto">使い方</a><br><a href="../../assets/faq.html">よくある質問</a> ｜ <a href="../../assets/print-guide.html">スマホからの印刷方法</a> ｜ <a href="../../assets/contact.html">お問い合わせ</a> ｜ <a href="../../assets/sitemap.html">サイトマップ</a></div></footer>
 <div class="mobile-search-backdrop" id="mobileSearchBackdrop"></div>
 <div class="mobile-search-bar" id="mobileSearchBar" role="search" aria-label="プリント検索">
   <div class="msb-row">
@@ -1296,6 +1315,84 @@ body{padding-bottom:calc(72px + env(safe-area-inset-bottom))}
 </script>
 <script>
 (function(){
+})();
+</script>
+<script>
+/* ===== このページのPDFプレビュー（上部のスイッチ1つで一括表示・非表示。中学部単元ページと同じ形） ===== */
+var previewMasterOn=false;
+function addCardPreview(card,pdfUrl){
+var panel=document.createElement('div'); panel.className='pdf-preview'; panel.hidden=!previewMasterOn;
+var frame=document.createElement('iframe'); frame.title='PDFプレビュー'; frame.loading='lazy'; frame.setAttribute('data-pdf-src',pdfUrl);
+if(previewMasterOn)frame.setAttribute('src',pdfUrl);
+panel.appendChild(frame);
+card.appendChild(panel);
+}
+function setPreviewMaster(on){
+previewMasterOn=on;
+document.body.classList.toggle('pp-off',!on);
+document.querySelectorAll('.pp-master-switch').forEach(function(sw){
+sw.setAttribute('aria-checked',on?'true':'false');
+var wrap=sw.closest('.pp-master'); var st=wrap?wrap.querySelector('.pp-master-state'):null;
+if(st)st.textContent=on?'オン':'オフ';
+});
+document.querySelectorAll('.card .pdf-preview').forEach(function(panel){
+panel.hidden=!on;
+if(on){
+var frame=panel.querySelector('iframe');
+if(frame&&!frame.getAttribute('src')){var u=frame.getAttribute('data-pdf-src'); if(u)frame.setAttribute('src',u);}
+}
+});
+}
+document.querySelectorAll('.pp-master-switch').forEach(function(sw){
+sw.onclick=function(){setPreviewMaster(sw.getAttribute('aria-checked')!=='true');};
+});
+document.querySelectorAll('.card').forEach(function(card){
+var a=card.querySelector('.card-btns a[href$=".pdf"]');
+if(a)addCardPreview(card,a.getAttribute('href'));
+});
+setPreviewMaster(false);
+
+/* ===== 問題の不備を報告する（中学部クイズ画面の報告パネルと同じ形。分野ページ用） ===== */
+(function(){
+var toggle=document.getElementById('quizReportToggle');
+var panel=document.getElementById('quizReportPanel');
+var sel=document.getElementById('qrPrint');
+var detail=document.getElementById('qrDetail');
+var text=document.getElementById('qrText');
+var copy=document.getElementById('qrCopy');
+var gh=document.getElementById('qrGithub');
+var done=document.getElementById('qrDone');
+if(!toggle||!panel||!sel||!detail||!text||!copy||!gh) return;
+var h1=document.querySelector('h1');
+var pageName=h1?h1.textContent.trim():document.title;
+document.querySelectorAll('.card[id^="print-"] h3').forEach(function(h){
+var o=document.createElement('option');
+o.value=h.textContent.trim(); o.textContent=h.textContent.trim();
+sel.appendChild(o);
+});
+function reportText(){
+return '【問題の不備報告】\n分野ページ：'+pageName+'\nプリント：'+sel.value+'\nURL：'+location.href.split('#')[0]+'\n内容：'+(detail.value.trim()||'（未入力）');
+}
+function sync(){
+var t=reportText();
+text.textContent=t;
+gh.href='https://github.com/takuhisa536-wq/print-site/issues/new?title='+encodeURIComponent('問題の不備報告：'+sel.value)+'&body='+encodeURIComponent(t);
+}
+toggle.addEventListener('click',function(){
+var open=panel.hidden;
+panel.hidden=!open;
+toggle.setAttribute('aria-expanded',open?'true':'false');
+if(open)sync();
+});
+sel.addEventListener('change',sync);
+detail.addEventListener('input',sync);
+copy.addEventListener('click',function(){
+var t=reportText();
+function ok(){ if(done)done.textContent='報告文をコピーしました。'; }
+if(navigator.clipboard&&navigator.clipboard.writeText){ navigator.clipboard.writeText(t).then(ok,function(){ if(done)done.textContent='コピーできませんでした。報告文を選んでコピーしてください。'; }); }
+else{ if(done)done.textContent='コピーできませんでした。報告文を選んでコピーしてください。'; }
+});
+sync();
 })();
 </script>
 </body>

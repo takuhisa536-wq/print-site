@@ -88,6 +88,10 @@ h1,h2,h3{font-family:"Hiragino Kaku Gothic ProN","Hiragino Sans","Yu Gothic UI",
 .unit-grid2 .up-side{flex-direction:row;align-items:center;gap:7px}
 .unit-grid2 .up-text{font-size:13px;line-height:1.65;overflow-wrap:break-word}
 @media(max-width:380px){.unit-grid2 .unit-part:nth-child(odd){padding-right:9px}.unit-grid2 .unit-part:nth-child(even){padding-left:9px}.unit-grid2 .up-text{font-size:12.5px}}
+/* ===== 教材サムネイル連動（2026-12-20、資格部）：分野一覧の行左に代表プリント（1）の1ページ目を小さく出す ===== */
+.ulist a{justify-content:flex-start}
+.u-thumb{width:64px;height:90px;object-fit:cover;object-position:top;border:1px solid var(--line);border-radius:6px;flex:0 0 auto;background:#fff}
+.u-name{flex:1 1 auto;min-width:0}
 /* ===== 単元カードの高さそろえ：説明文の長さが違ってもカードの高さをそろえ、「単元ページを開く」を常にカード最下部にそろえる ===== */
 .cards.top-cat-cards .card h3{min-height:2.6em}.cards.top-cat-cards .card>p{flex:1 1 auto}
 .unit-dir-card .unit-grid2 .up-text{min-height:4.95em}.unit-dir-card{height:100%}
@@ -1115,11 +1119,9 @@ body{padding-bottom:calc(72px + env(safe-area-inset-bottom))}
 <a href="../elementary/">小学生プリント</a>
 </div>
 <div class="menu-group"><h3>資格・就職対策べつ</h3>
-<a href="bunya.html?cert=fp3">お金の資格対策プリント3級</a>
-<a href="bunya.html?cert=fp2">お金の資格対策プリント2級</a>
-<a href="bunya.html?cert=boki3">会計対策プリント3級</a>
-<a href="bunya.html?cert=itpass">IT基礎対策プリント</a>
-<a href="bunya.html?cert=shukatsu">就活筆記試験対策</a>
+<a href="./#fp3">お金の資格対策プリント3級</a>
+<a href="./#itpassport">IT基礎対策プリント</a>
+<a href="./#shukatsu">就活筆記試験対策</a>
 <a href="./#boki3">会計対策プリント3級</a>
 <a href="./#fp2">お金の資格対策プリント2級</a>
 <a href="./#takken">宅建</a>
@@ -1157,56 +1159,56 @@ body{padding-bottom:calc(72px + env(safe-area-inset-bottom))}
 <section class="ugroup" data-cert="fp3">
 <h2>お金の資格対策プリント3級<span class="ucount">6分野</span></h2>
 <ul class="ulist">
-<li><a href="bunya/fp3-a.html"><span class="u-name">お金の資格対策プリント3級｜ライフプランニングと資金計画</span><span class="u-arrow" aria-hidden="true">→</span></a></li>
-<li><a href="bunya/fp3-b.html"><span class="u-name">お金の資格対策プリント3級｜リスク管理</span><span class="u-arrow" aria-hidden="true">→</span></a></li>
-<li><a href="bunya/fp3-c.html"><span class="u-name">お金の資格対策プリント3級｜金融資産運用</span><span class="u-arrow" aria-hidden="true">→</span></a></li>
-<li><a href="bunya/fp3-d.html"><span class="u-name">お金の資格対策プリント3級｜タックスプランニング</span><span class="u-arrow" aria-hidden="true">→</span></a></li>
-<li><a href="bunya/fp3-e.html"><span class="u-name">お金の資格対策プリント3級｜不動産</span><span class="u-arrow" aria-hidden="true">→</span></a></li>
-<li><a href="bunya/fp3-f.html"><span class="u-name">お金の資格対策プリント3級｜相続・事業承継</span><span class="u-arrow" aria-hidden="true">→</span></a></li>
+<li><a href="bunya/fp3-a.html"><img class="u-thumb" src="../assets/thumbs-shikaku/fp3-a.webp" alt="" loading="lazy" decoding="async" width="240" height="340"><span class="u-name">お金の資格対策プリント3級｜ライフプランニングと資金計画</span><span class="u-arrow" aria-hidden="true">→</span></a></li>
+<li><a href="bunya/fp3-b.html"><img class="u-thumb" src="../assets/thumbs-shikaku/fp3-b.webp" alt="" loading="lazy" decoding="async" width="240" height="340"><span class="u-name">お金の資格対策プリント3級｜リスク管理</span><span class="u-arrow" aria-hidden="true">→</span></a></li>
+<li><a href="bunya/fp3-c.html"><img class="u-thumb" src="../assets/thumbs-shikaku/fp3-c.webp" alt="" loading="lazy" decoding="async" width="240" height="340"><span class="u-name">お金の資格対策プリント3級｜金融資産運用</span><span class="u-arrow" aria-hidden="true">→</span></a></li>
+<li><a href="bunya/fp3-d.html"><img class="u-thumb" src="../assets/thumbs-shikaku/fp3-d.webp" alt="" loading="lazy" decoding="async" width="240" height="340"><span class="u-name">お金の資格対策プリント3級｜タックスプランニング</span><span class="u-arrow" aria-hidden="true">→</span></a></li>
+<li><a href="bunya/fp3-e.html"><img class="u-thumb" src="../assets/thumbs-shikaku/fp3-e.webp" alt="" loading="lazy" decoding="async" width="240" height="340"><span class="u-name">お金の資格対策プリント3級｜不動産</span><span class="u-arrow" aria-hidden="true">→</span></a></li>
+<li><a href="bunya/fp3-f.html"><img class="u-thumb" src="../assets/thumbs-shikaku/fp3-f.webp" alt="" loading="lazy" decoding="async" width="240" height="340"><span class="u-name">お金の資格対策プリント3級｜相続・事業承継</span><span class="u-arrow" aria-hidden="true">→</span></a></li>
 </ul>
 </section>
 <section class="ugroup" data-cert="fp2">
 <h2>お金の資格対策プリント2級<span class="ucount">6分野</span></h2>
 <ul class="ulist">
-<li><a href="bunya/fp2-a.html"><span class="u-name">お金の資格対策プリント2級｜ライフプランニングと資金計画</span><span class="u-arrow" aria-hidden="true">→</span></a></li>
-<li><a href="bunya/fp2-b.html"><span class="u-name">お金の資格対策プリント2級｜リスク管理</span><span class="u-arrow" aria-hidden="true">→</span></a></li>
-<li><a href="bunya/fp2-c.html"><span class="u-name">お金の資格対策プリント2級｜金融資産運用</span><span class="u-arrow" aria-hidden="true">→</span></a></li>
-<li><a href="bunya/fp2-d.html"><span class="u-name">お金の資格対策プリント2級｜タックスプランニング</span><span class="u-arrow" aria-hidden="true">→</span></a></li>
-<li><a href="bunya/fp2-e.html"><span class="u-name">お金の資格対策プリント2級｜不動産</span><span class="u-arrow" aria-hidden="true">→</span></a></li>
-<li><a href="bunya/fp2-f.html"><span class="u-name">お金の資格対策プリント2級｜相続・事業承継</span><span class="u-arrow" aria-hidden="true">→</span></a></li>
+<li><a href="bunya/fp2-a.html"><img class="u-thumb" src="../assets/thumbs-shikaku/fp2-a.webp" alt="" loading="lazy" decoding="async" width="240" height="340"><span class="u-name">お金の資格対策プリント2級｜ライフプランニングと資金計画</span><span class="u-arrow" aria-hidden="true">→</span></a></li>
+<li><a href="bunya/fp2-b.html"><img class="u-thumb" src="../assets/thumbs-shikaku/fp2-b.webp" alt="" loading="lazy" decoding="async" width="240" height="340"><span class="u-name">お金の資格対策プリント2級｜リスク管理</span><span class="u-arrow" aria-hidden="true">→</span></a></li>
+<li><a href="bunya/fp2-c.html"><img class="u-thumb" src="../assets/thumbs-shikaku/fp2-c.webp" alt="" loading="lazy" decoding="async" width="240" height="340"><span class="u-name">お金の資格対策プリント2級｜金融資産運用</span><span class="u-arrow" aria-hidden="true">→</span></a></li>
+<li><a href="bunya/fp2-d.html"><img class="u-thumb" src="../assets/thumbs-shikaku/fp2-d.webp" alt="" loading="lazy" decoding="async" width="240" height="340"><span class="u-name">お金の資格対策プリント2級｜タックスプランニング</span><span class="u-arrow" aria-hidden="true">→</span></a></li>
+<li><a href="bunya/fp2-e.html"><img class="u-thumb" src="../assets/thumbs-shikaku/fp2-e.webp" alt="" loading="lazy" decoding="async" width="240" height="340"><span class="u-name">お金の資格対策プリント2級｜不動産</span><span class="u-arrow" aria-hidden="true">→</span></a></li>
+<li><a href="bunya/fp2-f.html"><img class="u-thumb" src="../assets/thumbs-shikaku/fp2-f.webp" alt="" loading="lazy" decoding="async" width="240" height="340"><span class="u-name">お金の資格対策プリント2級｜相続・事業承継</span><span class="u-arrow" aria-hidden="true">→</span></a></li>
 </ul>
 </section>
 <section class="ugroup" data-cert="boki3">
 <h2>会計対策プリント3級<span class="ucount">6分野</span></h2>
 <ul class="ulist">
-<li><a href="bunya/boki3-a.html"><span class="u-name">会計対策プリント3級｜簿記の基礎と仕訳</span><span class="u-arrow" aria-hidden="true">→</span></a></li>
-<li><a href="bunya/boki3-b.html"><span class="u-name">会計対策プリント3級｜現金・預金と手形</span><span class="u-arrow" aria-hidden="true">→</span></a></li>
-<li><a href="bunya/boki3-c.html"><span class="u-name">会計対策プリント3級｜商品売買と債権債務</span><span class="u-arrow" aria-hidden="true">→</span></a></li>
-<li><a href="bunya/boki3-d.html"><span class="u-name">会計対策プリント3級｜固定資産とその他の取引</span><span class="u-arrow" aria-hidden="true">→</span></a></li>
-<li><a href="bunya/boki3-e.html"><span class="u-name">会計対策プリント3級｜決算整理</span><span class="u-arrow" aria-hidden="true">→</span></a></li>
-<li><a href="bunya/boki3-f.html"><span class="u-name">会計対策プリント3級｜財務諸表と帳簿</span><span class="u-arrow" aria-hidden="true">→</span></a></li>
+<li><a href="bunya/boki3-a.html"><img class="u-thumb" src="../assets/thumbs-shikaku/boki3-a.webp" alt="" loading="lazy" decoding="async" width="240" height="340"><span class="u-name">会計対策プリント3級｜簿記の基礎と仕訳</span><span class="u-arrow" aria-hidden="true">→</span></a></li>
+<li><a href="bunya/boki3-b.html"><img class="u-thumb" src="../assets/thumbs-shikaku/boki3-b.webp" alt="" loading="lazy" decoding="async" width="240" height="340"><span class="u-name">会計対策プリント3級｜現金・預金と手形</span><span class="u-arrow" aria-hidden="true">→</span></a></li>
+<li><a href="bunya/boki3-c.html"><img class="u-thumb" src="../assets/thumbs-shikaku/boki3-c.webp" alt="" loading="lazy" decoding="async" width="240" height="340"><span class="u-name">会計対策プリント3級｜商品売買と債権債務</span><span class="u-arrow" aria-hidden="true">→</span></a></li>
+<li><a href="bunya/boki3-d.html"><img class="u-thumb" src="../assets/thumbs-shikaku/boki3-d.webp" alt="" loading="lazy" decoding="async" width="240" height="340"><span class="u-name">会計対策プリント3級｜固定資産とその他の取引</span><span class="u-arrow" aria-hidden="true">→</span></a></li>
+<li><a href="bunya/boki3-e.html"><img class="u-thumb" src="../assets/thumbs-shikaku/boki3-e.webp" alt="" loading="lazy" decoding="async" width="240" height="340"><span class="u-name">会計対策プリント3級｜決算整理</span><span class="u-arrow" aria-hidden="true">→</span></a></li>
+<li><a href="bunya/boki3-f.html"><img class="u-thumb" src="../assets/thumbs-shikaku/boki3-f.webp" alt="" loading="lazy" decoding="async" width="240" height="340"><span class="u-name">会計対策プリント3級｜財務諸表と帳簿</span><span class="u-arrow" aria-hidden="true">→</span></a></li>
 </ul>
 </section>
 <section class="ugroup" data-cert="itpass">
 <h2>IT基礎対策プリント<span class="ucount">6分野</span></h2>
 <ul class="ulist">
-<li><a href="bunya/itpass-s1.html"><span class="u-name">IT基礎対策プリント｜ストラテジ①（企業活動・法務・経営戦略）</span><span class="u-arrow" aria-hidden="true">→</span></a></li>
-<li><a href="bunya/itpass-s2.html"><span class="u-name">IT基礎対策プリント｜ストラテジ②（技術戦略・ビジネスインダストリ・システム戦略）</span><span class="u-arrow" aria-hidden="true">→</span></a></li>
-<li><a href="bunya/itpass-m1.html"><span class="u-name">IT基礎対策プリント｜マネジメント①（開発技術・プロジェクトマネジメント）</span><span class="u-arrow" aria-hidden="true">→</span></a></li>
-<li><a href="bunya/itpass-m2.html"><span class="u-name">IT基礎対策プリント｜マネジメント②（サービスマネジメント）</span><span class="u-arrow" aria-hidden="true">→</span></a></li>
-<li><a href="bunya/itpass-t1.html"><span class="u-name">IT基礎対策プリント｜テクノロジ①（基礎理論・コンピュータシステム）</span><span class="u-arrow" aria-hidden="true">→</span></a></li>
-<li><a href="bunya/itpass-t2.html"><span class="u-name">IT基礎対策プリント｜テクノロジ②（データベース・ネットワーク・セキュリティ）</span><span class="u-arrow" aria-hidden="true">→</span></a></li>
+<li><a href="bunya/itpass-s1.html"><img class="u-thumb" src="../assets/thumbs-shikaku/itpass-s1.webp" alt="" loading="lazy" decoding="async" width="240" height="340"><span class="u-name">IT基礎対策プリント｜ストラテジ①（企業活動・法務・経営戦略）</span><span class="u-arrow" aria-hidden="true">→</span></a></li>
+<li><a href="bunya/itpass-s2.html"><img class="u-thumb" src="../assets/thumbs-shikaku/itpass-s2.webp" alt="" loading="lazy" decoding="async" width="240" height="340"><span class="u-name">IT基礎対策プリント｜ストラテジ②（技術戦略・ビジネスインダストリ・システム戦略）</span><span class="u-arrow" aria-hidden="true">→</span></a></li>
+<li><a href="bunya/itpass-m1.html"><img class="u-thumb" src="../assets/thumbs-shikaku/itpass-m1.webp" alt="" loading="lazy" decoding="async" width="240" height="340"><span class="u-name">IT基礎対策プリント｜マネジメント①（開発技術・プロジェクトマネジメント）</span><span class="u-arrow" aria-hidden="true">→</span></a></li>
+<li><a href="bunya/itpass-m2.html"><img class="u-thumb" src="../assets/thumbs-shikaku/itpass-m2.webp" alt="" loading="lazy" decoding="async" width="240" height="340"><span class="u-name">IT基礎対策プリント｜マネジメント②（サービスマネジメント）</span><span class="u-arrow" aria-hidden="true">→</span></a></li>
+<li><a href="bunya/itpass-t1.html"><img class="u-thumb" src="../assets/thumbs-shikaku/itpass-t1.webp" alt="" loading="lazy" decoding="async" width="240" height="340"><span class="u-name">IT基礎対策プリント｜テクノロジ①（基礎理論・コンピュータシステム）</span><span class="u-arrow" aria-hidden="true">→</span></a></li>
+<li><a href="bunya/itpass-t2.html"><img class="u-thumb" src="../assets/thumbs-shikaku/itpass-t2.webp" alt="" loading="lazy" decoding="async" width="240" height="340"><span class="u-name">IT基礎対策プリント｜テクノロジ②（データベース・ネットワーク・セキュリティ）</span><span class="u-arrow" aria-hidden="true">→</span></a></li>
 </ul>
 </section>
 <section class="ugroup" data-cert="shukatsu">
 <h2>就活筆記試験対策<span class="ucount">6分野</span></h2>
 <ul class="ulist">
-<li><a href="bunya/shukatsu-a.html"><span class="u-name">就活筆記試験対策｜言語・語彙</span><span class="u-arrow" aria-hidden="true">→</span></a></li>
-<li><a href="bunya/shukatsu-b.html"><span class="u-name">就活筆記試験対策｜言語・読解と論理</span><span class="u-arrow" aria-hidden="true">→</span></a></li>
-<li><a href="bunya/shukatsu-c.html"><span class="u-name">就活筆記試験対策｜非言語・計算</span><span class="u-arrow" aria-hidden="true">→</span></a></li>
-<li><a href="bunya/shukatsu-d.html"><span class="u-name">就活筆記試験対策｜非言語・推論と確率</span><span class="u-arrow" aria-hidden="true">→</span></a></li>
-<li><a href="bunya/shukatsu-e.html"><span class="u-name">就活筆記試験対策｜計数・図表</span><span class="u-arrow" aria-hidden="true">→</span></a></li>
-<li><a href="bunya/shukatsu-f.html"><span class="u-name">就活筆記試験対策｜英語・図形応用</span><span class="u-arrow" aria-hidden="true">→</span></a></li>
+<li><a href="bunya/shukatsu-a.html"><img class="u-thumb" src="../assets/thumbs-shikaku/shukatsu-a.webp" alt="" loading="lazy" decoding="async" width="240" height="340"><span class="u-name">就活筆記試験対策｜言語・語彙</span><span class="u-arrow" aria-hidden="true">→</span></a></li>
+<li><a href="bunya/shukatsu-b.html"><img class="u-thumb" src="../assets/thumbs-shikaku/shukatsu-b.webp" alt="" loading="lazy" decoding="async" width="240" height="340"><span class="u-name">就活筆記試験対策｜言語・読解と論理</span><span class="u-arrow" aria-hidden="true">→</span></a></li>
+<li><a href="bunya/shukatsu-c.html"><img class="u-thumb" src="../assets/thumbs-shikaku/shukatsu-c.webp" alt="" loading="lazy" decoding="async" width="240" height="340"><span class="u-name">就活筆記試験対策｜非言語・計算</span><span class="u-arrow" aria-hidden="true">→</span></a></li>
+<li><a href="bunya/shukatsu-d.html"><img class="u-thumb" src="../assets/thumbs-shikaku/shukatsu-d.webp" alt="" loading="lazy" decoding="async" width="240" height="340"><span class="u-name">就活筆記試験対策｜非言語・推論と確率</span><span class="u-arrow" aria-hidden="true">→</span></a></li>
+<li><a href="bunya/shukatsu-e.html"><img class="u-thumb" src="../assets/thumbs-shikaku/shukatsu-e.webp" alt="" loading="lazy" decoding="async" width="240" height="340"><span class="u-name">就活筆記試験対策｜計数・図表</span><span class="u-arrow" aria-hidden="true">→</span></a></li>
+<li><a href="bunya/shukatsu-f.html"><img class="u-thumb" src="../assets/thumbs-shikaku/shukatsu-f.webp" alt="" loading="lazy" decoding="async" width="240" height="340"><span class="u-name">就活筆記試験対策｜英語・図形応用</span><span class="u-arrow" aria-hidden="true">→</span></a></li>
 </ul>
 </section>
 </div>
@@ -1243,7 +1245,7 @@ body{padding-bottom:calc(72px + env(safe-area-inset-bottom))}
   var title = document.getElementById("pageTitle");
   var note = document.getElementById("countNote");
   var empty = document.getElementById("emptyNote");
-  var NAMES = {fp3: "お金の資格対策プリント3級", itpass: "IT基礎対策プリント", shukatsu: "就活筆記試験対策"};
+  var NAMES = {fp3: "お金の資格対策プリント3級", fp2: "お金の資格対策プリント2級", boki3: "会計対策プリント3級", itpass: "IT基礎対策プリント", shukatsu: "就活筆記試験対策"};
   function apply(){
     var shown = 0;
     groups.forEach(function(g){
@@ -1267,7 +1269,7 @@ body{padding-bottom:calc(72px + env(safe-area-inset-bottom))}
   });
   try{
     var c = new URLSearchParams(location.search).get("cert");
-    if(c === "fp3" || c === "itpass" || c === "shukatsu") cert = c;
+    if(c === "fp3" || c === "fp2" || c === "boki3" || c === "itpass" || c === "shukatsu") cert = c;
   }catch(e){}
   apply();
 })();

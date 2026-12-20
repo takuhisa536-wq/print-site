@@ -919,7 +919,7 @@ body{overflow-x:clip}
 .gnav-card{padding:24px 22px;box-shadow:0 2px 0 rgba(15,59,77,.06)}
 .gnav-title{font-size:23px}
 .special-links a{background:var(--paper);padding:14px 18px}
-.hero-random{margin-top:14px;display:flex;align-items:center;justify-content:space-between;gap:14px;flex-wrap:wrap;background:#0f3b4d;border-radius:16px;padding:18px 20px;color:#fff}
+.pager{display:flex;justify-content:space-between;gap:10px;margin:20px 0}.pager a{font-weight:700;text-decoration:none}.hero-random{margin-top:14px;display:flex;align-items:center;justify-content:space-between;gap:14px;flex-wrap:wrap;background:#0f3b4d;border-radius:16px;padding:18px 20px;color:#fff}
 .hero-random .hr-text b{font-size:18px;display:block;line-height:1.4}
 .hero-random .hr-text p{margin:3px 0 0;font-size:13.5px;color:#cfe6e1}
 .hero-random a{background:#ffd23f;color:#0f3b4d;font-weight:900;text-decoration:none;border-radius:10px;padding:12px 22px;min-height:48px;display:inline-flex;align-items:center;justify-content:center;white-space:nowrap}
@@ -1090,6 +1090,8 @@ body{padding-bottom:calc(72px + env(safe-area-inset-bottom))}
 <nav class="wrap menu-grid" aria-label="サイトメニュー">
 <div class="menu-group"><h3>まなぶ</h3>
 <a href="../bunya.html?cert=fp3">お金の資格対策プリント3級</a>
+<a href="../bunya.html?cert=fp2">お金の資格対策プリント2級</a>
+<a href="../bunya.html?cert=boki3">会計対策プリント3級</a>
 <a href="../bunya.html?cert=itpass">IT基礎対策プリント</a>
 <a href="../bunya.html?cert=shukatsu">就活筆記試験対策プリント</a>
 <a href="../bunya.html">分野一覧</a>
@@ -1131,6 +1133,7 @@ body{padding-bottom:calc(72px + env(safe-area-inset-bottom))}
 <!-- admax -->
 </div>
 <section class="section" id="m2" aria-label="マネジメント②（サービスマネジメント）"><div class="section-head"><h2>マネジメント②（サービスマネジメント）</h2><p>解説プリント2枚と筆記プリント20枚です。初めての人は解説プリント（1）（2）からどうぞ。筆記プリントは（1）〜（4）を表示し、（5）〜（20）は折りたたんでいます。</p></div>
+<div style="display:flex;align-items:center;gap:12px;flex-wrap:wrap;margin:0 0 14px"><span class="pp-master">PDFプレビュー表示 <button type="button" class="pp-master-switch switch" role="switch" aria-checked="false" aria-label="PDFプレビューの一括オン・オフ"><span class="switch-track" aria-hidden="true"><span class="switch-knob"></span></span></button><span class="pp-master-state">オフ</span></span><span class="meta" style="flex:1 1 260px">PDFプレビューは、このスイッチ1つでこのページのカードにまとめて表示・非表示できます。</span></div>
 <div class="cards">
 <article class="card" id="print-kaisetsu-itpass-m2-1"><div style="display:flex;gap:6px;flex-wrap:wrap"><span class="pill">初めての人はここから</span><span class="pill jpn">解説プリント（1）・全3ページ</span></div><h3>IT基礎対策プリント｜マネジメント② 解説プリント（1）</h3><p>サービスマネジメント：サービスを止めずに届け続けるしくみ（初めての人はここから）</p><div class="card-btns"><a class="pdf" href="../pdf/kaisetsu-itpass-m2-1.pdf" download>PDFダウンロード</a></div></article>
 <article class="card" id="print-kaisetsu-itpass-m2-2"><div style="display:flex;gap:6px;flex-wrap:wrap"><span class="pill">初めての人はここから</span><span class="pill jpn">解説プリント（2）・全3ページ</span></div><h3>IT基礎対策プリント｜マネジメント② 解説プリント（2）</h3><p>サービスマネジメント：システム監査・内部統制・ITガバナンス（初めての人はここから）</p><div class="card-btns"><a class="pdf" href="../pdf/kaisetsu-itpass-m2-2.pdf" download>PDFダウンロード</a></div></article>
@@ -1164,7 +1167,23 @@ body{padding-bottom:calc(72px + env(safe-area-inset-bottom))}
 <article class="card" id="print-itpass-m2-19"><div style="display:flex;gap:6px;flex-wrap:wrap"><span class="pill">プリント（19）</span><span class="pill jpn">全10問</span></div><h3>IT基礎対策プリント｜マネジメント②（19） 練習プリント</h3><div class="card-btns"><a class="pdf" href="../pdf/itpass-m2-19.pdf" download>PDFダウンロード</a><a class="pdf sub" href="../pdf/itpass-m2-19-kaitou.pdf" download>答えPDFをダウンロード</a></div><details class="static-qa"><summary>問題と答えを見る</summary><div class="static-qa-body"><h4>問題</h4><ol class="q-list"><li>ECサイトが停止したため、原因究明より先に代替サーバへ切り替えてサービスを早期復旧させる活動は（　）である。</li><li>同じ障害が繰り返されるため、ログを分析して根本原因を特定し、再発防止策を立てる活動は（　）である。</li><li>プログラム修正を本番環境へ反映する前に、影響とリスクを評価し、承認を得るように管理する活動は（　）である。</li><li>サーバやソフトウェアの種類・バージョン・関係を台帳で正確に把握し、最新に保つ活動は（　）である。</li><li>承認された変更をテスト済みの手順で本番環境へ展開する活動を、（　）及び展開管理という。</li><li>システム監査で指摘を受けた部門が、改善内容・担当者・期限を定めた（　）を作成し、実施状況を報告することにした。</li><li>退職者のアカウントが残っていたため、利用者ごとに付与された（　）を定期的に棚卸しして不要なものを削除することにした。</li><li>サービスデスクで解決できない障害を、より専門的な担当者や専門チームへ引き継ぐことを（　）エスカレーションという。</li><li>インシデント対応の順序は、業務への影響度と対応の緊急度から決める（　）に基づいて判断する。</li><li>利用者からの問合せを一つの窓口で受け付ける単一窓口の仕組みを、英語の略称で（　）という。</li></ol><h4 class="static-ans">答えと解説</h4><ol class="q-list"><li>インシデント管理<br><span style="color:var(--muted);font-size:13px">インシデント管理の目的は、サービスの中断を最小限に抑え、可能な限り迅速に通常サービスを回復することである。</span></li><li>問題管理<br><span style="color:var(--muted);font-size:13px">問題管理は、障害の根本原因を明らかにし、再発防止策を立てる活動である。早期復旧を目的とするインシデント管理と区別する。</span></li><li>変更管理<br><span style="color:var(--muted);font-size:13px">変更管理は、変更の影響とリスクを評価し、承認を得たうえで計画的に実施されるよう管理する活動である。</span></li><li>構成管理<br><span style="color:var(--muted);font-size:13px">構成管理は、システムを構成する機器やソフトウェアとその関係を正確に把握し、構成情報を最新に保つ活動である。</span></li><li>リリース<br><span style="color:var(--muted);font-size:13px">リリース及び展開管理は、承認された変更を本番環境へ展開する活動である。変更の承認自体は変更管理で行う。</span></li><li>改善計画書<br><span style="color:var(--muted);font-size:13px">監査指摘への対応では、改善内容・担当者・期限を定めた改善計画書を作成し、実施状況を報告してフォローアップを受ける。</span></li><li>アクセス権<br><span style="color:var(--muted);font-size:13px">アクセス権の棚卸しでは、付与された権限を定期的に見直し、退職者など不要になった権限を削除する。</span></li><li>機能的<br><span style="color:var(--muted);font-size:13px">機能的エスカレーションは、専門知識を持つ担当者やチームへ対応を引き継ぐことである。上位の責任者へ判断を求めるのは階層的エスカレーションである。</span></li><li>優先度<br><span style="color:var(--muted);font-size:13px">優先度は、業務への影響度と対応の緊急度から決める。影響が大きく緊急なものから対応する。</span></li><li>SPOC<br><span style="color:var(--muted);font-size:13px">SPOCはSingle Point of Contactの略で、利用者との単一窓口のことである。サービスデスクがこの役割を担う。</span></li></ol></div></details></article>
 <article class="card" id="print-itpass-m2-20"><div style="display:flex;gap:6px;flex-wrap:wrap"><span class="pill">プリント（20）</span><span class="pill jpn">全10問</span></div><h3>IT基礎対策プリント｜マネジメント②（20） 練習プリント</h3><div class="card-btns"><a class="pdf" href="../pdf/itpass-m2-20.pdf" download>PDFダウンロード</a><a class="pdf sub" href="../pdf/itpass-m2-20-kaitou.pdf" download>答えPDFをダウンロード</a></div><details class="static-qa"><summary>問題と答えを見る</summary><div class="static-qa-body"><h4>問題</h4><ol class="q-list"><li>契約で可用性99.9％と未達時の対応を明記し、提供者と利用者が品質水準に合意した文書を、英語の略称で（　）という。</li><li>合意水準を守るため、社内の目標として「問合せへの初回応答は2時間以内」と定めた数値目標を、英語の略称で（　）という。</li><li>ある月に実測した可用性が99.85％だった。このようにサービス品質を測るための指標を表す用語を、英語の略称で（　）という。</li><li>MTBFが480時間、MTTRが20時間のシステムの稼働率は（　）％である。</li><li>31日間（744時間）のサービスで稼働率の目標が99.5％のとき、許容できる停止時間は（　）時間である。</li><li>問合せ250件のうち235件が目標時間内に対応できたとき、目標達成率は（　）％である。</li><li>ITサービスマネジメントのベストプラクティスをまとめたフレームワークを（　）という。</li><li>継続的改善のPDCAサイクルで、Plan、Do、Checkの次に行う改善の段階を（　）という。</li><li>UPSは、停電時にバッテリーから電力を供給する無停電（　）装置の略称である。</li><li>利用者が利用できるITサービスの一覧と内容をまとめたものを、サービス（　）という。</li></ol><h4 class="static-ans">答えと解説</h4><ol class="q-list"><li>SLA<br><span style="color:var(--muted);font-size:13px">SLAはService Level Agreementの略で、サービス内容や品質水準について提供者と利用者が合意した文書である。</span></li><li>SLO<br><span style="color:var(--muted);font-size:13px">SLOはService Level Objectiveの略で、サービス品質について達成したい数値目標である。</span></li><li>SLI<br><span style="color:var(--muted);font-size:13px">SLIはService Level Indicatorの略で、サービス品質を実際に測るための指標である。</span></li><li>96<br><span style="color:var(--muted);font-size:13px">稼働率＝MTBF÷（MTBF＋MTTR）＝480÷（480＋20）＝0.96。百分率では96％である。</span></li><li>3.72<br><span style="color:var(--muted);font-size:13px">停止できる割合は100－99.5＝0.5％である。744×0.005＝3.72時間まで停止が許容できる。</span></li><li>94<br><span style="color:var(--muted);font-size:13px">目標達成率＝235÷250＝0.94。百分率では94％である。</span></li><li>ITIL<br><span style="color:var(--muted);font-size:13px">ITILは、ITサービスマネジメントのベストプラクティスをまとめたフレームワークである。</span></li><li>Act<br><span style="color:var(--muted);font-size:13px">PDCAはPlan（計画）、Do（実行）、Check（評価）、Act（改善）の順に繰り返す継続的改善のサイクルである。</span></li><li>電源<br><span style="color:var(--muted);font-size:13px">UPSはUninterruptible Power Supplyの略で、日本語では無停電電源装置である。停電時に電力を供給し、安全な停止時間を確保する。</span></li><li>カタログ<br><span style="color:var(--muted);font-size:13px">サービスカタログは、利用できるITサービスの一覧と内容をまとめたものである。利用者はここからサービスを選ぶ。</span></li></ol></div></details></article>
 </div></details></section>
+<div class="quiz-report" id="quizReport">
+<button type="button" class="quiz-report-toggle" id="quizReportToggle" aria-expanded="false" aria-controls="quizReportPanel">問題の不備を報告する</button>
+<div class="quiz-report-panel" id="quizReportPanel" hidden>
+<h3>問題の不備を報告する</h3>
+<p class="note" style="margin:0">問題文・答え・解説の間違いなどに気づいたら教えてください。分野名・プリント名は自動で入ります。送り先は GitHub Issues です（GitHubアカウントが必要です）。</p>
+<div class="qr-field"><label for="qrPrint">報告するプリント</label><select class="qr-select" id="qrPrint"></select></div>
+<div class="qr-field"><label for="qrDetail">どこがおかしいか（分かる範囲でOK）</label><textarea class="qr-textarea" id="qrDetail" placeholder="例：答えが選択肢の中にない／問題文の数字が間違っている気がする"></textarea></div>
+<div class="qr-field"><label>報告文（自動で作られます）</label><div class="qr-report-text" id="qrText"></div></div>
+<div class="qr-btns">
+<button type="button" class="qr-copy" id="qrCopy">報告文をコピー</button>
+<a class="qr-github" id="qrGithub" href="#" target="_blank" rel="noopener">GitHub Issuesで報告する</a>
+</div>
+<p class="qr-done" id="qrDone" aria-live="polite"></p>
+</div>
+</div>
 <div class="hero-random"><div class="hr-text"><b>ランダム問題で力試し</b><p>IT基礎対策プリントの600問から10問をランダム出題します。</p></div><a href="../random.html?cert=itpass">ランダム問題を開く →</a></div>
+<nav class="pager" aria-label="前後の分野"><a href="itpass-m1.html">← 前の分野<br>マネジメント①（開発技術・プロジェクトマネジメント）</a><a href="itpass-t1.html">次の分野 →<br>テクノロジ①（基礎理論・コンピュータシステム）</a></nav>
 <p class="note" style="margin-top:14px"><a href="../bunya.html?cert=itpass">分野一覧（IT基礎対策プリント）に戻る</a>　／　<a href="../">資格・就職対策トップ</a></p>
 <!-- 忍者AdMax（IT基礎対策プリント・マネジメント②（サービスマネジメント）・下部） -->
 <div class="admax-slot" data-admax="shikaku-bottom" role="complementary" aria-label="広告（忍者AdMax）">
@@ -1175,7 +1194,7 @@ body{padding-bottom:calc(72px + env(safe-area-inset-bottom))}
 </div>
 </main>
 
-<footer><div class="wrap">トクナビ｜資格・就職対策無料プリント — 資格試験と就活筆記試験のための無料学習プリントです。お金の資格対策プリント3級・IT基礎対策プリント・就活筆記試験対策公開中です。プリントはご家庭・職場でそのまま使えます。<br><a href="../../junior/">中学生プリント</a> ｜ <a href="../../elementary/">小学生プリント</a> ｜ <a href="../bunya.html">分野一覧</a> ｜ <a href="#top">トップへ戻る</a> ｜ <a href="../#howto">使い方</a><br><a href="../../assets/faq.html">よくある質問</a> ｜ <a href="../../assets/print-guide.html">スマホからの印刷方法</a> ｜ <a href="../../assets/contact.html">お問い合わせ</a> ｜ <a href="../../assets/sitemap.html">サイトマップ</a></div></footer>
+<footer><div class="wrap">トクナビ｜資格・就職対策無料プリント — 資格試験と就活筆記試験のための無料学習プリントです。お金の資格対策プリント3級・お金の資格対策プリント2級・会計対策プリント3級・IT基礎対策プリント・就活筆記試験対策公開中です。プリントはご家庭・職場でそのまま使えます。<br><a href="../../junior/">中学生プリント</a> ｜ <a href="../../elementary/">小学生プリント</a> ｜ <a href="../bunya.html">分野一覧</a> ｜ <a href="#top">トップへ戻る</a> ｜ <a href="../#howto">使い方</a><br><a href="../../assets/faq.html">よくある質問</a> ｜ <a href="../../assets/print-guide.html">スマホからの印刷方法</a> ｜ <a href="../../assets/contact.html">お問い合わせ</a> ｜ <a href="../../assets/sitemap.html">サイトマップ</a></div></footer>
 <div class="mobile-search-backdrop" id="mobileSearchBackdrop"></div>
 <div class="mobile-search-bar" id="mobileSearchBar" role="search" aria-label="プリント検索">
   <div class="msb-row">
@@ -1296,6 +1315,84 @@ body{padding-bottom:calc(72px + env(safe-area-inset-bottom))}
 </script>
 <script>
 (function(){
+})();
+</script>
+<script>
+/* ===== このページのPDFプレビュー（上部のスイッチ1つで一括表示・非表示。中学部単元ページと同じ形） ===== */
+var previewMasterOn=false;
+function addCardPreview(card,pdfUrl){
+var panel=document.createElement('div'); panel.className='pdf-preview'; panel.hidden=!previewMasterOn;
+var frame=document.createElement('iframe'); frame.title='PDFプレビュー'; frame.loading='lazy'; frame.setAttribute('data-pdf-src',pdfUrl);
+if(previewMasterOn)frame.setAttribute('src',pdfUrl);
+panel.appendChild(frame);
+card.appendChild(panel);
+}
+function setPreviewMaster(on){
+previewMasterOn=on;
+document.body.classList.toggle('pp-off',!on);
+document.querySelectorAll('.pp-master-switch').forEach(function(sw){
+sw.setAttribute('aria-checked',on?'true':'false');
+var wrap=sw.closest('.pp-master'); var st=wrap?wrap.querySelector('.pp-master-state'):null;
+if(st)st.textContent=on?'オン':'オフ';
+});
+document.querySelectorAll('.card .pdf-preview').forEach(function(panel){
+panel.hidden=!on;
+if(on){
+var frame=panel.querySelector('iframe');
+if(frame&&!frame.getAttribute('src')){var u=frame.getAttribute('data-pdf-src'); if(u)frame.setAttribute('src',u);}
+}
+});
+}
+document.querySelectorAll('.pp-master-switch').forEach(function(sw){
+sw.onclick=function(){setPreviewMaster(sw.getAttribute('aria-checked')!=='true');};
+});
+document.querySelectorAll('.card').forEach(function(card){
+var a=card.querySelector('.card-btns a[href$=".pdf"]');
+if(a)addCardPreview(card,a.getAttribute('href'));
+});
+setPreviewMaster(false);
+
+/* ===== 問題の不備を報告する（中学部クイズ画面の報告パネルと同じ形。分野ページ用） ===== */
+(function(){
+var toggle=document.getElementById('quizReportToggle');
+var panel=document.getElementById('quizReportPanel');
+var sel=document.getElementById('qrPrint');
+var detail=document.getElementById('qrDetail');
+var text=document.getElementById('qrText');
+var copy=document.getElementById('qrCopy');
+var gh=document.getElementById('qrGithub');
+var done=document.getElementById('qrDone');
+if(!toggle||!panel||!sel||!detail||!text||!copy||!gh) return;
+var h1=document.querySelector('h1');
+var pageName=h1?h1.textContent.trim():document.title;
+document.querySelectorAll('.card[id^="print-"] h3').forEach(function(h){
+var o=document.createElement('option');
+o.value=h.textContent.trim(); o.textContent=h.textContent.trim();
+sel.appendChild(o);
+});
+function reportText(){
+return '【問題の不備報告】\n分野ページ：'+pageName+'\nプリント：'+sel.value+'\nURL：'+location.href.split('#')[0]+'\n内容：'+(detail.value.trim()||'（未入力）');
+}
+function sync(){
+var t=reportText();
+text.textContent=t;
+gh.href='https://github.com/takuhisa536-wq/print-site/issues/new?title='+encodeURIComponent('問題の不備報告：'+sel.value)+'&body='+encodeURIComponent(t);
+}
+toggle.addEventListener('click',function(){
+var open=panel.hidden;
+panel.hidden=!open;
+toggle.setAttribute('aria-expanded',open?'true':'false');
+if(open)sync();
+});
+sel.addEventListener('change',sync);
+detail.addEventListener('input',sync);
+copy.addEventListener('click',function(){
+var t=reportText();
+function ok(){ if(done)done.textContent='報告文をコピーしました。'; }
+if(navigator.clipboard&&navigator.clipboard.writeText){ navigator.clipboard.writeText(t).then(ok,function(){ if(done)done.textContent='コピーできませんでした。報告文を選んでコピーしてください。'; }); }
+else{ if(done)done.textContent='コピーできませんでした。報告文を選んでコピーしてください。'; }
+});
+sync();
 })();
 </script>
 </body>

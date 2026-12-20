@@ -238,6 +238,19 @@ rt{font-size:.5em}
 }
 body:has(#quizView:not([hidden])) .mobile-bottom-nav{display:none}
 @media print{.mobile-bottom-nav{display:none!important}}
+/* ===== クイズ問題の不備報告（2026-12-20、小学部へ連動。中学部クイズ画面と同形） ===== */
+.quiz-report{margin-top:14px;text-align:left}
+.quiz-report-toggle{background:transparent;border:none;color:var(--muted);font-size:13px;font-weight:700;text-decoration:underline;text-underline-offset:3px;padding:8px 6px;min-height:40px;cursor:pointer;font-family:inherit}
+.quiz-report-toggle:hover{color:var(--navy)}
+.quiz-report-panel{border:2px solid var(--line);border-radius:16px;background:var(--paper);padding:16px;margin-top:6px}
+.quiz-report-panel[hidden]{display:none}
+.quiz-report-panel h3{font-size:16px;color:var(--navy);margin:0 0 6px}
+.qr-field{margin-top:12px}
+.qr-field label{display:block;font-weight:900;font-size:13px;color:var(--navy);margin-bottom:6px}
+.qr-field textarea{width:100%;box-sizing:border-box;border:2px solid var(--line);border-radius:12px;padding:10px 12px;font:inherit;font-size:14px;background:#fff;color:inherit}
+.qr-actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}
+.qr-actions a{display:inline-flex;align-items:center;justify-content:center;min-height:44px;padding:10px 16px;border-radius:12px;background:var(--navy);color:#fff;font-weight:900;text-decoration:none;font-size:14px}
+@media print{.quiz-report{display:none!important}}
 </style>
 <style>
 /* スマホ最適化 2026-12-17: ヘッダー1行化＋小さく直せる範囲（PC表示は不変） */
@@ -377,6 +390,15 @@ body{padding-bottom:calc(72px + env(safe-area-inset-bottom))}
     <div class="k-timewrap" id="kTimeWrap" hidden><div class="k-timebar" id="kTimeBar"></div></div>
     <p id="quizMeta" class="k-meta"></p>
     <div id="kStage"></div>
+    <div class="quiz-report" id="quizReport">
+      <button type="button" class="quiz-report-toggle" id="quizReportToggle" aria-expanded="false" aria-controls="quizReportPanel">問題の不備を報告する</button>
+      <div class="quiz-report-panel" id="quizReportPanel" hidden>
+        <h3>問題の不備を報告する</h3>
+        <p class="note" style="margin:0">問題文・答え・解説の間違いなどに気づいたら教えてください。いま出ている問題の学年・教科・単元・問題文は自動で入ります。送り先は GitHub Issues です（GitHubアカウントが必要です）。</p>
+        <div class="qr-field"><label for="qrDetail">どこがおかしいか（分かる範囲でOK）</label><textarea id="qrDetail" rows="3" placeholder="例：答えが違う気がします"></textarea></div>
+        <div class="qr-actions"><a id="qrGithub" href="https://github.com/takuhisa536-wq/print-site/issues/new" target="_blank" rel="noopener">GitHubで報告する</a></div>
+      </div>
+    </div>
   </div>
 
   <div class="k-result" id="resultBox" hidden>
@@ -509,7 +531,7 @@ function refreshUnits() {
   var found = false;
   ELEM_UNITS.forEach(function (u) {
     if (f.grade !== "all" && String(u.grade) !== f.grade) return;
-    if (f.subject !== "all" && u.subject !== f.subject) return;
+    if (f.subject !== "all" && u.subject !== f.subject && u.subject !== {"英語対策":"英検","数学対策":"数検","漢字対策":"漢検"}[f.subject]) return; /* 単元メタの教科名（英検等）と表示名（英語対策等）の対応 */
     var op = document.createElement("option");
     op.value = u.code;
     op.textContent = (f.grade === "all" ? (u.grade === "kentei" ? "検定・" : u.grade + "年・") + u.subject + "｜"
@@ -1144,6 +1166,32 @@ if (typeof ELEM_UNITS === 'undefined' || !ELEM_UNITS.length ||
   }
   refreshCount();
 }
+</script>
+<script>
+/* 問題の不備報告（中学部クイズ画面と同形。いま出ている問題を自動で入れる） */
+(function(){
+  var toggle=document.getElementById('quizReportToggle'),panel=document.getElementById('quizReportPanel'),
+      detail=document.getElementById('qrDetail'),gh=document.getElementById('qrGithub');
+  if(!toggle||!panel||!gh)return;
+  function build(){
+    var d=(typeof game!=='undefined'&&game&&game.drawn)?game.drawn[game.idx]:null;
+    var lines=['【問題の不備報告】（小学部ランダム問題）'];
+    if(d){
+      lines.push('学年：'+(d.grade==='kentei'?'検定':d.grade+'年生')+'／教科：'+(d.subject||'')+'／単元：'+(d.unit||''));
+      lines.push('報告する問題：「'+String(d.question||'').replace(/<[^>]+>/g,'')+'」');
+    }
+    lines.push('どこがおかしいか：'+((detail&&detail.value.trim())||'（未入力）'));
+    gh.href='https://github.com/takuhisa536-wq/print-site/issues/new?title='+
+      encodeURIComponent('問題の不備報告（小学部ランダム問題）'+(d?'：'+(d.unit||''):'')+'&body='+encodeURIComponent(lines.join('\n')));
+  }
+  toggle.addEventListener('click',function(){
+    panel.hidden=!panel.hidden;
+    toggle.setAttribute('aria-expanded',panel.hidden?'false':'true');
+    if(!panel.hidden)build();
+  });
+  if(detail)detail.addEventListener('input',build);
+  gh.addEventListener('click',build);
+})();
 </script>
 </body>
 </html>

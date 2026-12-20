@@ -919,7 +919,7 @@ body{overflow-x:clip}
 .gnav-card{padding:24px 22px;box-shadow:0 2px 0 rgba(15,59,77,.06)}
 .gnav-title{font-size:23px}
 .special-links a{background:var(--paper);padding:14px 18px}
-.hero-random{margin-top:14px;display:flex;align-items:center;justify-content:space-between;gap:14px;flex-wrap:wrap;background:#0f3b4d;border-radius:16px;padding:18px 20px;color:#fff}
+.pager{display:flex;justify-content:space-between;gap:10px;margin:20px 0}.pager a{font-weight:700;text-decoration:none}.hero-random{margin-top:14px;display:flex;align-items:center;justify-content:space-between;gap:14px;flex-wrap:wrap;background:#0f3b4d;border-radius:16px;padding:18px 20px;color:#fff}
 .hero-random .hr-text b{font-size:18px;display:block;line-height:1.4}
 .hero-random .hr-text p{margin:3px 0 0;font-size:13.5px;color:#cfe6e1}
 .hero-random a{background:#ffd23f;color:#0f3b4d;font-weight:900;text-decoration:none;border-radius:10px;padding:12px 22px;min-height:48px;display:inline-flex;align-items:center;justify-content:center;white-space:nowrap}
@@ -1090,6 +1090,8 @@ body{padding-bottom:calc(72px + env(safe-area-inset-bottom))}
 <nav class="wrap menu-grid" aria-label="サイトメニュー">
 <div class="menu-group"><h3>まなぶ</h3>
 <a href="../bunya.html?cert=fp3">お金の資格対策プリント3級</a>
+<a href="../bunya.html?cert=fp2">お金の資格対策プリント2級</a>
+<a href="../bunya.html?cert=boki3">会計対策プリント3級</a>
 <a href="../bunya.html?cert=itpass">IT基礎対策プリント</a>
 <a href="../bunya.html?cert=shukatsu">就活筆記試験対策プリント</a>
 <a href="../bunya.html">分野一覧</a>
@@ -1131,6 +1133,7 @@ body{padding-bottom:calc(72px + env(safe-area-inset-bottom))}
 <!-- admax -->
 </div>
 <section class="section" id="e" aria-label="計数・図表"><div class="section-head"><h2>計数・図表</h2><p>解説プリント2枚と筆記プリント20枚です。初めての人は解説プリント（1）（2）からどうぞ。筆記プリントは（1）〜（4）を表示し、（5）〜（20）は折りたたんでいます。</p></div>
+<div style="display:flex;align-items:center;gap:12px;flex-wrap:wrap;margin:0 0 14px"><span class="pp-master">PDFプレビュー表示 <button type="button" class="pp-master-switch switch" role="switch" aria-checked="false" aria-label="PDFプレビューの一括オン・オフ"><span class="switch-track" aria-hidden="true"><span class="switch-knob"></span></span></button><span class="pp-master-state">オフ</span></span><span class="meta" style="flex:1 1 260px">PDFプレビューは、このスイッチ1つでこのページのカードにまとめて表示・非表示できます。</span></div>
 <div class="cards">
 <article class="card" id="print-kaisetsu-shukatsu-e-1"><div style="display:flex;gap:6px;flex-wrap:wrap"><span class="pill">初めての人はここから</span><span class="pill eng">解説プリント（1）・全3ページ</span></div><h3>就活筆記試験対策｜計数・図表 解説プリント（1）</h3><p>初めての人はここから：四則逆算の逆算手順と図表の拾い方</p><div class="card-btns"><a class="pdf" href="../pdf/kaisetsu-shukatsu-e-1.pdf" download>PDFダウンロード</a></div></article>
 <article class="card" id="print-kaisetsu-shukatsu-e-2"><div style="display:flex;gap:6px;flex-wrap:wrap"><span class="pill">初めての人はここから</span><span class="pill eng">解説プリント（2）・全3ページ</span></div><h3>就活筆記試験対策｜計数・図表 解説プリント（2）</h3><p>表の空欄推測の規則の見つけ方と総合練習</p><div class="card-btns"><a class="pdf" href="../pdf/kaisetsu-shukatsu-e-2.pdf" download>PDFダウンロード</a></div></article>
@@ -1164,7 +1167,23 @@ body{padding-bottom:calc(72px + env(safe-area-inset-bottom))}
 <article class="card" id="print-shukatsu-e-19"><div style="display:flex;gap:6px;flex-wrap:wrap"><span class="pill">プリント（19）</span><span class="pill eng">全10問</span></div><h3>就活筆記試験対策｜計数・図表（19） 練習プリント</h3><div class="card-btns"><a class="pdf" href="../pdf/shukatsu-e-19.pdf" download>PDFダウンロード</a><a class="pdf sub" href="../pdf/shukatsu-e-19-kaitou.pdf" download>答えPDFをダウンロード</a></div><details class="static-qa"><summary>問題と答えを見る</summary><div class="static-qa-body"><h4>問題</h4><ol class="q-list"><li>（料金表1）宿（架空のデータです。円/泊）シングル8,000、ツイン13,000、朝食1人1,000。休前日は宿泊料のみ2割増し。平日シングル2泊・朝食2回は？　ア 16,000円　イ 17,000円　ウ 19,200円　エ 18,000円</li><li>上表：休前日ツイン1泊・朝食2人は？　ア 15,000円　イ 17,600円　ウ 18,000円　エ 15,600円</li><li>上表：休前日シングルの割増しは？　ア 1,600円　イ 800円　ウ 2,000円　エ 9,600円</li><li>（料金表2）クリーニング（架空のデータです。円）ワイシャツ250、スーツ上下900、コート1,500。急ぎ1点200円増し、5点以上は急ぎ分を除き1割引き。ワイシャツ3点・スーツ1点通常は？　ア 1,150円　イ 1,900円　ウ 1,485円　エ 1,650円</li><li>上表：コート急ぎ1点・ワイシャツ通常2点は？　ア 2,000円　イ 2,400円　ウ 2,200円　エ 1,980円</li><li>上表：ワイシャツ4点・スーツ2点通常は？　ア 2,520円　イ 2,800円　ウ 2,380円　エ 2,240円</li><li>（料金表3）駐車場（架空のデータです）最初30分200円、以後30分ごと＋100円（未満切り上げ）、上限1,500円/日。2時間15分は？　ア 500円　イ 600円　ウ 550円　エ 650円</li><li>上表：8時間の料金は？　ア 1,700円　イ 1,600円　ウ 1,500円　エ 1,800円</li><li>（料金表4）機材レンタル（架空のデータです。円）1日目2,000、延長1日1,200、保険1日300。5日以上は保険料込み1割引き。3日・保険付きは？　ア 4,400円　イ 4,700円　ウ 5,600円　エ 5,300円</li><li>上表：6日・保険なしは？　ア 8,000円　イ 7,200円　ウ 6,480円　エ 7,920円</li></ol><h4 class="static-ans">答えと解説</h4><ol class="q-list"><li>エ（18,000円）<br><span style="color:var(--muted);font-size:13px">1泊分は宿泊料8,000円と朝食1,000円で9,000円である。2泊分は9,000×2＝18,000円である。</span></li><li>イ（17,600円）<br><span style="color:var(--muted);font-size:13px">ツインの宿泊料は13,000×1.2＝15,600円で、朝食は2人分2,000円である。合計は17,600円である。</span></li><li>ア（1,600円）<br><span style="color:var(--muted);font-size:13px">割増し分は宿泊料8,000円の2割である。8,000×0.2＝1,600より1,600円である。</span></li><li>エ（1,650円）<br><span style="color:var(--muted);font-size:13px">ワイシャツは250×3＝750円、スーツは900円である。合計4点で割引はないため、750＋900＝1,650円である。</span></li><li>ウ（2,200円）<br><span style="color:var(--muted);font-size:13px">コートは1,500＋200＝1,700円、ワイシャツは250×2＝500円である。合計3点で割引はなく、1,700＋500＝2,200円である。</span></li><li>ア（2,520円）<br><span style="color:var(--muted);font-size:13px">割引前は250×4＋900×2＝2,800円である。6点なので1割引となり、2,800×0.9＝2,520円である。</span></li><li>イ（600円）<br><span style="color:var(--muted);font-size:13px">最初の30分が200円で、残り1時間45分は30分単位で4つ分に切り上げる。200＋100×4＝600より600円である。</span></li><li>ウ（1,500円）<br><span style="color:var(--muted);font-size:13px">上限がない場合の料金は200＋100×15＝1,700円である。上限1,500円を超えるため、料金は1,500円である。</span></li><li>エ（5,300円）<br><span style="color:var(--muted);font-size:13px">基本料金と延長は2,000＋1,200×2＝4,400円、保険は300×3＝900円である。合計は5,300円である。</span></li><li>イ（7,200円）<br><span style="color:var(--muted);font-size:13px">割引前は2,000＋1,200×5＝8,000円である。5日以上なので1割引となり、8,000×0.9＝7,200円である。</span></li></ol></div></details></article>
 <article class="card" id="print-shukatsu-e-20"><div style="display:flex;gap:6px;flex-wrap:wrap"><span class="pill">プリント（20）</span><span class="pill eng">全10問</span></div><h3>就活筆記試験対策｜計数・図表（20） 練習プリント</h3><div class="card-btns"><a class="pdf" href="../pdf/shukatsu-e-20.pdf" download>PDFダウンロード</a><a class="pdf sub" href="../pdf/shukatsu-e-20-kaitou.pdf" download>答えPDFをダウンロード</a></div><details class="static-qa"><summary>問題と答えを見る</summary><div class="static-qa-body"><h4>問題</h4><ol class="q-list"><li>（表1）事業部別売上（架空のデータです。万円）甲：800から920、乙：600から570、丙：400から460（前年から今年）。全体は約何％増えたか。　ア 15％　イ 8％　ウ 約7.7％　エ 約8.3％</li><li>表1：今年の全体に占める丙の割合は約何％か。　ア 25％　イ 約23.6％　ウ 約26.7％　エ 20％</li><li>（料金表）印刷料金（架空のデータです）100枚まで1枚12円、101〜300枚目9円、301枚目から7円、製本1冊250円。350枚・製本1冊の合計は？　ア 3,600円　イ 3,350円　ウ 2,700円　エ 3,850円</li><li>製本1冊を含め5,000円以内では印刷は最大何枚か。　ア 500枚　イ 540枚　ウ 550枚　エ 560枚</li><li>（文章）イベント受付（架空のデータです）。来場者見込み1,200人、受付係1人は1時間60人処理でき、受付は3時間。受付係は最低何人必要か。　ア 6人　イ 7人　ウ 20人　エ 5人</li><li>実際は1,080人で、受付係7人が3時間で均等に受け付けた。1人1時間の平均は約何人か。　ア 約51.4人　イ 約154.3人　ウ 60人　エ 約46.3人</li><li>（表2）アンケート（架空のデータです）。回答者500人、賛成45％、反対35％、残り無回答。無回答は何人か。　ア 75人　イ 125人　ウ 175人　エ 100人</li><li>表2：賛成の40％が20代のとき、20代の賛成は何人か。　ア 200人　イ 180人　ウ 90人　エ 70人</li><li>（表3）小売店の実績（架空のデータです。1日）P店240人・客単価1,500円、Q店180人・客単価2,100円。売上合計は？　ア 630,000円　イ 738,000円　ウ 720,000円　エ 756,000円</li><li>表3：Q店の売上はP店より何％多いか。　ア 25％　イ 40％　ウ 約4.8％　エ 5％</li></ol><h4 class="static-ans">答えと解説</h4><ol class="q-list"><li>エ（約8.3％）<br><span style="color:var(--muted);font-size:13px">前年の合計は800＋600＋400＝1,800万円、今年は920＋570＋460＝1,950万円である。150÷1,800＝0.0833…なので約8.3％増えた。</span></li><li>イ（約23.6％）<br><span style="color:var(--muted);font-size:13px">今年の合計は1,950万円で、丙事業部は460万円である。460÷1,950＝0.2358…なので約23.6％である。</span></li><li>ア（3,600円）<br><span style="color:var(--muted);font-size:13px">印刷料は100×12＋200×9＋50×7＝3,350円である。製本250円を加えて3,600円になる。</span></li><li>ウ（550枚）<br><span style="color:var(--muted);font-size:13px">300枚までの印刷料は100×12＋200×9＝3,000円で、製本を加えると3,250円である。残り1,750円で1枚7円の印刷が250枚できるため、最大550枚である。</span></li><li>イ（7人）<br><span style="color:var(--muted);font-size:13px">受付係1人が3時間で受け付けられるのは60×3＝180人である。1,200÷180＝6.66…なので、最低7人必要である。</span></li><li>ア（約51.4人）<br><span style="color:var(--muted);font-size:13px">受付係の延べ時間は7×3＝21時間である。1,080÷21＝51.42…なので、1人あたり1時間で約51.4人である。</span></li><li>エ（100人）<br><span style="color:var(--muted);font-size:13px">無回答の割合は100－45－35＝20％である。500×0.2＝100より100人である。</span></li><li>ウ（90人）<br><span style="color:var(--muted);font-size:13px">賛成は500×0.45＝225人である。その40％は225×0.4＝90より90人である。</span></li><li>イ（738,000円）<br><span style="color:var(--muted);font-size:13px">P店は240×1,500＝360,000円、Q店は180×2,100＝378,000円である。合計は738,000円である。</span></li><li>エ（5％）<br><span style="color:var(--muted);font-size:13px">売上の差は378,000－360,000＝18,000円で、基準はP店の360,000円である。18,000÷360,000＝0.05なので5％多い。</span></li></ol></div></details></article>
 </div></details></section>
+<div class="quiz-report" id="quizReport">
+<button type="button" class="quiz-report-toggle" id="quizReportToggle" aria-expanded="false" aria-controls="quizReportPanel">問題の不備を報告する</button>
+<div class="quiz-report-panel" id="quizReportPanel" hidden>
+<h3>問題の不備を報告する</h3>
+<p class="note" style="margin:0">問題文・答え・解説の間違いなどに気づいたら教えてください。分野名・プリント名は自動で入ります。送り先は GitHub Issues です（GitHubアカウントが必要です）。</p>
+<div class="qr-field"><label for="qrPrint">報告するプリント</label><select class="qr-select" id="qrPrint"></select></div>
+<div class="qr-field"><label for="qrDetail">どこがおかしいか（分かる範囲でOK）</label><textarea class="qr-textarea" id="qrDetail" placeholder="例：答えが選択肢の中にない／問題文の数字が間違っている気がする"></textarea></div>
+<div class="qr-field"><label>報告文（自動で作られます）</label><div class="qr-report-text" id="qrText"></div></div>
+<div class="qr-btns">
+<button type="button" class="qr-copy" id="qrCopy">報告文をコピー</button>
+<a class="qr-github" id="qrGithub" href="#" target="_blank" rel="noopener">GitHub Issuesで報告する</a>
+</div>
+<p class="qr-done" id="qrDone" aria-live="polite"></p>
+</div>
+</div>
 <div class="hero-random"><div class="hr-text"><b>ランダム問題で力試し</b><p>就活筆記試験対策の600問から10問をランダム出題します。</p></div><a href="../random.html?cert=shukatsu">ランダム問題を開く →</a></div>
+<nav class="pager" aria-label="前後の分野"><a href="shukatsu-d.html">← 前の分野<br>非言語・推論と確率</a><a href="shukatsu-f.html">次の分野 →<br>英語・図形応用</a></nav>
 <p class="note" style="margin-top:14px"><a href="../bunya.html?cert=shukatsu">分野一覧（就活筆記試験対策）に戻る</a>　／　<a href="../">資格・就職対策トップ</a></p>
 <!-- 忍者AdMax（就活筆記試験対策・計数・図表・下部） -->
 <div class="admax-slot" data-admax="shikaku-bottom" role="complementary" aria-label="広告（忍者AdMax）">
@@ -1175,7 +1194,7 @@ body{padding-bottom:calc(72px + env(safe-area-inset-bottom))}
 </div>
 </main>
 
-<footer><div class="wrap">トクナビ｜資格・就職対策無料プリント — 資格試験と就活筆記試験のための無料学習プリントです。お金の資格対策プリント3級・IT基礎対策プリント・就活筆記試験対策公開中です。プリントはご家庭・職場でそのまま使えます。<br><a href="../../junior/">中学生プリント</a> ｜ <a href="../../elementary/">小学生プリント</a> ｜ <a href="../bunya.html">分野一覧</a> ｜ <a href="#top">トップへ戻る</a> ｜ <a href="../#howto">使い方</a><br><a href="../../assets/faq.html">よくある質問</a> ｜ <a href="../../assets/print-guide.html">スマホからの印刷方法</a> ｜ <a href="../../assets/contact.html">お問い合わせ</a> ｜ <a href="../../assets/sitemap.html">サイトマップ</a></div></footer>
+<footer><div class="wrap">トクナビ｜資格・就職対策無料プリント — 資格試験と就活筆記試験のための無料学習プリントです。お金の資格対策プリント3級・お金の資格対策プリント2級・会計対策プリント3級・IT基礎対策プリント・就活筆記試験対策公開中です。プリントはご家庭・職場でそのまま使えます。<br><a href="../../junior/">中学生プリント</a> ｜ <a href="../../elementary/">小学生プリント</a> ｜ <a href="../bunya.html">分野一覧</a> ｜ <a href="#top">トップへ戻る</a> ｜ <a href="../#howto">使い方</a><br><a href="../../assets/faq.html">よくある質問</a> ｜ <a href="../../assets/print-guide.html">スマホからの印刷方法</a> ｜ <a href="../../assets/contact.html">お問い合わせ</a> ｜ <a href="../../assets/sitemap.html">サイトマップ</a></div></footer>
 <div class="mobile-search-backdrop" id="mobileSearchBackdrop"></div>
 <div class="mobile-search-bar" id="mobileSearchBar" role="search" aria-label="プリント検索">
   <div class="msb-row">
@@ -1296,6 +1315,84 @@ body{padding-bottom:calc(72px + env(safe-area-inset-bottom))}
 </script>
 <script>
 (function(){
+})();
+</script>
+<script>
+/* ===== このページのPDFプレビュー（上部のスイッチ1つで一括表示・非表示。中学部単元ページと同じ形） ===== */
+var previewMasterOn=false;
+function addCardPreview(card,pdfUrl){
+var panel=document.createElement('div'); panel.className='pdf-preview'; panel.hidden=!previewMasterOn;
+var frame=document.createElement('iframe'); frame.title='PDFプレビュー'; frame.loading='lazy'; frame.setAttribute('data-pdf-src',pdfUrl);
+if(previewMasterOn)frame.setAttribute('src',pdfUrl);
+panel.appendChild(frame);
+card.appendChild(panel);
+}
+function setPreviewMaster(on){
+previewMasterOn=on;
+document.body.classList.toggle('pp-off',!on);
+document.querySelectorAll('.pp-master-switch').forEach(function(sw){
+sw.setAttribute('aria-checked',on?'true':'false');
+var wrap=sw.closest('.pp-master'); var st=wrap?wrap.querySelector('.pp-master-state'):null;
+if(st)st.textContent=on?'オン':'オフ';
+});
+document.querySelectorAll('.card .pdf-preview').forEach(function(panel){
+panel.hidden=!on;
+if(on){
+var frame=panel.querySelector('iframe');
+if(frame&&!frame.getAttribute('src')){var u=frame.getAttribute('data-pdf-src'); if(u)frame.setAttribute('src',u);}
+}
+});
+}
+document.querySelectorAll('.pp-master-switch').forEach(function(sw){
+sw.onclick=function(){setPreviewMaster(sw.getAttribute('aria-checked')!=='true');};
+});
+document.querySelectorAll('.card').forEach(function(card){
+var a=card.querySelector('.card-btns a[href$=".pdf"]');
+if(a)addCardPreview(card,a.getAttribute('href'));
+});
+setPreviewMaster(false);
+
+/* ===== 問題の不備を報告する（中学部クイズ画面の報告パネルと同じ形。分野ページ用） ===== */
+(function(){
+var toggle=document.getElementById('quizReportToggle');
+var panel=document.getElementById('quizReportPanel');
+var sel=document.getElementById('qrPrint');
+var detail=document.getElementById('qrDetail');
+var text=document.getElementById('qrText');
+var copy=document.getElementById('qrCopy');
+var gh=document.getElementById('qrGithub');
+var done=document.getElementById('qrDone');
+if(!toggle||!panel||!sel||!detail||!text||!copy||!gh) return;
+var h1=document.querySelector('h1');
+var pageName=h1?h1.textContent.trim():document.title;
+document.querySelectorAll('.card[id^="print-"] h3').forEach(function(h){
+var o=document.createElement('option');
+o.value=h.textContent.trim(); o.textContent=h.textContent.trim();
+sel.appendChild(o);
+});
+function reportText(){
+return '【問題の不備報告】\n分野ページ：'+pageName+'\nプリント：'+sel.value+'\nURL：'+location.href.split('#')[0]+'\n内容：'+(detail.value.trim()||'（未入力）');
+}
+function sync(){
+var t=reportText();
+text.textContent=t;
+gh.href='https://github.com/takuhisa536-wq/print-site/issues/new?title='+encodeURIComponent('問題の不備報告：'+sel.value)+'&body='+encodeURIComponent(t);
+}
+toggle.addEventListener('click',function(){
+var open=panel.hidden;
+panel.hidden=!open;
+toggle.setAttribute('aria-expanded',open?'true':'false');
+if(open)sync();
+});
+sel.addEventListener('change',sync);
+detail.addEventListener('input',sync);
+copy.addEventListener('click',function(){
+var t=reportText();
+function ok(){ if(done)done.textContent='報告文をコピーしました。'; }
+if(navigator.clipboard&&navigator.clipboard.writeText){ navigator.clipboard.writeText(t).then(ok,function(){ if(done)done.textContent='コピーできませんでした。報告文を選んでコピーしてください。'; }); }
+else{ if(done)done.textContent='コピーできませんでした。報告文を選んでコピーしてください。'; }
+});
+sync();
 })();
 </script>
 </body>
