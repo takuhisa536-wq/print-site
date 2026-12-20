@@ -775,11 +775,11 @@ section[id],div[id="top"]{scroll-margin-top:84px}
 .topbar-actions{display:flex;align-items:center;gap:8px;margin-left:auto;flex:none}
 .top-quick{text-decoration:none;font-weight:800;font-size:14px;padding:9px 14px;border-radius:999px;background:var(--navy);color:#fff;min-height:40px;display:inline-flex;align-items:center;white-space:nowrap}
 .menu-btn{display:inline-flex;align-items:center;gap:8px;font-weight:800;font-size:14px;padding:9px 14px;border-radius:999px;background:var(--paper);border:1px solid var(--line);color:var(--ink);min-height:40px;white-space:nowrap}
-.menu-bars{display:inline-flex;flex-direction:column;gap:4px}
-.menu-bars span{display:block;width:18px;height:2px;background:currentColor;border-radius:2px;transition:transform .2s ease,opacity .2s ease}
-.menu-btn[aria-expanded="true"] .menu-bars span:nth-child(1){transform:translateY(6px) rotate(45deg)}
+.menu-bars{display:block;width:20px;line-height:0}.menu-bars span+span{margin-top:5px}
+.menu-bars span{display:block;width:20px;height:2px;flex:none;background:currentColor;border-radius:2px;transition:transform .2s ease,opacity .2s ease}
+.menu-btn[aria-expanded="true"] .menu-bars span:nth-child(1){transform:translateY(7px) rotate(45deg)}
 .menu-btn[aria-expanded="true"] .menu-bars span:nth-child(2){opacity:0}
-.menu-btn[aria-expanded="true"] .menu-bars span:nth-child(3){transform:translateY(-6px) rotate(-45deg)}
+.menu-btn[aria-expanded="true"] .menu-bars span:nth-child(3){transform:translateY(-7px) rotate(-45deg)}
 .menu-panel{border-top:1px solid var(--line);background:var(--paper);box-shadow:0 16px 24px rgba(15,59,77,.10);max-height:calc(100vh - 72px);max-height:calc(100dvh - 72px);overflow-y:auto;overscroll-behavior:contain}
 #focus,#memo,#guide-flow{scroll-margin-top:100px}
 .menu-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:8px 22px;padding-top:16px;padding-bottom:18px}
@@ -1074,7 +1074,7 @@ body{padding-bottom:calc(72px + env(safe-area-inset-bottom))}
 .topbar .menu-btn{min-width:30px;padding:8px 6px}
 }
 </style>
-<link rel="preload" as="script" href="../../assets/site-search.js?v=20261220-3"><style id="tn-header-critical">html body .topbar a.top-quick,html body .topbar a.tn-pc-quick{color:#fff!important}@media(max-width:767px){html body .topbar .top-quick:not(.top-quick-sub),html body .topbar .top-quick.top-quick-sub,html body .topbar .nav,html body .topbar .theme-toggle{display:none!important}.topbar-in{gap:4px;flex-wrap:nowrap}.topbar .logo{flex:none;white-space:nowrap;min-width:0;font-size:12.5px!important;gap:4px}.topbar .logo img{height:23px!important;width:auto}.topbar-actions{gap:2px;flex:none;margin-left:auto;flex-wrap:nowrap}.topbar .menu-btn{flex:0 0 34px;min-width:34px;order:99}.tn-search-placeholder{display:inline-flex!important;align-items:center;justify-content:center;flex:0 0 38px;width:38px;min-width:38px;min-height:38px;padding:8px 7px;margin-left:auto;border:none;background:transparent;color:#0f3b4d;line-height:0;order:98}.topbar-actions .tn-search-placeholder{margin-left:0}}@media(min-width:768px){.tn-search-placeholder{display:none!important}}</style>
+<link rel="preload" as="script" href="../../assets/site-search.js?v=20261220-4"><style id="tn-header-critical">html body .topbar a.top-quick,html body .topbar a.tn-pc-quick{color:#fff!important}@media(max-width:767px){html body .topbar .top-quick:not(.top-quick-sub),html body .topbar .top-quick.top-quick-sub,html body .topbar .nav,html body .topbar .theme-toggle{display:none!important}.topbar-in{gap:4px;flex-wrap:nowrap}.topbar .logo{flex:none;white-space:nowrap;min-width:0;font-size:12.5px!important;gap:4px}.topbar .logo img{height:23px!important;width:auto}.topbar-actions{gap:2px;flex:none;margin-left:auto;flex-wrap:nowrap}.topbar .menu-btn{flex:0 0 34px;min-width:34px;order:99}.tn-search-placeholder{display:inline-flex!important;align-items:center;justify-content:center;flex:0 0 38px;width:38px;min-width:38px;min-height:38px;padding:8px 7px;margin-left:auto;border:none;background:transparent;color:#0f3b4d;line-height:0;order:98}.topbar-actions .tn-search-placeholder{margin-left:0}}@media(min-width:768px){.tn-search-placeholder{display:none!important}}</style>
 </head>
 <body>
 <header class="topbar"><div class="wrap topbar-in">
@@ -1125,7 +1125,7 @@ body{padding-bottom:calc(72px + env(safe-area-inset-bottom))}
   <a href="#top" class="mbn-top" aria-label="トップへ戻る"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m3 9 9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><path d="M9 22V12h6v10"/></svg><span>トップ</span></a>
   <button type="button" id="mbnSearchBtn" aria-label="プリントを検索" aria-expanded="false" aria-controls="mobileSearchBar"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m21 21-4.35-4.35"/></svg><span>検索</span></button>
 </nav>
-<script src="../../assets/site-search.js?v=20261220-3" data-root="../../" data-section="shikaku"></script>
+<script src="../../assets/site-search.js?v=20261220-4" data-root="../../" data-section="shikaku"></script>
 <main id="top" class="wrap">
 <div class="page-headbox"><nav class="crumbs"><a href="../">資格・就職対策トップ</a> › <a href="../bunya.html?cert=boki3">分野一覧</a> › 会計対策プリント3級｜簿記の基礎と仕訳</nav><h1>会計対策プリント3級｜簿記の基礎と仕訳の無料プリント</h1><div style="display:flex;gap:6px;flex-wrap:wrap;margin:0 0 8px"><span class="pill">会計対策プリント3級</span><span class="pill math">解説プリント2枚・筆記プリント20枚・200問</span><span class="pill">初めての人はここから</span></div><p>解説プリント2枚と筆記プリント20枚です。初めての人は解説プリント（1）（2）からどうぞ。筆記プリントは（1）〜（4）を表示し、（5）〜（20）は折りたたんでいます。</p><p class="note">※このページの問題は非公式のオリジナル問題です。試験の主催団体とは関係がありません。試験日程・申込方法などは、試験の公式サイトで確認してください。</p></div>
 <!-- 忍者AdMax（会計対策プリント3級・簿記の基礎と仕訳・上部） -->
