@@ -29,6 +29,17 @@ h1{font-size:24px;color:var(--navy);margin:6px 0 8px;line-height:1.4}
 .field label{display:block;font-weight:800;color:var(--navy);font-size:14px;margin:0 0 6px}
 .field select{width:100%;font-size:16px;padding:10px 12px;border:2px solid var(--line);border-radius:10px;background:#fff;color:var(--ink)}
 .count{font-size:13px;color:var(--muted);margin:2px 0 14px}
+.multi{border:2px solid var(--line);border-radius:10px;margin:0 0 14px;background:#fff}
+.multi summary{cursor:pointer;font-weight:800;color:var(--navy);font-size:14px;padding:12px;min-height:44px;list-style-position:outside}
+.multi-body{border-top:1px solid var(--line);padding:12px}
+.multi-note{font-size:13px;color:var(--muted);margin:0 0 10px}
+.multi-status{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;margin:0 0 10px;font-size:14px;font-weight:800;color:var(--navy)}
+.multi-list{max-height:320px;overflow-y:auto;border:1px solid var(--line);border-radius:10px;padding:6px 10px}
+.multi-group{font-weight:900;color:var(--navy);font-size:13px;margin:10px 0 2px}
+.multi-item{display:flex;align-items:center;gap:10px;min-height:44px;padding:6px 2px;border-bottom:1px dashed var(--line);font-size:14px;cursor:pointer}
+.multi-item:last-child{border-bottom:0}
+.multi-item input{width:20px;height:20px;flex:none;accent-color:var(--teal)}
+.multi-item .n{margin-left:auto;color:var(--muted);font-size:12px;white-space:nowrap}
 .btn{display:inline-block;border:0;cursor:pointer;text-decoration:none;border-radius:10px;padding:12px 20px;font-weight:800;font-size:16px;background:var(--navy);color:#fff;font-family:inherit}
 .btn:disabled{opacity:.45;cursor:default}
 .btn.sub{background:#fff;color:var(--teal);border:2px solid var(--teal)}
@@ -243,11 +254,11 @@ body{padding-bottom:calc(72px + env(safe-area-inset-bottom))}
 .topbar .menu-btn{min-width:30px;padding:8px 6px}
 }
 </style>
-<link rel="preload" as="script" href="../assets/site-search.js?v=20261220-5"><style id="tn-header-critical">html body .topbar a.top-quick,html body .topbar a.tn-pc-quick{color:#fff!important}@media(max-width:767px){html body .topbar .top-quick:not(.top-quick-sub),html body .topbar .top-quick.top-quick-sub,html body .topbar .nav,html body .topbar .theme-toggle{display:none!important}.topbar-in{gap:4px;flex-wrap:nowrap}.topbar .logo{flex:none;white-space:nowrap;min-width:0;font-size:12.5px!important;gap:4px}.topbar .logo img{height:23px!important;width:auto}.topbar-actions{gap:2px;flex:none;margin-left:auto;flex-wrap:nowrap}.topbar .menu-btn{flex:0 0 34px;min-width:34px;order:99}.tn-search-placeholder{display:inline-flex!important;align-items:center;justify-content:center;flex:0 0 38px;width:38px;min-width:38px;min-height:38px;padding:8px 7px;margin-left:auto;border:none;background:transparent;color:#0f3b4d;line-height:0;order:98}.topbar-actions .tn-search-placeholder{margin-left:0}}@media(min-width:768px){.tn-search-placeholder{display:none!important}}</style>
+<link rel="preload" as="script" href="../assets/site-search.js?v=20261220-6"><style id="tn-header-critical">html body .topbar a.top-quick,html body .topbar a.tn-pc-quick{color:#fff!important}@media(max-width:767px){html body .topbar .top-quick:not(.top-quick-sub),html body .topbar .top-quick.top-quick-sub,html body .topbar .nav,html body .topbar .theme-toggle{display:none!important}.topbar-in{gap:4px;flex-wrap:nowrap}.topbar .logo{flex:none;white-space:nowrap;min-width:0;font-size:12.5px!important;gap:4px}.topbar .logo img{height:23px!important;width:auto}.topbar-actions{gap:2px;flex:none;margin-left:auto;flex-wrap:nowrap}.topbar .menu-btn{flex:0 0 34px;min-width:34px;order:99}.tn-search-placeholder{display:inline-flex!important;align-items:center;justify-content:center;flex:0 0 38px;width:38px;min-width:38px;min-height:38px;padding:8px 7px;margin-left:auto;border:none;background:transparent;color:#0f3b4d;line-height:0;order:98}.topbar-actions .tn-search-placeholder{margin-left:0}}@media(min-width:768px){.tn-search-placeholder{display:none!important}}</style>
 </head>
 <body>
 <div class="topbar"><span class="logo"><a href="../" aria-label="トクナビ総合トップ"><img src="../assets/tokunavi-logo.svg" alt="トクナビ" width="105" height="34"></a><a href="./" style="color:inherit;text-decoration:none">資格・就職対策プリント</a></span><button type="button" class="tn-search-placeholder" aria-label="検索を開く" aria-hidden="true" tabindex="-1"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true" focusable="false" width="20" height="20"><circle cx="11" cy="11" r="7"></circle><path d="M16.5 16.5 21 21"></path></svg></button></div>
-<script src="../assets/site-search.js?v=20261220-5" data-root="../" data-section="shikaku"></script>
+<script src="../assets/site-search.js?v=20261220-6" data-root="../" data-section="shikaku"></script>
 <main class="wrap">
 <nav class="crumbs"><a href="../">トップ</a> › <a href="./">資格・就職対策プリント</a> › ランダム問題</nav>
 <h1>資格・就職対策ランダム問題｜資格・就職対策・分野・単元を選んで10問</h1>
@@ -277,6 +288,14 @@ body{padding-bottom:calc(72px + env(safe-area-inset-bottom))}
       <label for="selUnit">単元</label>
       <select id="selUnit"><option value="all">すべての単元</option></select>
     </div>
+    <details class="multi" id="multiUnits">
+      <summary id="multiSummary">詳細設定：単元を複数選ぶ</summary>
+      <div class="multi-body">
+        <p class="multi-note">テスト範囲のように、複数の単元をまとめて選べます。選んでいる間は、上の「単元」ではなく、ここで選んだ単元から出題します。何も選んでいないときは、今まで通りの絞り込みです。</p>
+        <div class="multi-status"><span id="multiStatus">選択中：0単元／合計0問</span><button type="button" class="btn sub small" id="multiClear" disabled>選択をすべて解除</button></div>
+        <div class="multi-list" id="multiList"></div>
+      </div>
+    </details>
     <div class="field">
       <label for="selTimer">制限時間（1問ごと）</label>
       <select id="selTimer">
@@ -395,11 +414,49 @@ function fbInit(){
 }
 function shuffled(a){a=a.slice();for(var i=a.length-1;i>0;i--){var j=Math.floor(Math.random()*(i+1));var t=a[i];a[i]=a[j];a[j]=t;}return a;}
 function $(id){return document.getElementById(id);}
+var multiSelected={};
+function unitKey(q){return q.cert+'|'+q.field+'|'+q.unit;}
+function multiCount(){return Object.keys(multiSelected).length;}
 function filteredPool(){
-  var cert=$('selCert').value, field=$('selField').value, unit=$('selUnit').value;
+  var cert=$('selCert').value, field=$('selField').value, unit=$('selUnit').value, multi=multiCount()>0;
   return SHIKAKU_QUESTIONS.filter(function(q){
-    return (cert==='all'||q.cert===cert)&&(field==='all'||(q.cert+'|'+q.field)===field)&&(unit==='all'||(q.cert+'|'+q.field+'|'+q.unit)===unit);
+    return (cert==='all'||q.cert===cert)&&(field==='all'||(q.cert+'|'+q.field)===field)&&(multi?!!multiSelected[unitKey(q)]:(unit==='all'||unitKey(q)===unit));
   });
+}
+function refreshMultiStatus(){
+  var n=multiCount(), total=n?filteredPool().length:0;
+  $('multiStatus').textContent='選択中：'+n+'単元／合計'+total.toLocaleString()+'問';
+  $('multiSummary').textContent='詳細設定：単元を複数選ぶ'+(n?'（選択中 '+n+'単元・合計'+total.toLocaleString()+'問）':'');
+  $('multiClear').disabled=n===0;
+}
+function refreshMultiUnits(){
+  var cert=$('selCert').value, field=$('selField').value, groups={}, order=[], visible={};
+  SHIKAKU_QUESTIONS.forEach(function(q){
+    if(cert!=='all'&&q.cert!==cert) return;
+    if(field!=='all'&&(q.cert+'|'+q.field)!==field) return;
+    var g=(cert==='all'?q.certName+'｜':'')+q.field, k=unitKey(q);
+    visible[k]=1;
+    if(!groups[g]){groups[g]={};order.push(g);}
+    if(!groups[g][k]) groups[g][k]={unit:q.unit,n:0};
+    groups[g][k].n++;
+  });
+  Object.keys(multiSelected).forEach(function(k){if(!visible[k]) delete multiSelected[k];});
+  var list=$('multiList'); list.innerHTML='';
+  order.forEach(function(g){
+    var h=document.createElement('div'); h.className='multi-group'; h.textContent=g; list.appendChild(h);
+    Object.keys(groups[g]).forEach(function(k){
+      var lab=document.createElement('label'); lab.className='multi-item';
+      var cb=document.createElement('input'); cb.type='checkbox'; cb.value=k; cb.checked=!!multiSelected[k];
+      cb.addEventListener('change',function(){
+        if(cb.checked) multiSelected[k]=1; else delete multiSelected[k];
+        refreshMultiStatus(); refreshCount();
+      });
+      var name=document.createElement('span'); name.textContent=groups[g][k].unit;
+      var cnt=document.createElement('span'); cnt.className='n'; cnt.textContent=groups[g][k].n+'問';
+      lab.appendChild(cb); lab.appendChild(name); lab.appendChild(cnt); list.appendChild(lab);
+    });
+  });
+  refreshMultiStatus();
 }
 function refreshUnits(){
   var cert=$('selCert').value, field=$('selField').value, sel=$('selUnit'), cur=sel.value, groups={}, order=[];
@@ -419,6 +476,7 @@ function refreshUnits(){
     sel.appendChild(og);
   });
   if([].some.call(sel.options,function(o){return o.value===cur;})) sel.value=cur;
+  refreshMultiUnits();
   refreshCount();
 }
 function refreshFields(){
@@ -440,6 +498,7 @@ function refreshCount(){
 }
 function filterLabel(){
   var c=$('selCert'), f=$('selField'), u=$('selUnit');
+  if(multiCount()) return c.options[c.selectedIndex].textContent+(f.value==='all'?'':'｜'+f.options[f.selectedIndex].textContent)+'｜複数単元（'+multiCount()+'単元）';
   return c.options[c.selectedIndex].textContent+(f.value==='all'?'':'｜'+f.options[f.selectedIndex].textContent)+(u.value==='all'?'':'｜'+u.options[u.selectedIndex].textContent);
 }
 function drawQuestions(){
@@ -738,6 +797,11 @@ function retryWrong(){
 $('selCert').addEventListener('change',refreshFields);
 $('selField').addEventListener('change',refreshUnits);
 $('selUnit').addEventListener('change',refreshCount);
+$('multiClear').addEventListener('click',function(){
+  multiSelected={};
+  [].forEach.call($('multiList').querySelectorAll('input[type=checkbox]'),function(cb){cb.checked=false;});
+  refreshMultiStatus(); refreshCount();
+});
 $('startBtn').addEventListener('click',startQuiz);
 $('soundBtn').addEventListener('click',function(){
   sfxOn=!sfxOn;
