@@ -1185,7 +1185,7 @@ body{padding-bottom:calc(72px + env(safe-area-inset-bottom))}
 .top-cat-fold .top-cat-cards{margin:0 0 14px}
 }
 </style>
-<link rel="preload" as="script" href="../assets/site-search.js?v=20261219-1"><style id="tn-header-critical">@media(max-width:767px){html body .topbar .top-quick:not(.top-quick-sub),html body .topbar .top-quick.top-quick-sub,html body .topbar .nav,html body .topbar .theme-toggle{display:none!important}.topbar-in{gap:4px;flex-wrap:nowrap}.topbar .logo{flex:none;white-space:nowrap;min-width:0;font-size:12.5px!important;gap:4px}.topbar .logo img{height:23px!important;width:auto}.topbar-actions{gap:2px;flex:none;margin-left:auto;flex-wrap:nowrap}.topbar .menu-btn{flex:0 0 34px;min-width:34px;order:99}.tn-search-placeholder{display:inline-flex!important;align-items:center;justify-content:center;flex:0 0 38px;width:38px;min-width:38px;min-height:38px;padding:8px 7px;margin-left:auto;border:none;background:transparent;color:#0f3b4d;line-height:0;order:98}.topbar-actions .tn-search-placeholder{margin-left:0}}@media(min-width:768px){.tn-search-placeholder{display:none!important}}</style>
+<link rel="preload" as="script" href="../assets/site-search.js?v=20261220-1"><style id="tn-header-critical">@media(max-width:767px){html body .topbar .top-quick:not(.top-quick-sub),html body .topbar .top-quick.top-quick-sub,html body .topbar .nav,html body .topbar .theme-toggle{display:none!important}.topbar-in{gap:4px;flex-wrap:nowrap}.topbar .logo{flex:none;white-space:nowrap;min-width:0;font-size:12.5px!important;gap:4px}.topbar .logo img{height:23px!important;width:auto}.topbar-actions{gap:2px;flex:none;margin-left:auto;flex-wrap:nowrap}.topbar .menu-btn{flex:0 0 34px;min-width:34px;order:99}.tn-search-placeholder{display:inline-flex!important;align-items:center;justify-content:center;flex:0 0 38px;width:38px;min-width:38px;min-height:38px;padding:8px 7px;margin-left:auto;border:none;background:transparent;color:#0f3b4d;line-height:0;order:98}.topbar-actions .tn-search-placeholder{margin-left:0}}@media(min-width:768px){.tn-search-placeholder{display:none!important}}</style>
 </head>
 <body>
 <header class="topbar"><div class="wrap topbar-in">
@@ -1237,7 +1237,7 @@ body{padding-bottom:calc(72px + env(safe-area-inset-bottom))}
   <a href="#top" class="mbn-top" aria-label="トップへ戻る"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m3 9 9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><path d="M9 22V12h6v10"/></svg><span>トップ</span></a>
   <button type="button" id="mbnSearchBtn" aria-label="プリントを検索" aria-expanded="false" aria-controls="mobileSearchBar"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m21 21-4.35-4.35"/></svg><span>検索</span></button>
 </nav>
-<script src="../assets/site-search.js?v=20261219-1" data-root="../" data-section="junior"></script>
+<script src="../assets/site-search.js?v=20261220-1" data-root="../" data-section="junior"></script>
 
 <main id="top" class="wrap">
 <noscript><div class="open-help" style="margin-top:14px"><h3>ダウンロードしたファイルで見ている人へ</h3><p>いま見ているのは、アプリのプレビュー表示かもしれません。この表示ではクイズやタイマーなどの機能は動きませんが、問題はそのまま読めます。単元ページは別ファイルで開きます。各単元ページでは、そのまま問題が読めます。すべての機能を使うには、このファイルをSafariなどのブラウザで開いてください（ファイルを開いて、共有ボタンから「Safariで開く」「ブラウザで開く」などを選んでください）。</p></div></noscript>
@@ -3384,6 +3384,63 @@ document.querySelectorAll('.memo-wrap').forEach(initMemo);
       });
     });
   });
+/* 問題の不備を報告するパネルの配線（未定義変数で止まっていた分の実装） */
+var qrSelect=document.getElementById('qrQnum');
+var qrDetail=document.getElementById('qrDetail');
+var qrText=document.getElementById('qrText');
+var qrDone=document.getElementById('qrDone');
+var qrPanel=document.getElementById('quizReportPanel');
+var qrToggle=document.getElementById('quizReportToggle');
+var qrGithub=document.getElementById('qrGithub');
+function qrItem(){return (typeof quizState!=='undefined'&&quizState&&quizState.item)?quizState.item:null;}
+function qrBuild(){
+  var item=qrItem();var idx=qrSelect?parseInt(qrSelect.value||'0',10):0;if(isNaN(idx))idx=0;
+  var lines=[];
+  if(item){
+    lines.push('【問題の不備報告】');
+    lines.push('プリント：'+(item.title||''));
+    lines.push('単元：'+(item.unit||'')+'／問題ID：'+(item.id!=null?item.id:''));
+    if(item.questions&&item.questions[idx]!=null)lines.push('報告する問題：問'+(idx+1)+'「'+String(item.questions[idx])+'」');
+  }else{
+    lines.push('【問題の不備報告】');
+  }
+  var detail=qrDetail?qrDetail.value.trim():'';
+  lines.push('どこがおかしいか：'+(detail||'（未入力）'));
+  var txt=lines.join('\n');
+  if(qrText)qrText.textContent=txt;
+  if(qrGithub)qrGithub.href='https://github.com/takuhisa536-wq/print-site/issues/new?title='+encodeURIComponent('問題の不備報告'+(item?'：'+(item.title||'')+' 問'+(idx+1):''))+'&body='+encodeURIComponent(txt);
+  return txt;
+}
+function qrOpenPanel(idx){
+  if(qrSelect&&typeof idx==='number')qrSelect.value=String(idx);
+  if(qrPanel)qrPanel.hidden=false;
+  if(qrToggle)qrToggle.setAttribute('aria-expanded','true');
+  qrBuild();
+  if(qrPanel&&qrPanel.scrollIntoView)qrPanel.scrollIntoView({behavior:'smooth',block:'start'});
+}
+if(qrToggle)qrToggle.addEventListener('click',function(){
+  var open=qrPanel?qrPanel.hidden:true;
+  if(qrPanel)qrPanel.hidden=!open;
+  qrToggle.setAttribute('aria-expanded',open?'true':'false');
+  if(open)qrBuild();
+});
+/* PDFプレビューの配線（ボタンだけあって未配線だった分） */
+[['pdfPreviewQBtn','pdfPreviewQ','pdfPreviewQFrame','pdfPreviewQOpen','pdfPreviewQClose','pdfQ'],
+ ['pdfPreviewABtn','pdfPreviewA','pdfPreviewAFrame','pdfPreviewAOpen','pdfPreviewAClose','pdfA']].forEach(function(ids){
+  var btn=document.getElementById(ids[0]),panel=document.getElementById(ids[1]),frame=document.getElementById(ids[2]),
+      openLink=document.getElementById(ids[3]),closeBtn=document.getElementById(ids[4]),srcLink=document.getElementById(ids[5]);
+  if(!btn||!panel)return;
+  function setOpen(open){
+    panel.hidden=!open;
+    btn.setAttribute('aria-expanded',open?'true':'false');
+    if(open&&srcLink){
+      var href=srcLink.getAttribute('href');
+      if(href&&href!=='#'){if(frame&&frame.getAttribute('src')!==href)frame.setAttribute('src',href);if(openLink)openLink.href=href;}
+    }
+  }
+  btn.addEventListener('click',function(){setOpen(panel.hidden);});
+  if(closeBtn)closeBtn.addEventListener('click',function(){setOpen(false);btn.focus();});
+});
 if(qrSelect)qrSelect.addEventListener('change',qrBuild);
 if(qrDetail)qrDetail.addEventListener('input',qrBuild);
 function qrFallbackCopy(txt){var ta=document.createElement('textarea');ta.value=txt;ta.style.position='fixed';ta.style.opacity='0';document.body.appendChild(ta);ta.select();try{document.execCommand('copy');}catch(e){}document.body.removeChild(ta);}

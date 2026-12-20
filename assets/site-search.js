@@ -249,7 +249,7 @@ var css=""
 +".tn-mobile-brand img{height:23px;width:auto;display:block}"
 +".tn-menu-btn{display:inline-flex;align-items:center;justify-content:center;order:99;flex:0 0 34px;width:34px;min-width:34px;min-height:38px;padding:8px 6px;border:none;background:transparent;cursor:pointer}"
 +".tn-menu-bars{display:inline-flex;flex-direction:column;gap:5px}"
-+".tn-menu-bars span{display:block;width:20px;height:2.5px;border-radius:2px;background:var(--navy,#0f3b4d)}"
++".tn-menu-bars span{display:block;width:20px;height:2px;border-radius:2px;background:var(--navy,#0f3b4d)}"
 +".tn-menu-panel{position:absolute;left:0;right:0;top:100%;z-index:65;background:#fff;border-bottom:1px solid var(--line,#dde6ea);box-shadow:0 14px 30px rgba(15,59,77,.16);padding:8px 16px 14px}"
 +".tn-menu-panel[hidden]{display:none}"
 +".tn-menu-panel a{display:block;padding:10px 4px;text-decoration:none;font-weight:800;color:var(--navy,#0f3b4d);border-bottom:1px solid #eef3f5}"
@@ -282,7 +282,7 @@ var css=""
 +".topbar .menu-btn:hover,.tn-menu-btn:hover{background:var(--soft,#f2f7f5)}"
 +".topbar .menu-btn>span:last-child{display:none}"
 +".tn-menu-bars{display:inline-flex;flex-direction:column;gap:5px}"
-+".tn-menu-bars span{display:block;width:20px;height:2.5px;border-radius:2px;background:var(--navy,#0f3b4d)}"
++".tn-menu-bars span{display:block;width:20px;height:2px;border-radius:2px;background:var(--navy,#0f3b4d)}"
 +"/* メニューは右端ハンバーガーに合わせて右から開くドロワー（既存パネル・新規パネル共通） */"
 +".topbar .menu-panel{position:absolute;left:auto;right:0;top:100%;width:min(380px,92vw);border-left:1px solid var(--line,#dde6ea);border-radius:0 0 0 16px}"
 +".topbar .menu-panel .menu-grid{grid-template-columns:1fr;max-width:none;margin:0;padding:14px 12px 18px}"
@@ -311,7 +311,22 @@ var css=""
 +"body.tn-search-open .tn-portal-search .tn-search{position:relative;left:auto;right:auto;top:auto;transform:none}}"
 +".topbar.tn-plain{display:flex;align-items:center;gap:12px}"
 +".topbar.tn-plain>a{flex:none}"
-+"@media print{.tn-search,.tn-search-btn,.tn-portal-search,.tn-menu-btn,.tn-menu-panel{display:none!important}}";
++/* 右上ボタン文字不可視の修正：ページ側 .topbar a{color:navy} が .tn-pc-quick{color:#fff} に詳細度で勝ち、紺背景に紺文字になっていた */
++"html body .topbar a.top-quick,html body .topbar a.tn-pc-quick{color:#fff}"
++/* 三本線は整数pxで全部門統一（2.5pxは描画で太い線と細い線に分かれる） */
++"html body .topbar .menu-bars,html body .topbar .tn-menu-bars{display:inline-flex;flex-direction:column;gap:5px}"
++"html body .topbar .menu-bars span,html body .topbar .tn-menu-bars span{display:block;width:20px;height:2px;border-radius:2px;background:currentColor}"
++"html body .topbar .menu-btn[aria-expanded=\"true\"] .menu-bars span:nth-child(1){transform:translateY(7px) rotate(45deg)}"
++"html body .topbar .menu-btn[aria-expanded=\"true\"] .menu-bars span:nth-child(3){transform:translateY(-7px) rotate(-45deg)}"
++/* 検索候補の文字色もページ側 .topbar a に負けないようにする */
++"html body .topbar a.tn-hit{color:var(--ink,#17323d)}"
++/* OSダーク時の自動ダーク化を防ぐ（明るい表示のみ） */
++":root{color-scheme:light}"
++/* 検索候補・メニューが下バー（z80）やメモ（z70）に隠れないようにする */
++"html body .topbar{z-index:90}"
++/* iOS Safariの入力時自動ズーム防止（スマホの検索入力は16px） */
++"@media(max-width:767px){.tn-search input{font-size:16px}}"
++"@media print{.tn-search,.tn-search-btn,.tn-portal-search,.tn-menu-btn,.tn-menu-panel,.topbar .top-quick,.topbar .tn-pc-quick{display:none!important}}";
 var style=document.createElement("style");style.textContent=css;document.head.appendChild(style);
 
 var SEARCH_ICON='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true" focusable="false"><circle cx="11" cy="11" r="7"></circle><path d="M16.5 16.5 21 21"></path></svg>';
