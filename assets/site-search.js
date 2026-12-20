@@ -312,7 +312,7 @@ var css=""
 +".topbar.tn-plain{display:flex;align-items:center;gap:12px}"
 +".topbar.tn-plain>a{flex:none}"
 +/* 右上ボタン文字不可視の修正：ページ側 .topbar a{color:navy} が .tn-pc-quick{color:#fff} に詳細度で勝ち、紺背景に紺文字になっていた */
-+"html body .topbar a.top-quick,html body .topbar a.tn-pc-quick{color:#fff}"
++"html body .topbar a.top-quick,html body .topbar a.tn-pc-quick{color:#fff!important}"
 +/* 三本線は整数pxで全部門統一（2.5pxは描画で太い線と細い線に分かれる） */
 +"html body .topbar .menu-bars,html body .topbar .tn-menu-bars{display:inline-flex;flex-direction:column;gap:5px}"
 +"html body .topbar .menu-bars span,html body .topbar .tn-menu-bars span{display:block;width:20px;height:2px;border-radius:2px;background:currentColor}"
@@ -423,10 +423,11 @@ var quickMap={"elementary":["中学生プリントはこちら","junior/"],
 "shikaku":["資格・就職対策一覧","shikaku/"]};
 var quickPair=quickMap[section]||["プリント一覧","assets/units.html"];
 var quick=document.createElement("a");
-quick.className="top-quick tn-pc-quick";quick.href=root+quickPair[1];quick.textContent=quickPair[0];
+quick.className="top-quick tn-pc-quick";quick.style.color="#fff";quick.href=root+quickPair[1];quick.textContent=quickPair[0];
 if(actions)actions.insertBefore(quick,actions.firstChild);else header.appendChild(quick);
 }
 var harvested=[];
+outer.querySelectorAll(".top-quick").forEach(function(a){a.style.color="#fff";});
 outer.querySelectorAll(".top-quick,.nav a").forEach(function(a){
 var key=a.href+"|"+a.textContent.trim();
 if(!harvested.some(function(x){return x.key===key;}))harvested.push({key:key,href:a.href,text:a.textContent.trim()});
