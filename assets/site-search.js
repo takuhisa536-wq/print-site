@@ -419,11 +419,8 @@ brand.innerHTML='<a href="'+root+'" aria-label="トクナビ総合トップ"><im
 header.insertBefore(brand,header.firstChild);
 }
 if(!outer.querySelector(".top-quick")){
-var quickMap={"elementary":["中学生プリントはこちら","junior/"],
-"shikaku":["資格・就職対策一覧","shikaku/"]};
-var quickPair=quickMap[section]||["プリント一覧","assets/units.html"];
 var quick=document.createElement("a");
-quick.className="top-quick tn-pc-quick";quick.style.color="#fff";quick.href=root+quickPair[1];quick.textContent=quickPair[0];
+quick.className="top-quick tn-pc-quick";quick.style.color="#fff";quick.href="https://docs.google.com/forms/d/e/1FAIpQLScrn4o6FoN0UJ45EYNlvEW3Trm8VRCPk4-xYN6a507Xt5HQ9A/viewform";quick.target="_blank";quick.rel="noopener";quick.textContent="お問い合わせ";
 if(actions)actions.insertBefore(quick,actions.firstChild);else header.appendChild(quick);
 }
 var harvested=[];
