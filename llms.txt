@@ -21,6 +21,7 @@
 - [英語対策プリント（5級〜2級）](https://tokunavi.work/assets/eiken.html): 級ごとに単語・文法・読解・リスニングのプリント各4枚、全80枚・800問。PDFと3択クイズ対応
 - [漢字対策プリント（5級・4級・3級）](https://tokunavi.work/assets/kanken.html): 級ごとにプリント（1）〜（4）各10問・計40問、確認テスト20問、3択クイズ20問
 - [数学対策プリント（3級）](https://tokunavi.work/assets/suuken.html): プリント（1）〜（4）各10問・計40問、確認テスト20問、3択クイズ20問。PDFダウンロード対応
+- [まとめ特集](https://tokunavi.work/matome/): 連立方程式・一次関数・因数分解・割合・分数計算・県庁所在地・九九など、つまずきやすい単元の解き方と覚え方のまとめ
 - [関数電卓（無料オンライン電卓）](https://tokunavi.work/assets/calculator.html)
 - [ランダム問題](https://tokunavi.work/assets/random.html): 全単元からランダムに出題される3択クイズ
 
