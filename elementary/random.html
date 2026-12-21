@@ -32,6 +32,23 @@ h1{font-size:24px;color:var(--navy);margin:6px 0 8px;line-height:1.4}
 .field{margin:0 0 14px}
 .field label{display:block;font-weight:800;color:var(--navy);font-size:14px;margin:0 0 6px}
 .field select{width:100%;font-size:16px;padding:10px 12px;border:2px solid var(--line);border-radius:10px;background:#fff;color:var(--ink)}
+
+.multi{border:2px solid var(--line);border-radius:10px;margin:0 0 14px;background:#fff}
+.multi summary{cursor:pointer;font-weight:800;color:var(--navy);font-size:14px;padding:12px;min-height:44px;list-style-position:outside}
+.multi-body{border-top:1px solid var(--line);padding:12px}
+.multi-note{font-size:13px;color:var(--muted);margin:0 0 10px}
+.multi-status{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;margin:0 0 10px;font-size:14px;font-weight:800;color:var(--navy)}
+.multi-list{max-height:320px;overflow-y:auto;border:1px solid var(--line);border-radius:10px;padding:2px 10px}
+.multi-group-details{border-bottom:1px solid var(--line)}
+.multi-group-details:last-child{border-bottom:0}
+.multi summary.multi-group{font-weight:900;font-size:13px;padding:10px 2px}
+.multi-group-count{display:inline-block;margin-left:8px;padding:1px 8px;border-radius:999px;background:var(--soft);border:1px solid var(--line);color:var(--teal);font-size:12px;font-weight:800;vertical-align:1px}
+.multi-group-items{padding:0 0 6px 14px}
+.multi-item{display:flex;align-items:center;gap:10px;min-height:44px;padding:6px 2px;border-bottom:1px dashed var(--line);font-size:14px;cursor:pointer}
+.multi-item:last-child{border-bottom:0}
+.multi-item input{width:20px;height:20px;flex:none;accent-color:var(--teal)}
+.multi-item .n{margin-left:auto;color:var(--muted);font-size:12px;white-space:nowrap}
+.btn.small{padding:8px 14px;font-size:13px}
 .count{font-size:13px;color:var(--muted);margin:2px 0 14px}
 .btn{display:inline-block;border:0;cursor:pointer;text-decoration:none;border-radius:10px;padding:12px 20px;font-weight:800;font-size:16px;background:var(--navy);color:#fff;font-family:inherit}
 .btn:disabled{opacity:.45;cursor:default}
@@ -345,6 +362,14 @@ body{padding-bottom:calc(72px + env(safe-area-inset-bottom))}
       <label for="selUnit">単元</label>
       <select id="selUnit"><option value="all">すべての単元</option></select>
     </div>
+    <details class="multi" id="multiUnits">
+      <summary id="multiSummary">詳細設定：単元を複数選ぶ</summary>
+      <div class="multi-body">
+        <p class="multi-note">学年・教科の名前を押すと、その単元が開きます。テスト範囲のように、複数の単元をまとめて選べます。選んでいる間は、上の「単元」ではなく、ここで選んだ単元から出題します。何も選んでいないときは、今まで通りの絞り込みです。</p>
+        <div class="multi-status"><span id="multiStatus">選択中：0単元／合計0問</span><button type="button" class="btn sub small" id="multiClear" disabled>選択をすべて解除</button></div>
+        <div class="multi-list" id="multiList"></div>
+      </div>
+    </details>
     <div class="field">
       <label for="selDiff">難易度</label>
       <select id="selDiff">
@@ -503,7 +528,8 @@ function currentFilter() {
 function unitMatches(u, f) {
   if (f.grade !== "all" && String(u.grade) !== f.grade) return false;
   if (f.subject !== "all" && u.subject !== f.subject) return false;
-  if (f.unit !== "all" && u.code !== f.unit) return false;
+  if (multiCount()) { if (!multiSelected[u.code]) return false; }
+  else if (f.unit !== "all" && u.code !== f.unit) return false;
   return true;
 }
 /* 対象問題数は単元メタから数える（1単元200問、難易度別は50・100・50問）。
@@ -522,6 +548,57 @@ function neededGrades(f) {
   });
   return out.sort(function(a,b){ return String(a).localeCompare(String(b)); });
 }
+var multiSelected = {};
+function multiCount() { return Object.keys(multiSelected).length; }
+function refreshMultiStatus() {
+  var n = multiCount(), total = n ? poolCountOf(currentFilter()) : 0;
+  document.getElementById("multiStatus").textContent = "選択中：" + n + "単元／合計" + total.toLocaleString() + "問";
+  document.getElementById("multiSummary").textContent = "詳細設定：単元を複数選ぶ" + (n ? "（選択中 " + n + "単元・合計" + total.toLocaleString() + "問）" : "");
+  document.getElementById("multiClear").disabled = n === 0;
+  [].forEach.call(document.getElementById("multiList").querySelectorAll(".multi-group-details"), function (d) {
+    var c = d.querySelectorAll("input[type=checkbox]:checked").length, b = d.querySelector(".multi-group-count");
+    b.textContent = c ? "選択中 " + c + "単元" : ""; b.hidden = !c;
+  });
+}
+function refreshMultiUnits() {
+  var f = currentFilter();
+  var per = f.diff === "all" ? 200 : (f.diff === "normal" ? 100 : 50);
+  var subjMap = {"英検":"英語対策","数検":"数学対策","漢検":"漢字対策"};
+  var groups = {}, order = [], visible = {};
+  ELEM_UNITS.forEach(function (u) {
+    if (f.grade !== "all" && String(u.grade) !== f.grade) return;
+    if (f.subject !== "all" && u.subject !== f.subject && u.subject !== {"英語対策":"英検","数学対策":"数検","漢字対策":"漢検"}[f.subject]) return;
+    var grp = (u.grade === "kentei" ? "検定" : u.grade + "年生") + "｜" + (subjMap[u.subject] || u.subject);
+    visible[u.code] = 1;
+    if (!groups[grp]) { groups[grp] = []; order.push(grp); }
+    groups[grp].push(u);
+  });
+  Object.keys(multiSelected).forEach(function (k) { if (!visible[k]) delete multiSelected[k]; });
+  var list = document.getElementById("multiList"); list.innerHTML = "";
+  order.forEach(function (grp) {
+    var units = groups[grp];
+    var det = document.createElement("details"); det.className = "multi-group-details";
+    det.open = order.length === 1 || units.some(function (u) { return !!multiSelected[u.code]; });
+    var h = document.createElement("summary"); h.className = "multi-group"; h.textContent = grp;
+    var badge = document.createElement("span"); badge.className = "multi-group-count"; badge.hidden = true;
+    h.appendChild(badge); det.appendChild(h);
+    var items = document.createElement("div"); items.className = "multi-group-items"; det.appendChild(items);
+    list.appendChild(det);
+    units.forEach(function (u) {
+      var lab = document.createElement("label"); lab.className = "multi-item";
+      var cb = document.createElement("input"); cb.type = "checkbox"; cb.value = u.code; cb.checked = !!multiSelected[u.code];
+      cb.addEventListener("change", function () {
+        if (cb.checked) multiSelected[u.code] = 1; else delete multiSelected[u.code];
+        refreshMultiStatus(); refreshCount();
+      });
+      var name = document.createElement("span"); name.textContent = u.unit;
+      var cnt = document.createElement("span"); cnt.className = "n"; cnt.textContent = per + "問";
+      lab.appendChild(cb); lab.appendChild(name); lab.appendChild(cnt); items.appendChild(lab);
+    });
+  });
+  refreshMultiStatus();
+}
+
 function refreshUnits() {
   var f = currentFilter();
   var sel = document.getElementById("selUnit");
@@ -540,6 +617,7 @@ function refreshUnits() {
     if (u.code === prev) found = true;
   });
   if (prev !== "all" && found) sel.value = prev;
+  refreshMultiUnits();
   refreshCount();
 }
 function refreshCount() {
@@ -552,8 +630,8 @@ function filterLabel(f) {
   f = f || currentFilter();
   var g = f.grade === "all" ? "全学年" : (f.grade === "kentei" ? "検定" : f.grade + "年生");
   var s = f.subject === "all" ? "全教科" : f.subject;
-  var u = "すべての単元";
-  if (f.unit !== "all") {
+  var u = multiCount() ? "複数単元（" + multiCount() + "単元）" : "すべての単元";
+  if (!multiCount() && f.unit !== "all") {
     for (var i = 0; i < ELEM_UNITS.length; i++) {
       if (ELEM_UNITS[i].code === f.unit) { u = ELEM_UNITS[i].unit; break; }
     }
@@ -619,7 +697,8 @@ function drawQuestions(f) {
   neededGrades(f).forEach(function (g) {
     (POOL_BY_GRADE[g] || []).forEach(function (q) {
       if (f.subject !== "all" && q.subject !== f.subject) return;
-      if (f.unit !== "all" && q.code !== f.unit) return;
+      if (multiCount()) { if (!multiSelected[q.code]) return; }
+      else if (f.unit !== "all" && q.code !== f.unit) return;
       if (f.diff !== "all" && difficultyOf(q) !== f.diff) return;
       pool.push(q);
     });
@@ -1111,7 +1190,8 @@ function retryWrong() {
 document.getElementById('selGrade').addEventListener('change', refreshUnits);
 document.getElementById('selSubject').addEventListener('change', refreshUnits);
 document.getElementById('selUnit').addEventListener('change', refreshCount);
-document.getElementById('selDiff').addEventListener('change', refreshCount);
+document.getElementById('selDiff').addEventListener('change', function () { refreshMultiUnits(); refreshCount(); });
+document.getElementById('multiClear').addEventListener('click', function () { multiSelected = {}; [].forEach.call(document.getElementById('multiList').querySelectorAll('input[type=checkbox]'), function (cb) { cb.checked = false; }); refreshMultiStatus(); refreshCount(); });
 document.getElementById('startBtn').addEventListener('click', startQuiz);
 document.getElementById('soundBtn').addEventListener('click', function () {
   sfxOn = !sfxOn;
