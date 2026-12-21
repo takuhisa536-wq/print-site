@@ -662,6 +662,7 @@ section[id],div[id="top"]{scroll-margin-top:84px}
 .switch-text span{font-size:12.5px;font-weight:700;color:var(--muted)}
 .switch{display:inline-flex;align-items:center;gap:9px;cursor:pointer;font:inherit;color:var(--navy)}
 .ctl-box button.switch{background:none;border:none;padding:6px 2px;min-height:44px}
+.pp-master-switch{background:none;border:none;padding:6px 2px;min-height:44px}
 .switch:focus-visible{outline:3px solid var(--orange);outline-offset:2px;border-radius:999px}
 .switch-track{position:relative;flex:none;box-sizing:border-box;width:56px;height:32px;border-radius:999px;background:#b9ccd3;border:2px solid #9fb6bf;transition:background .2s ease,border-color .2s ease}
 .switch-knob{position:absolute;top:2px;left:2px;width:24px;height:24px;border-radius:50%;background:#fff;box-shadow:0 1px 4px rgba(15,59,77,.35);transition:left .2s ease}
