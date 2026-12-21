@@ -34,6 +34,7 @@ h1{font-size:24px;color:var(--navy);margin:6px 0 8px;line-height:1.4}
 .multi-body{border-top:1px solid var(--line);padding:12px}
 .multi-note{font-size:13px;color:var(--muted);margin:0 0 10px}
 .multi-status{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;margin:0 0 10px;font-size:14px;font-weight:800;color:var(--navy)}
+.multi-search{width:100%;box-sizing:border-box;font-size:16px;padding:10px 12px;border:2px solid var(--line);border-radius:10px;margin:0 0 10px;font-family:inherit}
 .multi-list{max-height:320px;overflow-y:auto;border:1px solid var(--line);border-radius:10px;padding:2px 10px}
 .multi-group-details{border-bottom:1px solid var(--line)}
 .multi-group-details:last-child{border-bottom:0}
@@ -288,15 +289,13 @@ body{padding-bottom:calc(72px + env(safe-area-inset-bottom))}
       <label for="selField">分野</label>
       <select id="selField"><option value="all">すべての分野</option></select>
     </div>
-    <div class="field">
-      <label for="selUnit">単元</label>
-      <select id="selUnit"><option value="all">すべての単元</option></select>
-    </div>
+    <select id="selUnit" hidden><option value="all">すべての単元</option></select>
     <details class="multi" id="multiUnits">
       <summary id="multiSummary">詳細設定：単元を複数選ぶ</summary>
       <div class="multi-body">
-        <p class="multi-note">分野名を押すと、その分野の単元が開きます。テスト範囲のように、複数の単元をまとめて選べます。選んでいる間は、上の「単元」ではなく、ここで選んだ単元から出題します。何も選んでいないときは、今まで通りの絞り込みです。</p>
+        <p class="multi-note">分野名を押すと、その分野の単元が開きます。テスト範囲のように、複数の単元をまとめて選べます。何も選んでいないときは、すべての単元から出題します。1つだけ選ぶこともできます。</p>
         <div class="multi-status"><span id="multiStatus">選択中：0単元／合計0問</span><button type="button" class="btn sub small" id="multiClear" disabled>選択をすべて解除</button></div>
+        <input type="search" class="multi-search" id="multiSearch" placeholder="単元名で探す" aria-label="単元名で探す">
         <div class="multi-list" id="multiList"></div>
       </div>
     </details>
@@ -430,7 +429,7 @@ function filteredPool(){
 function refreshMultiStatus(){
   var n=multiCount(), total=n?filteredPool().length:0;
   $('multiStatus').textContent='選択中：'+n+'単元／合計'+total.toLocaleString()+'問';
-  $('multiSummary').textContent='詳細設定：単元を複数選ぶ'+(n?'（選択中 '+n+'単元・合計'+total.toLocaleString()+'問）':'');
+  $('multiSummary').textContent='詳細設定：単元を複数選ぶ'+(n?'（選択中 '+n+'単元・合計'+total.toLocaleString()+'問）':'')
   $('multiClear').disabled=n===0;
   [].forEach.call($('multiList').querySelectorAll('.multi-group-details'),function(d){
     var c=d.querySelectorAll('input[type=checkbox]:checked').length, b=d.querySelector('.multi-group-count');
@@ -846,6 +845,14 @@ if(typeof SHIKAKU_QUESTIONS==='undefined'||!SHIKAKU_QUESTIONS.length){
   if(['fp3','fp2','boki3','itpass','shukatsu','takken','gyosei','sharoshi'].includes(certParam)) $('selCert').value=certParam;
   refreshFields();
 }
+</script>
+<script>
+(function(){var q=document.getElementById('multiSearch');if(!q)return;
+q.addEventListener('input',function(){var t=q.value.trim();
+document.querySelectorAll('#multiList .multi-group-details').forEach(function(d){var hit=0;
+d.querySelectorAll('.multi-item').forEach(function(it){var ok=!t||it.textContent.indexOf(t)>=0;it.style.display=ok?'':'none';if(ok)hit++;});
+d.style.display=hit?'':'none';if(t&&hit)d.open=true;});});
+new MutationObserver(function(){if(q.value.trim())q.dispatchEvent(new Event('input'));}).observe(document.getElementById('multiList'),{childList:true});})();
 </script>
 </body>
 </html>
