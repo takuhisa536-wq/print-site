@@ -82,3 +82,4 @@
 - [電気工事対策プリント2種](https://tokunavi.work/shikaku/bunya.html?cert=denki2): 第二種電気工事士 学科対策、6分野・解説12枚・筆記120枚・ランダム600問（技能は知識範囲、非公式）
 - [介護福祉対策プリント](https://tokunavi.work/shikaku/bunya.html?cert=kaigo): 介護福祉士 筆記対策、6分野・解説12枚・筆記120枚・ランダム600問（事例問題含む、非公式）
 - [衛生管理対策プリント1種](https://tokunavi.work/shikaku/bunya.html?cert=eisei1): 第一種衛生管理者 対策、6分野・解説12枚・筆記120枚・ランダム600問（有害業務重点、非公式）
+- [調理対策プリント](https://tokunavi.work/shikaku/bunya.html?cert=chouri): 調理師試験対策、6分野・解説12枚・筆記120枚・ランダム600問（食品衛生・調理理論重点、非公式）
