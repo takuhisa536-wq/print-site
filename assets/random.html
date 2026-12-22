@@ -262,11 +262,11 @@ body{padding-bottom:calc(72px + env(safe-area-inset-bottom))}
 .topbar .menu-btn{min-width:30px;padding:8px 6px}
 }
 </style>
-<link rel="preload" as="script" href="../assets/site-search.js?v=20261220-6"><style id="tn-header-critical">html body .topbar a.top-quick,html body .topbar a.tn-pc-quick{color:#fff!important}@media(max-width:767px){html body .topbar .top-quick:not(.top-quick-sub),html body .topbar .top-quick.top-quick-sub,html body .topbar .nav,html body .topbar .theme-toggle{display:none!important}.topbar-in{gap:4px;flex-wrap:nowrap}.topbar .logo{flex:none;white-space:nowrap;min-width:0;font-size:12.5px!important;gap:4px}.topbar .logo img{height:23px!important;width:auto}.topbar-actions{gap:2px;flex:none;margin-left:auto;flex-wrap:nowrap}.topbar .menu-btn{flex:0 0 34px;min-width:34px;order:99}.tn-search-placeholder{display:inline-flex!important;align-items:center;justify-content:center;flex:0 0 38px;width:38px;min-width:38px;min-height:38px;padding:8px 7px;margin-left:auto;border:none;background:transparent;color:#0f3b4d;line-height:0;order:98}.topbar-actions .tn-search-placeholder{margin-left:0}}@media(min-width:768px){.tn-search-placeholder{display:none!important}}</style>
+<link rel="preload" as="script" href="../assets/site-search.js?v=20261222-1"><style id="tn-header-critical">html body .topbar a.top-quick,html body .topbar a.tn-pc-quick{color:#fff!important}@media(max-width:767px){html body .topbar .top-quick:not(.top-quick-sub),html body .topbar .top-quick.top-quick-sub,html body .topbar .nav,html body .topbar .theme-toggle{display:none!important}.topbar-in{gap:4px;flex-wrap:nowrap}.topbar .logo{flex:none;white-space:nowrap;min-width:0;font-size:12.5px!important;gap:4px}.topbar .logo img{height:23px!important;width:auto}.topbar-actions{gap:2px;flex:none;margin-left:auto;flex-wrap:nowrap}.topbar .menu-btn{flex:0 0 34px;min-width:34px;order:99}.tn-search-placeholder{display:inline-flex!important;align-items:center;justify-content:center;flex:0 0 38px;width:38px;min-width:38px;min-height:38px;padding:8px 7px;margin-left:auto;border:none;background:transparent;color:#0f3b4d;line-height:0;order:98}.topbar-actions .tn-search-placeholder{margin-left:0}}@media(min-width:768px){.tn-search-placeholder{display:none!important}}</style>
 </head>
 <body>
 <div class="topbar"><span class="logo"><a href="../" aria-label="トクナビ総合トップ"><img src="../assets/tokunavi-logo.svg" alt="トクナビ" width="105" height="34"></a><a href="../junior/index.html" style="color:inherit;text-decoration:none">中学生プリント</a></span><button type="button" class="tn-search-placeholder" aria-label="検索を開く" aria-hidden="true" tabindex="-1"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true" focusable="false" width="20" height="20"><circle cx="11" cy="11" r="7"></circle><path d="M16.5 16.5 21 21"></path></svg></button></div>
-<script src="../assets/site-search.js?v=20261220-6" data-root="../" data-section="junior"></script>
+<script src="../assets/site-search.js?v=20261222-1" data-root="../" data-section="junior"></script>
 <main class="wrap">
 <nav class="crumbs"><a href="../junior/index.html">トップ</a> › ランダム問題</nav>
 <h1>ランダム問題｜学年・教科・単元を選んで10問</h1>
@@ -874,9 +874,9 @@ if(hint.indexOf(answer)>=0) hint='教科書のこの単元のまとめを思い�
 return hint;
 }
 /* ===== 問題データは questions-data.js（このファイルの前で読み込むスクリプト）に入っています。
-   PRINTS / TESTS はトップページと同じ内容、SUKEN は数学対策プリント3級の3択クイズ20問、
-   KANKEN は漢字対策プリント5級・4級・3級の3択クイズ各20問（計60問）、
-   EIKEN は英語対策プリント5級・4級・3級・準2級・2級の単語・文法の3択クイズ各40問（計400問）です。
+   PRINTS / TESTS はトップページと同じ内容、SUKEN は数学対策プリント3級のランダム問題20問、
+   KANKEN は漢字対策プリント5級・4級・3級のランダム問題各20問（計60問）、
+   EIKEN は英語対策プリント5級・4級・3級・準2級・2級の単語・文法のランダム問題各40問（計400問）です。
    読解（本文が必要）とリスニング（音声が必要）はランダム問題に入れていません。
    問題文・答え・解説はトップや数学対策・漢字対策ページと同じものなので、内容は変わりません。 ===== */
 var POOL = [];       /* 1問ずつに分けた出題プール */
@@ -1171,7 +1171,7 @@ function filterLabel() {
 
 /* ============================================================
    ランダム問題専用：ゲームエンジン
-   （通常の選択式クイズ・5分ドリル・暗記カードとは無関係です）
+   （通常のランダム問題・5分ドリル・暗記カードとは無関係です）
    ============================================================ */
 
 /* ▼▼▼ 全国ポイントランキング用 Firebase 設定 ▼▼▼
@@ -1626,7 +1626,21 @@ if (typeof PRINTS === 'undefined' || typeof TESTS === 'undefined' || typeof SUKE
 } else {
   PRINTS = PRINTS.filter(function (p) { return (p.kind || 'print') === 'print'; });
   buildPool();
+  /* プリントページの「ランダム問題で解く」から来た場合（?grade=&subject=&unit=&start=1）は
+     学年・教科・単元を自動選択し、選択画面を挟まず即出題する。パラメータなしは従来通り手動選択。 */
+  var rp = new URLSearchParams(location.search);
+  var rGrade = rp.get('grade'), rSubject = rp.get('subject'), rUnit = rp.get('unit');
+  if (['1','2','3','exam','eiken','suken','kanken'].indexOf(rGrade) >= 0) document.getElementById('selGrade').value = rGrade;
+  if (['数学','英語','理科','国語','社会'].indexOf(rSubject) >= 0) document.getElementById('selSubject').value = rSubject;
   refreshUnits();
+  if (rUnit) {
+    var rKey = (document.getElementById('selGrade').value) + '|' + document.getElementById('selSubject').value + '|' + rUnit;
+    /* 単元名が実在するときだけ選択する（教科指定なしの検定などは unit 名で探す） */
+    var rFound = POOL.some(function (e) { return multiKey(e) === rKey; });
+    if (!rFound) { var alt = POOL.filter(function (e) { return e.unit === rUnit; })[0]; if (alt) rKey = multiKey(alt), rFound = true; }
+    if (rFound) { multiSelected[rKey] = 1; refreshMultiUnits(); refreshCount(); }
+  }
+  if (rp.get('start') === '1' && filteredPool().length) startQuiz();
   fetch('exam.html').then(function (res) {
     return res.ok ? res.text() : '';
   }).catch(function () { return ''; }).then(function (text) {
