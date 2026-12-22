@@ -9,4 +9,6 @@
 
 プリントはご家庭・学校・塾など、どこで使ってもらっても構いません。くわしくはサイト内の「ご利用について」、プライバシーポリシー（`assets/privacy.html`）、利用規約・免責事項（`assets/terms.html`）をご覧ください。
 
+答えPDF（`*-kaitou.pdf`）は容量対策のため Cloudflare Pages（https://pdf.tokunavi.work/）で配信しています。問題PDF・解説PDFはこのリポジトリ内にあります。
+
 サイト作成のルールは `TOKUNAVI_DESIGN_SYSTEM.md` にまとめています。

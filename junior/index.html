@@ -3192,7 +3192,7 @@ document.getElementById('detailAns').hidden=true;
 document.getElementById('toggleAns').textContent="答えと解説を見る";
 var pub=p.status==="公開中";
 document.getElementById('pdfBtns').style.display=pub?"flex":"none";
-if(pub){var isRep=p.kind==='repeat'; document.getElementById('pdfQ').style.display=isRep?'none':''; document.getElementById('pdfA').style.display=isRep?'none':''; if(!isRep){var base=(p.kind==="test"?'../assets/pdf/test-':(p.kind==="eiken"?'../assets/pdf/eiken-':'../assets/pdf/print-'))+p.id; document.getElementById('pdfQ').href=base+'.pdf'; document.getElementById('pdfA').href=base+'-kaitou.pdf';}}
+if(pub){var isRep=p.kind==='repeat'; document.getElementById('pdfQ').style.display=isRep?'none':''; document.getElementById('pdfA').style.display=isRep?'none':''; if(!isRep){var base=(p.kind==="test"?'../assets/pdf/test-':(p.kind==="eiken"?'../assets/pdf/eiken-':'../assets/pdf/print-'))+p.id; document.getElementById('pdfQ').href=base+'.pdf'; document.getElementById('pdfA').href='https://pdf.tokunavi.work/'+base.replace('../','')+'-kaitou.pdf';}}
 document.getElementById('detail').scrollIntoView({behavior:"smooth",block:"start"});
 }
 window.addEventListener('beforeprint',function(){var d=document.getElementById('detail'); document.body.classList.toggle('printing-detail',!!(d&&!d.hidden));});
