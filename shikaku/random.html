@@ -259,11 +259,11 @@ body{padding-bottom:calc(72px + env(safe-area-inset-bottom))}
 .topbar .menu-btn{min-width:30px;padding:8px 6px}
 }
 </style>
-<link rel="preload" as="script" href="../assets/site-search.js?v=20261222-ryokou"><style id="tn-header-critical">html body .topbar a.top-quick,html body .topbar a.tn-pc-quick{color:#fff!important}@media(max-width:767px){html body .topbar .top-quick:not(.top-quick-sub),html body .topbar .top-quick.top-quick-sub,html body .topbar .nav,html body .topbar .theme-toggle{display:none!important}.topbar-in{gap:4px;flex-wrap:nowrap}.topbar .logo{flex:none;white-space:nowrap;min-width:0;font-size:12.5px!important;gap:4px}.topbar .logo img{height:23px!important;width:auto}.topbar-actions{gap:2px;flex:none;margin-left:auto;flex-wrap:nowrap}.topbar .menu-btn{flex:0 0 34px;min-width:34px;order:99}.tn-search-placeholder{display:inline-flex!important;align-items:center;justify-content:center;flex:0 0 38px;width:38px;min-width:38px;min-height:38px;padding:8px 7px;margin-left:auto;border:none;background:transparent;color:#0f3b4d;line-height:0;order:98}.topbar-actions .tn-search-placeholder{margin-left:0}}@media(min-width:768px){.tn-search-placeholder{display:none!important}}</style>
+<link rel="preload" as="script" href="../assets/site-search.js?v=20261222-search2"><style id="tn-header-critical">html body .topbar a.top-quick,html body .topbar a.tn-pc-quick{color:#fff!important}@media(max-width:767px){html body .topbar .top-quick:not(.top-quick-sub),html body .topbar .top-quick.top-quick-sub,html body .topbar .nav,html body .topbar .theme-toggle{display:none!important}.topbar-in{gap:4px;flex-wrap:nowrap}.topbar .logo{flex:none;white-space:nowrap;min-width:0;font-size:12.5px!important;gap:4px}.topbar .logo img{height:23px!important;width:auto}.topbar-actions{gap:2px;flex:none;margin-left:auto;flex-wrap:nowrap}.topbar .menu-btn{flex:0 0 34px;min-width:34px;order:99}.tn-search-placeholder{display:inline-flex!important;align-items:center;justify-content:center;flex:0 0 38px;width:38px;min-width:38px;min-height:38px;padding:8px 7px;margin-left:auto;border:none;background:transparent;color:#0f3b4d;line-height:0;order:98}.topbar-actions .tn-search-placeholder{margin-left:0}}@media(min-width:768px){.tn-search-placeholder{display:none!important}}</style>
 </head>
 <body>
 <div class="topbar"><span class="logo"><a href="../" aria-label="トクナビ総合トップ"><img src="../assets/tokunavi-logo.svg" alt="トクナビ" width="105" height="34"></a><a href="./" style="color:inherit;text-decoration:none">資格・就職対策プリント</a></span><button type="button" class="tn-search-placeholder" aria-label="検索を開く" aria-hidden="true" tabindex="-1"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true" focusable="false" width="20" height="20"><circle cx="11" cy="11" r="7"></circle><path d="M16.5 16.5 21 21"></path></svg></button></div>
-<script src="../assets/site-search.js?v=20261222-ryokou" data-root="../" data-section="shikaku"></script>
+<script src="../assets/site-search.js?v=20261222-search2" data-root="../" data-section="shikaku"></script>
 <main class="wrap">
 <nav class="crumbs"><a href="../">トップ</a> › <a href="./">資格・就職対策プリント</a> › ランダム問題</nav>
 <h1>資格・就職対策ランダム問題｜資格・就職対策・分野・単元を選んで10問</h1>
@@ -867,9 +867,26 @@ if(typeof SHIKAKU_QUESTIONS==='undefined'||!SHIKAKU_QUESTIONS.length){
 </script>
 <script>
 (function(){var q=document.getElementById('multiSearch');if(!q)return;
-q.addEventListener('input',function(){var t=q.value.trim();
+/* 単元検索の表記ゆれ対応（2026-12-22）：漢数字⇔算用数字・全角半角・カタカナひらがな・正式名称⇔一般名。グループ名（資格名・分野名）も検索対象にする */
+function norm(s){s=(s||'').toLowerCase();
+s=s.replace(/[ァ-ヶ]/g,function(c){return String.fromCharCode(c.charCodeAt(0)-0x60);});
+s=s.replace(/[Ａ-Ｚａ-ｚ０-９]/g,function(c){return String.fromCharCode(c.charCodeAt(0)-0xfee0);});
+s=s.replace(/[ぁぃぅぇぉゃゅょっゎ]/g,function(c){return {'ぁ':'あ','ぃ':'い','ぅ':'う','ぇ':'え','ぉ':'お','ゃ':'や','ゅ':'ゆ','ょ':'よ','っ':'つ','ゎ':'わ'}[c];});
+s=s.replace(/第/g,'');
+s=s.replace(/十([一二三四五六七八九])/g,function(m,c){return '1'+{'一':1,'二':2,'三':3,'四':4,'五':5,'六':6,'七':7,'八':8,'九':9}[c];});
+s=s.replace(/([二三四五六七八九])十/g,function(m,c){return {'二':2,'三':3,'四':4,'五':5,'六':6,'七':7,'八':8,'九':9}[c]+'0';});
+s=s.replace(/十/g,'10');
+s=s.replace(/[〇零一二三四五六七八九]/g,function(c){return {'〇':0,'零':0,'一':1,'二':2,'三':3,'四':4,'五':5,'六':6,'七':7,'八':8,'九':9}[c];});
+return s.replace(/[\s　・｜|()（）「」『』【】\-ー〜~]/g,'');}
+var ALIAS={'危険物取扱者':'危険物','調理師':'調理','介護福祉士':'介護福祉','衛生管理者':'衛生管理','電気工事士':'電気工事','運行管理者':'運行管理','消防設備士':'消防設備','賃貸不動産経営管理士':'賃貸管理','旅行業務取扱管理者':'国内旅行','社会保険労務士':'社労士','宅地建物取引士':'宅建','ボイラー技士':'ボイラー','きけんぶつ':'危険物','おつよん':'乙4','おつし':'乙4','おつろく':'乙6','でんきこうじ':'電気工事','かいごふくし':'介護福祉','えいせいかんり':'衛生管理','ちょうりし':'調理','しゃろうし':'社労士','たくけん':'宅建','ぎょうせいしょし':'行政書士','うんこうかんり':'運行管理','しょうぼうせつび':'消防設備','ちんたいかんり':'賃貸管理','こくないりょこう':'国内旅行','ぼき':'簿記'};
+function variants(t){var out=[t];Object.keys(ALIAS).forEach(function(k){var nk=norm(k);if(t.indexOf(nk)>=0)out.push(t.split(nk).join(norm(ALIAS[k])));});return out;}
+q.addEventListener('input',function(){var t=norm(q.value.trim()),vs=t?variants(t):[];
+var sel=document.getElementById('selCert'),certName=sel&&sel.selectedIndex>=0?sel.options[sel.selectedIndex].textContent:'';
 document.querySelectorAll('#multiList .multi-group-details').forEach(function(d){var hit=0;
-d.querySelectorAll('.multi-item').forEach(function(it){var ok=!t||it.textContent.indexOf(t)>=0;it.style.display=ok?'':'none';if(ok)hit++;});
+var sum=d.querySelector('summary'),gtext=norm((sum?sum.textContent:'')+' '+certName);
+d.querySelectorAll('.multi-item').forEach(function(it){var hay=gtext+norm(it.textContent);
+var ok=!t||vs.some(function(v){return hay.indexOf(v)>=0;});
+it.style.display=ok?'':'none';if(ok)hit++;});
 d.style.display=hit?'':'none';if(t&&hit)d.open=true;});});
 new MutationObserver(function(){if(q.value.trim())q.dispatchEvent(new Event('input'));}).observe(document.getElementById('multiList'),{childList:true});})();
 </script>
