@@ -1123,6 +1123,14 @@ body{padding-bottom:calc(72px + env(safe-area-inset-bottom))}
 }
 </style>
 <link rel="preload" as="script" href="../assets/site-search.js?v=20261223-menu-groups"><style id="tn-header-critical">html body .topbar a.top-quick,html body .topbar a.tn-pc-quick{color:#fff!important}@media(max-width:767px){html body .topbar .top-quick:not(.top-quick-sub),html body .topbar .top-quick.top-quick-sub,html body .topbar .nav,html body .topbar .theme-toggle{display:none!important}.topbar-in{gap:4px;flex-wrap:nowrap}.topbar .logo{flex:none;white-space:nowrap;min-width:0;font-size:12.5px!important;gap:4px}.topbar .logo img{height:23px!important;width:auto}.topbar-actions{gap:2px;flex:none;margin-left:auto;flex-wrap:nowrap}.topbar .menu-btn{flex:0 0 34px;min-width:34px;order:99}.tn-search-placeholder{display:inline-flex!important;align-items:center;justify-content:center;flex:0 0 38px;width:38px;min-width:38px;min-height:38px;padding:8px 7px;margin-left:auto;border:none;background:transparent;color:#0f3b4d;line-height:0;order:98}.topbar-actions .tn-search-placeholder{margin-left:0}}@media(min-width:768px){.tn-search-placeholder{display:none!important}}</style>
+<style id="cert-card-unified-20261223">
+/* 資格部トップのカード配色統一（2026-12-23）：意味のない色分けをやめ全カード同じティールに */
+.gnav-card,.gnav-card.g1,.gnav-card.g2,.gnav-card.g3,.card.unit-dir-card{border-top-color:var(--teal)!important}
+.card.unit-dir-card .pill.math,.card.unit-dir-card .pill.eng,.card.unit-dir-card .pill.sci,.card.unit-dir-card .pill.jpn,.card.unit-dir-card .pill.soc{background:var(--soft);color:var(--teal)}
+.cert-card-search{margin:0 0 14px}
+.cert-card-search .search-input{max-width:560px}
+.cert-card-search-note{margin:8px 0 0;color:var(--muted);font-size:13px}
+</style>
 </head>
 <body>
 <header class="topbar"><div class="wrap topbar-in">
@@ -1186,6 +1194,7 @@ body{padding-bottom:calc(72px + env(safe-area-inset-bottom))}
 <div class="hero-box"><h1>資格・就職対策無料プリント｜お金の資格対策プリント3級・2級・会計対策プリント3級・IT基礎対策プリント・就活筆記試験対策公開中</h1><p class="site-summary">資格試験と就活筆記試験のための無料学習プリントです。お金の資格対策プリント3級・お金の資格対策プリント2級・会計対策プリント3級・IT基礎対策プリント・就活筆記試験対策・宅建対策プリント・行政書士対策プリント・社労士対策プリント・危険物対策プリント乙4・電気工事対策プリント2種・介護福祉対策プリント・衛生管理対策プリント1種・調理対策プリント・運行管理対策プリント貨物・消防設備対策プリント乙6・賃貸管理対策プリント・ボイラー対策プリント2級・国内旅行対策プリント・管理業務対策プリントの解説プリント各12枚・筆記プリント各120枚・ランダム問題各600問を公開しています。法律系の資格も公開しています。</p><div class="badges"><span>✓ 無料で使える</span><span>✓ お金の資格対策プリント3級・2級、会計対策プリント3級、IT基礎対策プリント、就活筆記試験対策公開中</span><span>✓ 筆記＋ランダム問題</span></div><div class="hero-stats" aria-label="サイトの内容"><div class="hs"><b>19件</b><span>公開中</span></div><div class="hs"><b>114分野</b><span>分野</span></div><div class="hs"><b>2,508枚</b><span>プリント（解説228枚含む）</span></div><div class="hs"><b>11,400問</b><span>ランダム問題</span></div></div></div>
 <div class="hero-random"><div class="hr-text"><b>資格・就職対策のランダム問題に挑戦する</b><p>お金の資格対策プリント3級・お金の資格対策プリント2級・会計対策プリント3級・IT基礎対策プリント・就活筆記試験対策・宅建対策プリント・行政書士対策プリント・社労士対策プリント・危険物対策プリント乙4・電気工事対策プリント2種・介護福祉対策プリント・衛生管理対策プリント1種・調理対策プリント・運行管理対策プリント貨物・消防設備対策プリント乙6・賃貸管理対策プリント・ボイラー対策プリント2級・国内旅行対策プリント・管理業務対策プリントの全11,400問から、資格・就職対策と分野を選んで10問をランダム出題します。答えと解説つきのランダム問題形式です（就活の判定問題は3択です）。</p></div><a href="random.html">10問に挑戦する →</a></div>
 <h2 class="hero-nav-title"><span>資格・就職対策から探す</span></h2>
+<div class="cert-card-search"><input type="search" class="search-input" id="certCardSearch" placeholder="資格名で絞り込む（例：宅建、乙四、簿記）" aria-label="資格名でカードを絞り込む" autocomplete="off"><p class="cert-card-search-note" id="certCardSearchCount" aria-live="polite"></p></div>
 <div class="gnav-grid" role="group" aria-label="資格・就職対策を選ぶ">
 <div class="gnav-card g1"><a class="gnav-title" href="bunya.html?cert=fp3"><span>お金の資格対策プリント3級</span><span class="gnav-go">分野一覧 →</span></a><p class="gnav-note">6分野・132枚</p></div>
 <div class="gnav-card g2"><a class="gnav-title" href="bunya.html?cert=itpass"><span>IT基礎対策プリント</span><span class="gnav-go">分野一覧 →</span></a><p class="gnav-note">3分野・132枚</p></div>
@@ -1545,6 +1554,43 @@ body{padding-bottom:calc(72px + env(safe-area-inset-bottom))}
 </script>
 <script>
 (function(){
+})();
+</script>
+<script>
+/* 資格部トップ：資格名検索でカード絞り込み（2026-12-23）。正式名・略称・読みは裏側キーワードのみ */
+(function(){
+var input=document.getElementById('certCardSearch');if(!input)return;
+var ALIAS={
+fp3:'fp3級 fp三級 えふぴー3級 ファイナンシャルプランナー3級 お金の資格3級',
+fp2:'fp2級 fp二級 えふぴー2級 ファイナンシャルプランナー2級 お金の資格2級',
+boki3:'簿記3級 簿記三級 ぼき3級 日商簿記3級 会計3級',
+itpass:'itパスポート あいてぃーぱすぽーと it基礎 いっとぱすぽーと',
+shukatsu:'spi えすぴーあい 就活筆記 就職筆記',
+takken:'宅地建物取引士 宅建 たくけん たくちたてものとりひきし',
+gyosei:'行政書士 ぎょうせいしょし',
+sharoshi:'社会保険労務士 社労士 しゃろうし しゃかいほけんろうむし',
+otsu4:'危険物取扱者乙4 危険物乙4 乙四 おつよん きけんぶつおつよん',
+denki2:'第二種電気工事士 2種電気工事士 二種電気工事士 電気工事士 でんきこうじし でんこー',
+kaigo:'介護福祉士 かいごふくしし',
+eisei1:'第一種衛生管理者 1種衛生管理者 一種衛生管理者 衛生管理者 えいせいかんりしゃ',
+chouri:'調理師 ちょうりし',
+unkan:'運行管理者貨物 運行管理者 うんこうかんりしゃ かもつ',
+shoubo6:'消防設備士乙6 消防設備乙6 乙六 おつろく しょうぼうせつびしおつろく',
+chintai:'賃貸不動産経営管理士 賃貸管理 ちんたいふどうさんけいえいかんりし',
+boiler2:'二級ボイラー技士 2級ボイラー技士 ボイラー技士 ぼいらーぎし',
+ryokou:'国内旅行業務取扱管理者 旅行業務取扱管理者 こくないりょこうぎょうむとりあつかいかんりしゃ',
+kangyo:'管理業務主任者 管業 かんぎょう かんりぎょうむしゅにんしゃ マンション管理'};
+function norm(x){x=(x||'').toLowerCase();x=x.replace(/[ァ-ヶ]/g,function(c){return String.fromCharCode(c.charCodeAt(0)-0x60);});x=x.replace(/[Ａ-Ｚａ-ｚ０-９]/g,function(c){return String.fromCharCode(c.charCodeAt(0)-0xfee0);});x=x.replace(/[ぁぃぅぇぉゃゅょっゎ]/g,function(c){return {'ぁ':'あ','ぃ':'い','ぅ':'う','ぇ':'え','ぉ':'お','ゃ':'や','ゅ':'ゆ','ょ':'よ','っ':'つ','ゎ':'わ'}[c];});x=x.replace(/づ/g,'ず').replace(/ぢ/g,'じ').replace(/を/g,'お');x=x.replace(/第/g,'');x=x.replace(/十([一二三四五六七八九])/g,function(m,c){return '1'+{'一':1,'二':2,'三':3,'四':4,'五':5,'六':6,'七':7,'八':8,'九':9}[c];});x=x.replace(/([二三四五六七八九])十/g,function(m,c){return {'二':2,'三':3,'四':4,'五':5,'六':6,'七':7,'八':8,'九':9}[c]+'0';});x=x.replace(/十/g,'10');x=x.replace(/[〇零一二三四五六七八九]/g,function(c){return {'〇':0,'零':0,'一':1,'二':2,'三':3,'四':4,'五':5,'六':6,'七':7,'八':8,'九':9}[c];});return x.replace(/[\s　・｜|()（）「」『』【】\-ー〜~]/g,'');}
+function certOf(el){var a=el.querySelector('a[href*="cert="]');if(a){var m=a.getAttribute('href').match(/cert=([a-z0-9]+)/);if(m)return m[1];}return el.id==='itpassport'?'itpass':el.id;}
+var cards=[].slice.call(document.querySelectorAll('.gnav-grid .gnav-card, article.card.unit-dir-card'));
+cards.forEach(function(el){el._hay=norm(el.textContent+' '+(ALIAS[certOf(el)]||''));});
+var count=document.getElementById('certCardSearchCount');
+function apply(){var terms=input.value.trim().split(/[\s　]+/).map(norm).filter(Boolean);var shown=0;
+cards.forEach(function(el){var ok=terms.every(function(t){return el._hay.indexOf(t)>=0;});el.style.display=ok?'':'none';if(ok&&el.classList.contains('gnav-card'))shown++;});
+document.querySelectorAll('section.section').forEach(function(sec){var arts=sec.querySelectorAll('article.card.unit-dir-card');if(!arts.length)return;var any=[].some.call(arts,function(a){return a.style.display!=='none';});sec.style.display=(!terms.length||any)?'':'none';});
+count.textContent=terms.length?(shown?shown+'件の資格が見つかりました':'見つかりませんでした。別の言い方で探してみてください'):'';
+}
+input.addEventListener('input',apply);
 })();
 </script>
 </body>
