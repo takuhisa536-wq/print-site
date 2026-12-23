@@ -8,7 +8,7 @@
 <meta name="robots" content="noindex,follow">
 <link rel="canonical" href="https://tokunavi.work/cart/">
 <link rel="icon" href="../assets/tokunavi-logo.svg">
-<link rel="stylesheet" href="../assets/print-cart.css?v=20261223-cart">
+<link rel="stylesheet" href="../assets/print-cart.css?v=20261223-cartprev">
 <script src="https://cdn.jsdelivr.net/npm/pdf-lib@1.17.1/dist/pdf-lib.min.js"></script>
 </head>
 <body class="tk-cart-body">
@@ -43,11 +43,11 @@
 </aside>
 </div>
 </main>
-<script src="../assets/print-cart.js?v=20261223-cart" data-root="../"></script>
+<script src="../assets/print-cart.js?v=20261223-cartprev" data-root="../"></script>
 <script>
 function row(x,i){var e=TokunaviCart.esc;return '<div class="tk-item">'
 +'<input type="checkbox" '+(x.sel?'checked':'')+' onchange="TokunaviCart.toggle('+i+',this.checked)" aria-label="選択">'
-+'<div class="tk-thumb">A4<br>プリント</div>'
++'<div class="tk-thumb" data-tk-thumb="'+e(x.q)+'"><span>A4<br>プリント</span></div>'
 +'<div style="flex:1;min-width:180px"><b>'+e(x.title)+'</b><br><span class="tk-cat">'+e(x.cat)+'</span><br>'
 +'<span class="tk-green">印刷可能（無料）</span><br>'
 +'<button type="button" class="tk-link" onclick="TokunaviCart.remove('+i+')">削除</button> | '
@@ -71,6 +71,48 @@ prog.value=100;progText.textContent='完成しました。ダウンロードを�
 catch(e){msg.innerHTML=e.message==='empty'?'プリントを選んでください。':'<span style="color:#b12704">結合できませんでした。通信を確認して、もう一度試してください。</span>';progWrap.style.display='none';}
 dl.disabled=false;});
 __tkRenderCart();
+</script>
+<script>
+(function(){
+var pdfjsP=null,queue=[],busy=false,cache={};
+function loadPdfjs(){
+ if(pdfjsP)return pdfjsP;
+ pdfjsP=import('https://cdn.jsdelivr.net/npm/pdfjs-dist@4.2.67/build/pdf.min.mjs').then(function(m){
+  m.GlobalWorkerOptions.workerSrc='https://cdn.jsdelivr.net/npm/pdfjs-dist@4.2.67/build/pdf.worker.min.mjs';
+  return m;
+ });
+ return pdfjsP;
+}
+function render(el){
+ var url=el.getAttribute('data-tk-thumb'); if(!url||el.dataset.done)return; el.dataset.done='1';
+ if(cache[url]){var im=document.createElement('img');im.src=cache[url];im.alt='';im.loading='lazy';im.className='tk-thumb-img';el.innerHTML='';el.appendChild(im);el.classList.add('has-preview');return}
+ loadPdfjs().then(function(pdfjs){
+  return pdfjs.getDocument({url:url,disableAutoFetch:true,disableStream:false}).promise;
+ }).then(function(pdf){return pdf.getPage(1)}).then(function(page){
+  var vp0=page.getViewport({scale:1});
+  var scale=104/vp0.width;
+  var vp=page.getViewport({scale:scale});
+  var c=document.createElement('canvas');c.width=Math.round(vp.width);c.height=Math.round(vp.height);
+  c.className='tk-thumb-img';c.setAttribute('aria-hidden','true');
+  return page.render({canvasContext:c.getContext('2d'),viewport:vp}).promise.then(function(){
+   try{cache[url]=c.toDataURL('image/webp',0.7)}catch(e){} el.innerHTML='';el.appendChild(c);el.classList.add('has-preview');
+  });
+ }).catch(function(){/* 失敗時は文字枠のまま */});
+}
+function pump(){if(busy||!queue.length)return;busy=true;var el=queue.shift();render(el);setTimeout(function(){busy=false;pump()},120)}
+var io=('IntersectionObserver' in window)?new IntersectionObserver(function(es){
+ es.forEach(function(en){if(en.isIntersecting){io.unobserve(en.target);queue.push(en.target);pump()}});
+},{rootMargin:'200px'}):null;
+function observe(){
+ document.querySelectorAll('[data-tk-thumb]:not([data-observed])').forEach(function(el){
+  el.dataset.observed='1';
+  if(io)io.observe(el);else{queue.push(el);pump()}
+ });
+}
+var orig=window.__tkRenderCart;
+window.__tkRenderCart=function(){orig();observe()};
+observe();
+})();
 </script>
 </body>
 </html>
