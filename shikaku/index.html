@@ -1131,6 +1131,16 @@ body{padding-bottom:calc(72px + env(safe-area-inset-bottom))}
 .cert-card-search .search-input{max-width:560px}
 .cert-card-search-note{margin:8px 0 0;color:var(--muted);font-size:13px}
 </style>
+<style id="cert-card-compact-20261224">
+/* 資格カード一覧整理（2026-12-24）：名前の途中改行防止・高さ統一・圧縮 */
+.gnav-grid{gap:10px;align-items:stretch}
+.gnav-card{padding:14px 16px;border-radius:16px;border-top-width:6px;display:flex;flex-direction:column;justify-content:center;min-height:84px;box-sizing:border-box}
+.gnav-title{font-size:17px;line-height:1.4;align-items:center;gap:8px;min-height:0}
+.gnav-title>span:first-child{word-break:keep-all;overflow-wrap:break-word}
+.gnav-title .gnav-go{font-size:12px}
+.gnav-note{margin:3px 0 0;font-size:12.5px}
+@media(max-width:700px){.gnav-card{padding:12px 14px;min-height:0}.gnav-title{font-size:16.5px}}
+</style>
 </head>
 <body>
 <header class="topbar"><div class="wrap topbar-in">
