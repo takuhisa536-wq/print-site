@@ -42,3 +42,5 @@ progress.tk-progress{width:100%;height:18px}
 .tk-thumb-img{width:100%;height:100%;object-fit:cover;object-position:top;display:block;background:#fff}
 @media(max-width:520px){.tk-thumb{width:44px;height:62px}}
 .tk-cart-badge.tk-badge-hidden{display:none!important}
+
+.tk-cat-kaisetsu{background:#fff3bf;color:#7a5200;font-weight:800;border:1px solid #f0d48a}

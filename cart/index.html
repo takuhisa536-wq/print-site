@@ -4,11 +4,11 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>トクナビ｜印刷カゴ｜無料プリントをまとめてPDFダウンロード</title>
-<meta name="description" content="トクナビの無料学習プリントを印刷カゴに入れて、問題PDFのみ・問題と答えPDFをまとめて1つのPDFでダウンロードできます。会員登録不要・無料です。">
+<meta name="description" content="トクナビの無料学習プリントを印刷カゴに入れて、問題・解説・答えPDFをまとめて1つのPDFでダウンロードできます。会員登録不要・無料です。">
 <meta name="robots" content="noindex,follow">
 <link rel="canonical" href="https://tokunavi.work/cart/">
 <link rel="icon" href="../assets/tokunavi-logo.svg">
-<link rel="stylesheet" href="../assets/print-cart.css?v=20261223-cart-badge0b">
+<link rel="stylesheet" href="../assets/print-cart.css?v=20261223-cart-kaisetsu">
 <script src="https://cdn.jsdelivr.net/npm/pdf-lib@1.17.1/dist/pdf-lib.min.js"></script>
 </head>
 <body class="tk-cart-body">
@@ -34,21 +34,22 @@
 <aside class="tk-card tk-side" aria-label="一括ダウンロード">
 <p class="tk-green">✔ このセットはすべて無料で一括ダウンロードできます</p>
 <p>小計（選択中 <b id="selCount">0</b>枚）：<b>無料（0円）</b></p>
-<label class="tk-mode"><input type="radio" name="mode" value="q" checked> 問題PDFのみ結合</label>
-<label class="tk-mode"><input type="radio" name="mode" value="qa"> 問題＋解答PDFを交互に結合</label>
-<label class="tk-mode"><input type="radio" name="mode" value="qaa"> 問題を先に全部、解答を後ろにまとめて結合</label>
+<label class="tk-mode"><input type="radio" name="mode" value="q" checked> 問題・解説PDFのみ結合（解答なし）</label>
+<label class="tk-mode"><input type="radio" name="mode" value="qa"> 問題＋解答PDFを交互に結合（解説はそのまま）</label>
+<label class="tk-mode"><input type="radio" name="mode" value="qaa"> 問題・解説を先に全部、解答を後ろにまとめて結合</label>
+<p style="margin:4px 0 0"><small>解説プリントは解答PDFがないため、どのモードでもカゴの順番どおり1回だけそのまま入ります。</small></p>
 <p><button type="button" class="tk-btn-cart" style="width:100%" id="dl">まとめてPDFをダウンロード（0枚）</button></p>
 <div id="progWrap" style="display:none"><div id="progText" aria-live="polite"></div><progress class="tk-progress" id="prog" max="100" value="0"></progress></div>
 <p id="msg"><small>枚数が多いと少し時間がかかります。</small></p>
 </aside>
 </div>
 </main>
-<script src="../assets/print-cart.js?v=20261223-cart-badge0b" data-root="../"></script>
+<script src="../assets/print-cart.js?v=20261223-cart-kaisetsu" data-root="../"></script>
 <script>
 function row(x,i){var e=TokunaviCart.esc;return '<div class="tk-item">'
 +'<input type="checkbox" '+(x.sel?'checked':'')+' onchange="TokunaviCart.toggle('+i+',this.checked)" aria-label="選択">'
-+'<div class="tk-thumb" data-tk-thumb="'+e(x.q)+'"><span>A4<br>プリント</span></div>'
-+'<div style="flex:1;min-width:180px"><b>'+e(x.title)+'</b><br><span class="tk-cat">'+e(x.cat)+'</span><br>'
++'<div class="tk-thumb" data-tk-thumb="'+e(x.q)+'"><span>A4<br>'+(x.kind==='kaisetsu'?'解説':'プリント')+'</span></div>'
++'<div style="flex:1;min-width:180px"><b>'+e(x.title)+'</b><br><span class="tk-cat">'+e(x.cat)+'</span>'+(x.kind==='kaisetsu'?' <span class="tk-cat tk-cat-kaisetsu">解説プリント</span>':'')+'<br>'
 +'<span class="tk-green">印刷可能（無料）</span><br>'
 +'<button type="button" class="tk-link" onclick="TokunaviCart.remove('+i+')">削除</button> | '
 +'<button type="button" class="tk-link" onclick="TokunaviCart.move('+i+',-1)">上へ移動</button> | '

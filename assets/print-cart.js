@@ -22,7 +22,7 @@ function drawer(item,already){
  d.querySelector("#tk-drawer-close").onclick=function(){d.classList.remove("open")};
 }
 window.TokunaviCart={
- add:function(item){var old=cart.find(function(x){return x.id===item.id});if(old){old.later=false;save();drawer(old,true);return}var it={id:item.id,title:item.title,cat:item.cat,q:item.q,a:item.a||"",sel:true,later:false};cart.push(it);save();drawer(it,false)},
+ add:function(item){var old=cart.find(function(x){return x.id===item.id});if(old){old.later=false;save();drawer(old,true);return}var it={id:item.id,title:item.title,cat:item.cat,kind:item.kind||"print",q:item.q,a:item.a||"",sel:true,later:false};cart.push(it);save();drawer(it,false)},
  get:function(){return cart},save:save,esc:esc,
  remove:function(i){cart.splice(i,1);save()},
  toggle:function(i,v){if(cart[i])cart[i].sel=!!v;save()},
@@ -32,6 +32,7 @@ window.TokunaviCart={
  download:async function(mode,onProgress){
   var sel=cart.filter(function(x){return x.sel&&!x.later});
   if(!sel.length)throw new Error("empty");
+  /* 解説プリント(kind=kaisetsu)は解答PDFがないため、どのモードでもカゴの順番どおり1回だけそのまま入る */
   var urls=[];
   if(mode==="q")urls=sel.map(function(x){return x.q});
   else if(mode==="qa")sel.forEach(function(x){urls.push(x.q);if(x.a)urls.push(x.a)});
@@ -78,23 +79,33 @@ function sectionName(){
  if(p.indexOf("/shikaku/")>=0)return"資格・就職対策";
  return"中学部";
 }
+function makeAddButton(box,item,afterEl){
+ if(box.querySelector('[data-tk-add-id="'+item.id+'"]'))return;
+ var b=document.createElement("button");
+ b.type="button";b.className="tk-btn-cart tk-add-btn";b.setAttribute("data-tk-add-id",item.id);
+ b.setAttribute("aria-label",item.title+"を印刷カゴに入れる");
+ b.addEventListener("click",function(){TokunaviCart.add(item)});
+ if(afterEl&&afterEl.nextSibling)box.insertBefore(b,afterEl.nextSibling);
+ else if(afterEl)box.appendChild(b);else box.appendChild(b);
+}
 function addButtons(){
  var p=location.pathname;
  var target=/\/(elementary\/units|assets\/units|assets\/eiken|shikaku\/bunya)\//.test(p);
- if(!target)return;
  document.querySelectorAll(".card-btns,.btns").forEach(function(box){
-  if(box.querySelector("[data-tk-add-id]"))return;
   var anchors=Array.prototype.slice.call(box.querySelectorAll('a[href$=".pdf"]'));
+  if(!anchors.length)return;
+  var card=box.closest("article,.card")||box.parentElement;
+  var title=cleanText(card&&card.querySelector("h3"))||document.title;
+  /* 解説プリント：ファイル名に kaisetsu を含むPDF。全部門でカゴ対象にする */
+  anchors.filter(function(a){return /kaisetsu/i.test(a.getAttribute("href").split("/").pop())}).forEach(function(k){
+   makeAddButton(box,{id:new URL(k.href).pathname,title:title,cat:sectionName(),kind:"kaisetsu",q:k.href,a:""},k);
+  });
+  if(!target)return;
   var q=anchors.find(function(a){var f=a.getAttribute("href").split("/").pop();return !/-kaitou\.pdf$/i.test(f)&&!/kaisetsu/i.test(f)});
   if(!q)return;
   var ans=anchors.find(function(a){return /-kaitou\.pdf$/i.test(a.getAttribute("href"))});
-  var card=box.closest("article,.card")||box.parentElement;
-  var title=cleanText(card&&card.querySelector("h3"))||document.title;
-  var item={id:new URL(q.href).pathname,title:title,cat:sectionName(),q:q.href,a:ans?answerUrl(ans.href):""};
-  var b=document.createElement("button");
-  b.type="button";b.className="tk-btn-cart tk-add-btn";b.setAttribute("data-tk-add-id",item.id);
-  b.addEventListener("click",function(){TokunaviCart.add(item)});
-  if(ans&&ans.nextSibling)box.insertBefore(b,ans.nextSibling);else if(ans)box.appendChild(b);else q.after(b);
+  var item={id:new URL(q.href).pathname,title:title,cat:sectionName(),kind:"print",q:q.href,a:ans?answerUrl(ans.href):""};
+  makeAddButton(box,item,ans||q);
  });
  refreshButtons();
 }
