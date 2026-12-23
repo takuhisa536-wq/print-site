@@ -9,7 +9,7 @@ function load(){try{var v=JSON.parse(localStorage.getItem(KEY)||"[]");return Arr
 var cart=load();
 function esc(s){return String(s==null?"":s).replace(/[&<>"']/g,function(c){return{"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]})}
 function activeCount(){return cart.filter(function(x){return !x.later}).length}
-function renderBadge(){document.querySelectorAll("[data-tk-cart-count]").forEach(function(e){e.textContent=activeCount()})}
+function renderBadge(){var n=activeCount();document.querySelectorAll("[data-tk-cart-count]").forEach(function(e){e.textContent=n;e.style.display=n>0?"":"none"})}
 function refreshButtons(){document.querySelectorAll("[data-tk-add-id]").forEach(function(b){var inside=cart.some(function(x){return x.id===b.getAttribute("data-tk-add-id")});b.textContent=inside?"カゴに入っています":"印刷カゴに入れる";b.classList.toggle("is-in",inside);b.setAttribute("aria-pressed",inside?"true":"false")})}
 function save(){try{localStorage.setItem(KEY,JSON.stringify(cart))}catch(e){}renderBadge();refreshButtons();if(window.__tkRenderCart)window.__tkRenderCart()}
 function cartUrl(){return root+"cart/"}
@@ -65,7 +65,7 @@ function headerLink(){
  if(!bar)return;
  var a=document.createElement("a");
  a.className="tk-header-cart";a.href=cartUrl();a.setAttribute("aria-label","印刷カゴを見る");
- a.innerHTML='<svg class="tk-cart-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 7h15l-1.5 9h-12z"/><path d="M6 7L5 3H2"/><circle cx="9" cy="20" r="1.6"/><circle cx="18" cy="20" r="1.6"/></svg><span class="tk-cart-label">印刷カゴ</span><span class="tk-cart-badge" data-tk-cart-count>0</span>';
+ a.innerHTML='<svg class="tk-cart-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 7h15l-1.5 9h-12z"/><path d="M6 7L5 3H2"/><circle cx="9" cy="20" r="1.6"/><circle cx="18" cy="20" r="1.6"/></svg><span class="tk-cart-label">印刷カゴ</span><span class="tk-cart-badge" data-tk-cart-count style="display:none">0</span>';
  var ref=bar.querySelector(".tn-search-placeholder,.menu-btn,.tn-menu-btn");
  if(ref&&ref.parentNode===bar)bar.insertBefore(a,ref);else bar.appendChild(a);
  renderBadge();
