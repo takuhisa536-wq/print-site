@@ -7,7 +7,7 @@ var script=document.currentScript;
 var root=(script&&script.getAttribute("data-root"))||"";
 var section=(script&&script.getAttribute("data-section"))||"";
 var isPortal=script&&script.getAttribute("data-portal")==="1";
-var INDEX_URL=root+"assets/search-index.json?v=20261223-kangyo";
+var INDEX_URL=root+"assets/search-index.json?v=20261223-tmfix";
 var cache=null,loading=null;
 function loadIndex(){
 if(cache)return Promise.resolve(cache);
