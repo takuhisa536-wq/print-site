@@ -1,0 +1,76 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>トクナビ｜印刷カゴ｜無料プリントをまとめてPDFダウンロード</title>
+<meta name="description" content="トクナビの無料学習プリントを印刷カゴに入れて、問題PDFのみ・問題と答えPDFをまとめて1つのPDFでダウンロードできます。会員登録不要・無料です。">
+<meta name="robots" content="noindex,follow">
+<link rel="canonical" href="https://tokunavi.work/cart/">
+<link rel="icon" href="../assets/tokunavi-logo.svg">
+<link rel="stylesheet" href="../assets/print-cart.css?v=20261223-cart">
+<script src="https://cdn.jsdelivr.net/npm/pdf-lib@1.17.1/dist/pdf-lib.min.js"></script>
+</head>
+<body class="tk-cart-body">
+<header class="tk-cart-top">
+<a href="../">トクナビ</a><span>印刷カゴ</span><span class="sp"></span>
+<a href="./" aria-label="印刷カゴ">印刷カゴ <span class="tk-cart-badge" data-tk-cart-count>0</span></a>
+</header>
+<main class="tk-cart-main">
+<div class="tk-cols">
+<section class="tk-card" aria-labelledby="cartTitle">
+<h1 id="cartTitle" style="font-size:22px;margin:0 0 8px">印刷カゴ
+<button type="button" class="tk-link" style="float:right" onclick="TokunaviCart.clearSel()">すべての選択を解除</button></h1>
+<p style="margin:0 0 8px"><small>選んだプリントを1つのPDFにまとめてダウンロードできます。カゴの中身はこの端末に保存されます。</small></p>
+<div id="items"></div>
+<h2 style="font-size:17px;margin-top:24px">あとで印刷する</h2>
+<div id="later"></div>
+<div class="tk-row">
+<a class="tk-btn-sub" href="../elementary/">小学部へ</a>
+<a class="tk-btn-sub" href="../junior/">中学部へ</a>
+<a class="tk-btn-sub" href="../shikaku/">資格・就職対策へ</a>
+</div>
+</section>
+<aside class="tk-card tk-side" aria-label="一括ダウンロード">
+<p class="tk-green">✔ このセットはすべて無料で一括ダウンロードできます</p>
+<p>小計（選択中 <b id="selCount">0</b>枚）：<b>無料（0円）</b></p>
+<label class="tk-mode"><input type="radio" name="mode" value="q" checked> 問題PDFのみ結合</label>
+<label class="tk-mode"><input type="radio" name="mode" value="qa"> 問題＋解答PDFを交互に結合</label>
+<label class="tk-mode"><input type="radio" name="mode" value="qaa"> 問題を先に全部、解答を後ろにまとめて結合</label>
+<p><button type="button" class="tk-btn-cart" style="width:100%" id="dl">まとめてPDFをダウンロード（0枚）</button></p>
+<div id="progWrap" style="display:none"><div id="progText" aria-live="polite"></div><progress class="tk-progress" id="prog" max="100" value="0"></progress></div>
+<p id="msg"><small>結合はこの端末の中で行います。枚数が多いと少し時間がかかります。</small></p>
+</aside>
+</div>
+</main>
+<script src="../assets/print-cart.js?v=20261223-cart" data-root="../"></script>
+<script>
+function row(x,i){var e=TokunaviCart.esc;return '<div class="tk-item">'
++'<input type="checkbox" '+(x.sel?'checked':'')+' onchange="TokunaviCart.toggle('+i+',this.checked)" aria-label="選択">'
++'<div class="tk-thumb">A4<br>プリント</div>'
++'<div style="flex:1;min-width:180px"><b>'+e(x.title)+'</b><br><span class="tk-cat">'+e(x.cat)+'</span><br>'
++'<span class="tk-green">印刷可能（無料）</span><br>'
++'<button type="button" class="tk-link" onclick="TokunaviCart.remove('+i+')">削除</button> | '
++'<button type="button" class="tk-link" onclick="TokunaviCart.move('+i+',-1)">上へ移動</button> | '
++'<button type="button" class="tk-link" onclick="TokunaviCart.move('+i+',1)">下へ移動</button> | '
++(x.later?'<button type="button" class="tk-link" onclick="TokunaviCart.later('+i+',false)">カゴに戻す</button>'
+:'<button type="button" class="tk-link" onclick="TokunaviCart.later('+i+',true)">あとで印刷する</button>')
++'</div></div>'}
+window.__tkRenderCart=function(){var c=TokunaviCart.get();
+document.getElementById('items').innerHTML=c.map(function(x,i){return x.later?'':row(x,i)}).join('')||'<p>カゴは空です。プリントのページで「印刷カゴに入れる」を押してください。</p>';
+document.getElementById('later').innerHTML=c.map(function(x,i){return x.later?row(x,i):''}).join('')||'<p><small>ありません。</small></p>';
+var n=c.filter(function(x){return x.sel&&!x.later}).length;
+document.getElementById('selCount').textContent=n;
+document.getElementById('dl').textContent='まとめてPDFをダウンロード（'+n+'枚）';};
+document.getElementById('dl').addEventListener('click',async function(){
+var mode=document.querySelector('input[name=mode]:checked').value;
+var progWrap=document.getElementById('progWrap'),prog=document.getElementById('prog'),progText=document.getElementById('progText'),msg=document.getElementById('msg'),dl=this;
+progWrap.style.display='';dl.disabled=true;prog.value=0;
+try{await TokunaviCart.download(mode,function(i,total){progText.textContent='PDFを作成中...（'+i+'/'+total+'枚目）';prog.value=Math.round((i-1)/total*100)});
+prog.value=100;progText.textContent='完成しました。ダウンロードを確認してください。';}
+catch(e){msg.innerHTML=e.message==='empty'?'プリントを選んでください。':'<span style="color:#b12704">結合できませんでした。通信を確認して、もう一度試してください。</span>';progWrap.style.display='none';}
+dl.disabled=false;});
+__tkRenderCart();
+</script>
+</body>
+</html>

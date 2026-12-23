@@ -588,3 +588,16 @@ document.addEventListener("click",function(ev){if(!wrap.contains(ev.target))box.
 if(document.readyState==="loading")document.addEventListener("DOMContentLoaded",initLegacySearch);
 else initLegacySearch();
 })();
+
+/* ===== 印刷カゴ（2026-12-23）全ページ共通ヘッダー導線＋単元/分野ページの追加ボタン ===== */
+(function(){
+"use strict";
+var s=document.currentScript;
+var root=(s&&s.getAttribute("data-root"))||"";
+if(!document.querySelector('link[href*="print-cart.css"]')){
+ var l=document.createElement("link");l.rel="stylesheet";l.href=root+"assets/print-cart.css?v=20261223-cart";document.head.appendChild(l);
+}
+if(!window.__tkCartLoaded&&!document.querySelector('script[src*="print-cart.js"]')){
+ var j=document.createElement("script");j.src=root+"assets/print-cart.js?v=20261223-cart";j.setAttribute("data-root",root);document.head.appendChild(j);
+}
+})();
