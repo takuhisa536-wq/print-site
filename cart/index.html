@@ -43,7 +43,7 @@
 </aside>
 </div>
 </main>
-<script src="../assets/print-cart.js?v=20261223-cartprev" data-root="../"></script>
+<script src="../assets/print-cart.js?v=20261223-cart-clear" data-root="../"></script>
 <script>
 function row(x,i){var e=TokunaviCart.esc;return '<div class="tk-item">'
 +'<input type="checkbox" '+(x.sel?'checked':'')+' onchange="TokunaviCart.toggle('+i+',this.checked)" aria-label="選択">'
@@ -67,7 +67,7 @@ var mode=document.querySelector('input[name=mode]:checked').value;
 var progWrap=document.getElementById('progWrap'),prog=document.getElementById('prog'),progText=document.getElementById('progText'),msg=document.getElementById('msg'),dl=this;
 progWrap.style.display='';dl.disabled=true;prog.value=0;
 try{await TokunaviCart.download(mode,function(i,total){progText.textContent='PDFを作成中...（'+i+'/'+total+'枚目）';prog.value=Math.round((i-1)/total*100)});
-prog.value=100;progText.textContent='完成しました。ダウンロードを確認してください。';}
+prog.value=100;progText.textContent='完成しました。ダウンロードしたプリントはカゴから削除しました。';}
 catch(e){msg.innerHTML=e.message==='empty'?'プリントを選んでください。':'<span style="color:#b12704">結合できませんでした。通信を確認して、もう一度試してください。</span>';progWrap.style.display='none';}
 dl.disabled=false;});
 __tkRenderCart();

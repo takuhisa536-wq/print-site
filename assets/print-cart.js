@@ -51,6 +51,11 @@ window.TokunaviCart={
   a.href=URL.createObjectURL(new Blob([bytes],{type:"application/pdf"}));
   a.download="tokunavi-print-cart.pdf";document.body.appendChild(a);a.click();a.remove();
   setTimeout(function(){URL.revokeObjectURL(a.href)},4000);
+  /* ダウンロード成功後：ダウンロードした選択済みだけカゴから削除。
+     「あとで印刷する」と未選択は残す。失敗時（例外）はここに来ないので消えない。 */
+  var done={};sel.forEach(function(x){done[x.id]=true});
+  cart=cart.filter(function(x){return x.later||!x.sel||!done[x.id]});
+  save();
   return urls.length;
  }
 };
