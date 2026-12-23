@@ -347,6 +347,11 @@ var css=""
 +"html body .topbar{z-index:90}"
 +/* iOS Safariの入力時自動ズーム防止（スマホの検索入力は16px） */
 +"@media(max-width:767px){.tn-search input{font-size:16px}}"
++"/* ハンバーガーメニュー整理（2026-12-23）：部門ごとに分け、よく使うものを上へ */"
++".tn-menu-group h3,.menu-panel .menu-group h3{font-size:12px;letter-spacing:.06em;color:#5a7180;margin:12px 0 2px;padding:0 4px}"
++".tn-menu-group:first-child h3,.menu-panel .menu-group:first-child h3{margin-top:2px}"
++".tn-menu-panel .tn-menu-group a{padding:9px 4px}"
++".tn-menu-panel{max-height:calc(100vh - 60px);max-height:calc(100dvh - 60px);overflow-y:auto;overscroll-behavior:contain}"
 +"@media print{.tn-search,.tn-search-btn,.tn-portal-search,.tn-menu-btn,.tn-menu-panel,.topbar .top-quick,.topbar .tn-pc-quick{display:none!important}}";
 var style=document.createElement("style");style.textContent=css;document.head.appendChild(style);
 
@@ -448,27 +453,75 @@ var harvested=[];
 outer.querySelectorAll(".top-quick").forEach(function(a){a.style.color="#fff";});
 outer.querySelectorAll(".top-quick,.nav a").forEach(function(a){
 var key=a.href+"|"+a.textContent.trim();
-if(!harvested.some(function(x){return x.key===key;}))harvested.push({key:key,href:a.href,text:a.textContent.trim()});
+if(!harvested.some(function(x){return x.key===key;}))harvested.push({key:key,href:a.href,text:a.textContent.trim(),target:a.target||"",rel:a.rel||""});
 });
 [["トクナビ総合トップ",""],["小学生プリント","elementary/"],["中学生プリント","junior/"],
-["資格・就職対策プリント","shikaku/"],["プリント一覧","assets/units.html"]].forEach(function(pair){
-var href=new URL(root+pair[1],location.href).href;
+["資格・就職対策プリント","shikaku/"],["プリント一覧","assets/units.html"],["印刷カゴ","cart/"],
+["まとめ特集","matome/"],["ポスター","poster/"],["長期休み特集","holiday.html"]].forEach(function(pair){
+var href=new URL((root+pair[1])||"./",location.href).href;
 if(!harvested.some(function(x){return x.href===href;}))harvested.push({key:href+"|"+pair[0],href:href,text:pair[0]});
 });
+
+/* メニュー整理：既存リンクは消さず、部門ごとに分けて並べ替えるだけ */
+function menuGroupOf(x){
+var u;try{u=new URL(x.href,location.href);}catch(e){return "その他";}
+var path=u.pathname,hash=u.hash,search=u.search,text=x.text||"";
+if(text.indexOf("総合トップ")>=0||path==="/"||path==="/index.html")return "よく使う";
+if(path.indexOf("/cart/")>=0||text==="印刷カゴ")return "よく使う";
+if(text==="ランダム問題")return "よく使う";
+if(text==="プリント一覧"||text==="単元一覧"||text==="分野一覧"||text==="プリントを探す")return "よく使う";
+if(/assets\/(faq|contact|sitemap|privacy|terms)/.test(path)||
+hash==="#howto"||hash==="#usage"||hash==="#memo"||hash==="#/history"||
+text==="使い方"||text.indexOf("ご利用")>=0||text.indexOf("運営者")>=0||
+text.indexOf("よくある質問")>=0||text.indexOf("お問い合わせ")>=0||text.indexOf("サイトマップ")>=0||
+text.indexOf("プライバシー")>=0||text.indexOf("利用規約")>=0||text.indexOf("修正履歴")>=0)return "このサイトについて";
+if(/assets\/(calculator|cards|pomodoro|drill|print-guide)/.test(path)||
+path.indexOf("/matome/")>=0||path.indexOf("/poster/")>=0||path.indexOf("holiday")>=0||
+text.indexOf("電卓")>=0||text.indexOf("暗記カード")>=0||text.indexOf("ポモドーロ")>=0||
+text.indexOf("集中サポート")>=0||text.indexOf("印刷方法")>=0||text.indexOf("まとめ特集")>=0||
+text.indexOf("ポスター")>=0||text.indexOf("長期休み")>=0)return "便利機能";
+if(path.indexOf("/elementary/")>=0||text.indexOf("小学生")>=0||search.indexOf("grade=")>=0)return "小学生";
+if(path.indexOf("/shikaku/")>=0||search.indexOf("cert=")>=0||text.indexOf("資格")>=0||text.indexOf("就活")>=0)return "資格・就職対策";
+if(path.indexOf("/junior/")>=0||/assets\/(units|exam|eiken|kanken|suuken)/.test(path)||
+hash==="#grade1"||hash==="#grade2"||hash==="#grade3"||hash==="#kaisetsu"||
+text.indexOf("中学生")>=0||text==="受験対策"||text==="英語対策"||text==="漢字対策"||text==="数学対策")return "中学生";
+return "その他";
+}
+function buildGroupedMenu(container,links,groupClass){
+var order=["よく使う","小学生","中学生","資格・就職対策","便利機能","このサイトについて","その他"];
+var freqRank={"トクナビ総合トップ":0,"印刷カゴ":1,"ランダム問題":2,"プリント一覧":3,"単元一覧":4,"分野一覧":5,"プリントを探す":6};
+var seen={},uniq=[];
+links.forEach(function(x){
+if(!x.href||!x.text)return;
+var k=x.href+"|"+x.text;if(seen[k])return;seen[k]=1;uniq.push(x);
+});
+container.innerHTML="";
+order.forEach(function(g){
+var items=uniq.filter(function(x){return menuGroupOf(x)===g;});
+if(!items.length)return;
+if(g==="よく使う")items.sort(function(a,b){
+return (freqRank[a.text]==null?99:freqRank[a.text])-(freqRank[b.text]==null?99:freqRank[b.text]);});
+var div=document.createElement("div");div.className=groupClass;
+var h=document.createElement("h3");h.textContent=g;div.appendChild(h);
+items.forEach(function(x){
+var a=document.createElement("a");a.href=x.href;a.textContent=x.text;
+if(x.target)a.target=x.target;if(x.rel)a.rel=x.rel;
+div.appendChild(a);
+});
+container.appendChild(div);
+});
+return uniq.length;
+}
 var existingMenu=outer.querySelector(".menu-btn");
 var existingPanel=document.getElementById("siteMenu");
 if(existingMenu)header.insertBefore(existingMenu,header.firstChild);
 if(existingMenu&&existingPanel){
-var inPanel={};
-existingPanel.querySelectorAll("a").forEach(function(a){inPanel[a.href]=true;});
-var missing=harvested.filter(function(x){return !inPanel[x.href];});
-if(missing.length){
-var extra=document.createElement("div");extra.className="menu-group tn-mobile-extra";
-extra.innerHTML="<h3>メニュー</h3>"+missing.map(function(x){
-return '<a href="'+x.href+'">'+x.text+"</a>";}).join("");
+var panelLinks=[];
+existingPanel.querySelectorAll("a").forEach(function(a){
+panelLinks.push({href:a.href,text:a.textContent.trim(),target:a.target||"",rel:a.rel||""});
+});
 var grid=existingPanel.querySelector(".menu-grid")||existingPanel;
-grid.appendChild(extra);
-}
+buildGroupedMenu(grid,panelLinks.concat(harvested),"menu-group tn-menu-group");
 }else{
 var mbtn=document.createElement("button");
 mbtn.type="button";mbtn.className="tn-menu-btn";mbtn.setAttribute("aria-label","メニューを開く");
@@ -476,7 +529,7 @@ mbtn.setAttribute("aria-expanded","false");
 mbtn.innerHTML='<span class="tn-menu-bars" aria-hidden="true"><span></span><span></span><span></span></span>';
 var panel=document.createElement("nav");panel.className="tn-menu-panel";panel.hidden=true;
 panel.setAttribute("aria-label","サイトメニュー");
-panel.innerHTML=harvested.map(function(x){return '<a href="'+x.href+'">'+x.text+"</a>";}).join("");
+buildGroupedMenu(panel,harvested,"tn-menu-group");
 header.insertBefore(mbtn,header.firstChild);
 outer.appendChild(panel);
 mbtn.addEventListener("click",function(){
