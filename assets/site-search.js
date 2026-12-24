@@ -352,6 +352,7 @@ var css=""
 +".tn-menu-group:first-child h3,.menu-panel .menu-group:first-child h3{margin-top:2px}"
 +".tn-menu-panel .tn-menu-group a{padding:9px 4px}"
 +".tn-menu-panel{max-height:calc(100vh - 60px);max-height:calc(100dvh - 60px);overflow-y:auto;overscroll-behavior:contain}"
++"@media(max-width:767px){.topbar-in,.topbar.tn-plain{flex-wrap:nowrap!important}.tn-search-btn{order:96;margin-left:auto!important}.topbar .menu-btn,.tn-menu-btn{order:99}}"
 +"@media print{.tn-search,.tn-search-btn,.tn-portal-search,.tn-menu-btn,.tn-menu-panel,.topbar .top-quick,.topbar .tn-pc-quick{display:none!important}}";
 var style=document.createElement("style");style.textContent=css;document.head.appendChild(style);
 
@@ -648,9 +649,9 @@ else initLegacySearch();
 var s=document.currentScript;
 var root=(s&&s.getAttribute("data-root"))||"";
 if(!document.querySelector('link[href*="print-cart.css"]')){
- var l=document.createElement("link");l.rel="stylesheet";l.href=root+"assets/print-cart.css?v=20261223-cart-kaisetsu";document.head.appendChild(l);
+ var l=document.createElement("link");l.rel="stylesheet";l.href=root+"assets/print-cart.css?v=20261224-mobile-fix";document.head.appendChild(l);
 }
 if(!window.__tkCartLoaded&&!document.querySelector('script[src*="print-cart.js"]')){
- var j=document.createElement("script");j.src=root+"assets/print-cart.js?v=20261223-cart-kaisetsu";j.setAttribute("data-root",root);document.head.appendChild(j);
+ var j=document.createElement("script");j.src=root+"assets/print-cart.js?v=20261224-mobile-fix";j.setAttribute("data-root",root);document.head.appendChild(j);
 }
 })();
