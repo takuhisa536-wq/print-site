@@ -12,8 +12,9 @@ var cache=null,loading=null;
 function loadIndex(){
 if(cache)return Promise.resolve(cache);
 if(loading)return loading;
-loading=fetch(INDEX_URL).then(function(r){if(!r.ok)throw new Error(r.status);return r.json();})
-.then(function(j){cache=j;return j;});
+var aliasP=window.TN_CERT_ALIAS?Promise.resolve():new Promise(function(res){var sc=document.createElement("script");sc.src=root+"assets/cert-alias.js?v=20261225";sc.onload=res;sc.onerror=res;document.head.appendChild(sc);});
+loading=Promise.all([fetch(INDEX_URL).then(function(r){if(!r.ok)throw new Error(r.status);return r.json();}),aliasP])
+.then(function(a){cache=a[0];return a[0];});
 return loading;
 }
 function norm(s){
@@ -73,6 +74,7 @@ function variants(q){
 var out=[q],seen={};seen[q]=1;
 var list=ALIASES[q]||[];
 for(var i=0;i<list.length;i++){var v=norm(list[i]);if(v&&!seen[v]){seen[v]=1;out.push(v);}}
+if(window.TN_CERT_ALIAS&&window.TN_CERT_NAME){for(var id in window.TN_CERT_ALIAS){var words=(window.TN_CERT_ALIAS[id]+" "+window.TN_CERT_NAME[id]).split(/\s+/);for(var j=0;j<words.length;j++){if(norm(words[j])===q){var g=norm(window.TN_CERT_NAME[id]);if(g&&!seen[g]){seen[g]=1;out.push(g);}break;}}}}
 return out;
 }
 function stripGeneric(q){

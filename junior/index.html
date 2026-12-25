@@ -1360,7 +1360,7 @@ body{padding-bottom:calc(72px + env(safe-area-inset-bottom))}
 <section class="section" id="unit-list"><div class="section-head"><h2>単元一覧｜中1・中2・中3／5教科・全90単元</h2><p>単元を選ぶと、その単元だけのページが開きます。各単元のページに、プリント（1）〜（20）と仕上げの単元確認テストをまとめています。学年・教科・キーワードで絞り込めます。</p></div>
 <input type="search" class="search-input" id="kwSearch" placeholder="キーワードで探す" aria-label="キーワードで探す">
 <div class="filters" id="gradeFilters" role="group" aria-label="学年で絞り込む"><button type="button" class="on" data-filter="all">全部</button><button type="button" data-filter="1">中学1年</button><button type="button" data-filter="2">中学2年</button><button type="button" data-filter="3">中学3年</button></div>
-<div class="filters" id="subjFilters" role="group" aria-label="教科で絞り込む"><button type="button" class="on" data-subj="all">教科：全部</button><button type="button" data-subj="数学">数学</button><button type="button" data-subj="英語">英語</button><button type="button" data-subj="理科">理科</button><button type="button" data-subj="国語">国語</button><button type="button" data-subj="社会">社会</button><button type="button" data-subj="受験対策">受験対策</button><button type="button" data-subj="英語対策">英語対策</button></div>
+<div class="filters" id="subjFilters" role="group" aria-label="教科で絞り込む"><button type="button" class="on" data-subj="all">教科：全部</button><button type="button" data-subj="数学">数学</button><button type="button" data-subj="英語">英語</button><button type="button" data-subj="理科">理科</button><button type="button" data-subj="国語">国語</button><button type="button" data-subj="社会">社会</button><button type="button" data-subj="受験対策">受験対策</button><button type="button" data-subj="英語対策">英語対策</button><button type="button" data-subj="漢字対策">漢字対策</button><button type="button" data-subj="数学対策">数学対策</button></div>
 <p class="note" id="printCount" aria-live="polite"></p>
 <div class="open-help" id="openHelp" hidden><h3>ダウンロードしたファイルで見ている人へ</h3><p>いま見ているのは、アプリのプレビュー表示かもしれません。この表示ではクイズやタイマーなどの機能は動きませんが、問題はそのまま読めます。各カードの「単元ページを開く」を押してください。すべての機能を使うには、このファイルをSafariなどのブラウザで開いてください（ファイルを開いて、共有ボタンから「Safariで開く」「ブラウザで開く」などを選んでください）。</p></div>
 <script>if(location.protocol==='file:'){var oh=document.getElementById('openHelp');if(oh)oh.hidden=false;}</script>
@@ -3113,15 +3113,17 @@ var curGrade="all", curSubj="all", curKw="", curDiff="all";
 var SUBJCLS={"数学":"math","英語":"eng","理科":"sci","国語":"jpn","社会":"soc"};
 function render(){
 var list=document.getElementById('cardList'); if(!list) return; list.innerHTML="";
-if(curSubj==="受験対策"||curSubj==="英語対策"){
-var isExam=(curSubj==="受験対策");
+if(curSubj==="受験対策"||curSubj==="英語対策"||curSubj==="漢字対策"||curSubj==="数学対策"){
+var GUIDE={"受験対策":{pills:'<span class="pill orange">受験対策</span><span class="pill">高校入試</span><span class="pill">5教科</span>',h:"高校入試・受験対策｜5教科ミニ模試225問（15セット）",d:"受験対策は、この下にある専用コーナーに全75件を用意しています。教科ごとの絞り込みも、そちらでそのまま使えます。",href:"../assets/exam.html",label:"受験対策ページを開く",count:"受験対策は専用コーナーに全75件あります（ミニ模試225問）"},
+"英語対策":{pills:'<span class="pill orange">英語対策</span><span class="pill">5級〜2級</span><span class="pill">単語・文法・読解・リスニング</span>',h:"英語対策｜級別プリント80枚・単語・文法・読解600問＋音声リスニング200問",d:"英語対策は、専用ページに級別プリント80枚・全800問をまとめています。",href:"../assets/eiken.html",label:"英語対策ページを開く",count:"英語対策は専用ページにまとめています（プリント80枚・全800問）"},
+"漢字対策":{pills:'<span class="pill orange">漢字対策</span><span class="pill">5級・4級・3級</span><span class="pill">読み・書き取り</span>',h:"漢字対策｜5級・4級・3級の級別プリント",d:"漢字対策は、専用ページに級別プリントをまとめています。",href:"../assets/kanken.html",label:"漢字対策ページを開く",count:"漢字対策は専用ページにまとめています（5級・4級・3級）"},
+"数学対策":{pills:'<span class="pill orange">数学対策</span><span class="pill">3級・4級・5級</span><span class="pill">計算・文章題</span>',h:"数学対策｜3級・4級・5級の級別プリント",d:"数学対策は、専用ページに級別プリントをまとめています。",href:"../assets/suuken.html",label:"数学対策ページを開く",count:"数学対策は専用ページにまとめています（3級・4級・5級）"}};
 var gd=document.createElement('article'); gd.className='card';
-gd.innerHTML=isExam?'<div style="display:flex;gap:6px;flex-wrap:wrap"><span class="pill orange">受験対策</span><span class="pill">高校入試</span><span class="pill">5教科</span></div><h3>高校入試・受験対策｜5教科ミニ模試225問（15セット）</h3><p>受験対策は、この下にある専用コーナーに全75件を用意しています。教科ごとの絞り込みも、そちらでそのまま使えます。</p>':'<div style="display:flex;gap:6px;flex-wrap:wrap"><span class="pill orange">英語対策</span><span class="pill">5級〜2級</span><span class="pill">単語・文法・読解・リスニング</span></div><h3>英語対策｜級別プリント80枚・単語・文法・読解600問＋音声リスニング200問</h3><p>英語対策は、専用ページに級別プリント80枚・全800問をまとめています。</p>';
-var grow=document.createElement('div'); grow.className='card-btns';
-var ga=document.createElement('a'); ga.className='pdf'; ga.href=isExam?'../assets/exam.html':'../assets/eiken.html'; ga.textContent=isExam?'受験対策ページを開く':'英語対策ページを開く';
-
-grow.appendChild(ga); gd.appendChild(grow); list.appendChild(gd);
-var gpc=document.getElementById('printCount'); if(gpc){gpc.textContent=isExam?'受験対策は専用コーナーに全75件あります（ミニ模試225問）':'英語対策は専用ページにまとめています（プリント80枚・全800問）';}
+var gd0=GUIDE[curSubj];
+gd.innerHTML='<div style="display:flex;gap:6px;flex-wrap:wrap">'+gd0.pills+'</div><h3>'+gd0.h+'</h3><p>'+gd0.d+'</p>';
+var ga=document.createElement('a'); ga.className='pdf'; ga.href=gd0.href; ga.textContent=gd0.label;
+var gb=document.createElement('div'); gb.className='card-btns'; gb.appendChild(ga); gd.appendChild(gb); list.appendChild(gd);
+var gpc=document.getElementById('printCount'); if(gpc){gpc.textContent=gd0.count;}
 return;
 }
 function unitBase(u){return String(u||'').replace(/（\d+）\s*$/,'');}
@@ -3151,6 +3153,8 @@ gb.items=gb.items.concat(ga2.items); gb.repeats=gb.repeats.concat(ga2.repeats);
 delete allGroups[ka]; allOrder.splice(ai,1); ai--; break;
 }
 }
+var SUBJ_ORDER={'数学':0,'英語':1,'理科':2,'国語':3,'社会':4};
+allOrder.sort(function(a,b){var ga=allGroups[a],gb=allGroups[b];return (ga.grade-gb.grade)||(((SUBJ_ORDER[ga.subject]==null?9:SUBJ_ORDER[ga.subject]))-((SUBJ_ORDER[gb.subject]==null?9:SUBJ_ORDER[gb.subject])));});
 var visible={};
 PRINTS.filter(function(p){return (curGrade==="all"||p.grade==curGrade)&&(curSubj==="all"||p.subject===curSubj)&&(curDiff==="all"||diffOfItem(p)===curDiff)&&(!curKw||(p.title+p.unit+p.subject+p.description).indexOf(curKw)>=0);}).forEach(function(p){visible[p.grade+'|'+p.subject+'|'+baseOfItem(p)]=true;});
 /* 統合された別名グループに属する項目も、統合先のキーで見えるようにする */
@@ -3888,7 +3892,7 @@ window.__ensureJuniorFull=function(cb){
  if(window.__juniorFullLoading){window.__juniorFullQueue.push(cb);return;}
  window.__juniorFullLoading=true;window.__juniorFullQueue=[cb];
  var sc=document.createElement('script');
- sc.src='../assets/junior-full-data.js?v=20261224-light1';
+ sc.src='../assets/junior-full-data.js?v=20261225-fix1';
  sc.onload=function(){
   var F=window.__JUNIOR_FULL__||{};
   [['PRINTS',window.PRINTS],['TESTS',window.TESTS],['EIKEN',window.EIKEN]].forEach(function(pair){
