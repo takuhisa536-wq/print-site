@@ -7,12 +7,12 @@ var script=document.currentScript;
 var root=(script&&script.getAttribute("data-root"))||"";
 var section=(script&&script.getAttribute("data-section"))||"";
 var isPortal=script&&script.getAttribute("data-portal")==="1";
-var INDEX_URL=root+"assets/search-index.json?v=20261225-kisho";
+var INDEX_URL=root+"assets/search-index.json?v=20261226-denki3";
 var cache=null,loading=null;
 function loadIndex(){
 if(cache)return Promise.resolve(cache);
 if(loading)return loading;
-var aliasP=window.TN_CERT_ALIAS?Promise.resolve():new Promise(function(res){var sc=document.createElement("script");sc.src=root+"assets/cert-alias.js?v=20261225";sc.onload=res;sc.onerror=res;document.head.appendChild(sc);});
+var aliasP=window.TN_CERT_ALIAS?Promise.resolve():new Promise(function(res){var sc=document.createElement("script");sc.src=root+"assets/cert-alias.js?v=20261226";sc.onload=res;sc.onerror=res;document.head.appendChild(sc);});
 loading=Promise.all([fetch(INDEX_URL).then(function(r){if(!r.ok)throw new Error(r.status);return r.json();}),aliasP])
 .then(function(a){cache=a[0];return a[0];});
 return loading;
@@ -58,7 +58,7 @@ var ALIASES={
 "ふていし":["不定詞"],"じゅどうたい":["受け身"],"うけみ":["受け身"],"ひかく":["比較"],
 "せつぞくし":["接続詞"],"じょどうし":["助動詞"],
 /* 資格：読み・正式名称⇔一般名（候補には表示されない） */
-"きけんぶつ":["危険物"],"おつよん":["乙4"],"ほいくし":["保育対策"],"きしょうよほうし":["天気予報対策"],"気象予報士":["天気予報対策"],"気象予報士試験":["天気予報対策"],"保育士":["保育対策"],"保育士試験":["保育対策"],"かんぎょう":["管理業務"],"かんりぎょうむしゅにんしゃ":["管理業務"],"まんしょんかんり":["管理業務"],"管理業務主任者":["管理業務"],"おつし":["乙4"],"おつろく":["乙6"],
+"きけんぶつ":["危険物"],"おつよん":["乙4"],"ほいくし":["保育対策"],"きしょうよほうし":["天気予報対策"],"でんけんさんしゅ":["電気主任対策"],"電験三種":["電気主任対策"],"電験3種":["電気主任対策"],"電気主任技術者":["電気主任対策"],"第三種電気主任技術者":["電気主任対策"],"気象予報士":["天気予報対策"],"気象予報士試験":["天気予報対策"],"保育士":["保育対策"],"保育士試験":["保育対策"],"かんぎょう":["管理業務"],"かんりぎょうむしゅにんしゃ":["管理業務"],"まんしょんかんり":["管理業務"],"管理業務主任者":["管理業務"],"おつし":["乙4"],"おつろく":["乙6"],
 "でんきこうじ":["電気工事"],"でんこー":["電気工事"],"かいごふくし":["介護福祉"],
 "えいせいかんり":["衛生管理"],"ちょうりし":["調理"],"しゃろうし":["社労士"],
 "たくけん":["宅建"],"ぎょうせいしょし":["行政書士"],"うんこうかんり":["運行管理"],

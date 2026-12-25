@@ -76,7 +76,7 @@
 - [利用規約・免責事項](https://tokunavi.work/assets/terms.html)
 - [お問い合わせ](https://tokunavi.work/assets/contact.html)
 
-- [本番形式テストプリント](https://tokunavi.work/shikaku/mock.html): 資格・就職対策21件の本番形式テスト（印刷可、答え・解説つき）
+- [本番形式テストプリント](https://tokunavi.work/shikaku/mock.html): 資格・就職対策22件の本番形式テスト（印刷可、答え・解説つき）
 
 - [危険物対策プリント乙4](https://tokunavi.work/shikaku/bunya.html?cert=otsu4): 危険物乙4対策、6分野・解説12枚・筆記120枚・ランダム600問（非公式）
 - [電気工事対策プリント2種](https://tokunavi.work/shikaku/bunya.html?cert=denki2): 第二種電気工事士 学科対策、6分野・解説12枚・筆記120枚・ランダム600問（技能は知識範囲、非公式）
@@ -91,3 +91,4 @@
 - [管理業務対策プリント](https://tokunavi.work/shikaku/bunya.html?cert=kangyo): 管理業務主任者試験対策、6分野・解説12枚・筆記120枚・ランダム600問（適正化法・区分所有法・会計・維持保全重点、非公式）
 - [保育対策プリント](https://tokunavi.work/shikaku/bunya.html?cert=hoiku): 保育士試験対策、6分野・解説12枚・筆記120枚・ランダム600問（発達・福祉・保健・栄養・表現重点、非公式）
 - [天気予報対策プリント](https://tokunavi.work/shikaku/bunya.html?cert=kisho): 気象予報士試験対策、6分野・解説12枚・筆記120枚・ランダム600問（大気・観測・数値予報・災害重点、非公式）
+- [電気主任対策プリント3種](https://tokunavi.work/shikaku/bunya.html?cert=denki3): 第三種電気主任技術者試験対策、6分野・解説12枚・筆記120枚・ランダム600問（理論・電力・機械・法規重点、非公式）
