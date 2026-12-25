@@ -263,8 +263,18 @@ body{padding-bottom:calc(72px + env(safe-area-inset-bottom))}
 }
 </style>
 <link rel="preload" as="script" href="../assets/site-search.js?v=20261223-menu-groups"><style id="tn-header-critical">html body .topbar a.top-quick,html body .topbar a.tn-pc-quick{color:#fff!important}@media(max-width:767px){html body .topbar .top-quick:not(.top-quick-sub),html body .topbar .top-quick.top-quick-sub,html body .topbar .nav,html body .topbar .theme-toggle{display:none!important}.topbar-in{gap:4px;flex-wrap:nowrap}.topbar .logo{flex:none;white-space:nowrap;min-width:0;font-size:12.5px!important;gap:4px}.topbar .logo img{height:23px!important;width:auto}.topbar-actions{gap:2px;flex:none;margin-left:auto;flex-wrap:nowrap}.topbar .menu-btn{flex:0 0 34px;min-width:34px;order:99}.tn-search-placeholder{display:inline-flex!important;align-items:center;justify-content:center;flex:0 0 38px;width:38px;min-width:38px;min-height:38px;padding:8px 7px;margin-left:auto;border:none;background:transparent;color:#0f3b4d;line-height:0;order:98}.topbar-actions .tn-search-placeholder{margin-left:0}}@media(min-width:768px){.tn-search-placeholder{display:none!important}}</style>
+<style>/* random loading spinner 2026-12-25 */
+#tnLoading{position:fixed;inset:0;z-index:9999;background:#fff;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px;padding:16px;box-sizing:border-box;text-align:center}
+#tnLoading[hidden]{display:none!important}
+#tnLoading .tn-spinner{width:48px;height:48px;border-radius:50%;border:5px solid var(--line,#dde6ea);border-top-color:var(--teal,#0e7c6b);animation:tn-spin .8s linear infinite}
+#tnLoading p{margin:0;color:var(--navy,#0f3b4d);font-weight:800;font-size:15px}
+@keyframes tn-spin{to{transform:rotate(360deg)}}
+@media (prefers-reduced-motion: reduce){#tnLoading .tn-spinner{animation-duration:2s}}
+</style>
 </head>
 <body>
+<div id="tnLoading" hidden role="status" aria-live="polite"><div class="tn-spinner" aria-hidden="true"></div><p>読み込み中…</p></div>
+<script>window.__tnLoadingTimer=null;window.__tnShowLoading=function(){var e=document.getElementById('tnLoading');if(!e)return;e.hidden=false;clearTimeout(window.__tnLoadingTimer);window.__tnLoadingTimer=setTimeout(function(){e.hidden=true;var er=document.getElementById('loadError');if(er)er.hidden=false;var pc=document.getElementById('poolCount');if(pc)pc.textContent='';},30000);};window.__tnHideLoading=function(){var e=document.getElementById('tnLoading');if(e)e.hidden=true;clearTimeout(window.__tnLoadingTimer);};if(new URLSearchParams(location.search).get('start')==='1')window.__tnShowLoading();</script>
 <div class="topbar"><span class="logo"><a href="../" aria-label="トクナビ総合トップ"><img src="../assets/tokunavi-logo.svg" alt="トクナビ" width="105" height="34"></a><a href="../junior/index.html" style="color:inherit;text-decoration:none">中学生プリント</a></span><button type="button" class="tn-search-placeholder" aria-label="検索を開く" aria-hidden="true" tabindex="-1"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true" focusable="false" width="20" height="20"><circle cx="11" cy="11" r="7"></circle><path d="M16.5 16.5 21 21"></path></svg></button></div>
 <script src="../assets/site-search.js?v=20261223-menu-groups" data-root="../" data-section="junior"></script>
 <main class="wrap">
@@ -1261,7 +1271,7 @@ function startGame(drawn) {
   stopQuestionTimer(); bgmStop();
   game = { drawn: drawn, idx: 0, score: 0, streak: 0, bestStreak: 0, results: [], answered: false, timerId: null, qStart: 0, duration: 0 };
   rankSaved = false; selectedName = "";
-  document.getElementById("setupView").hidden = true;
+  __tnHideLoading(); document.getElementById("setupView").hidden = true;
   document.getElementById("quizView").hidden = false;
   document.getElementById("resultBox").hidden = true;
   document.getElementById("gameRoot").hidden = false;
@@ -1623,6 +1633,7 @@ document.getElementById('changeBtn').addEventListener('click', function () {
 if (typeof PRINTS === 'undefined' || typeof TESTS === 'undefined' || typeof SUKEN === 'undefined' || typeof KANKEN === 'undefined' || typeof EIKEN === 'undefined') {
   document.getElementById('poolCount').textContent = '';
   document.getElementById('loadError').hidden = false;
+  __tnHideLoading();
 } else {
   PRINTS = PRINTS.filter(function (p) { return (p.kind || 'print') === 'print'; });
   buildPool();
@@ -1640,7 +1651,7 @@ if (typeof PRINTS === 'undefined' || typeof TESTS === 'undefined' || typeof SUKE
     if (!rFound) { var alt = POOL.filter(function (e) { return e.unit === rUnit; })[0]; if (alt) rKey = multiKey(alt), rFound = true; }
     if (rFound) { multiSelected[rKey] = 1; refreshMultiUnits(); refreshCount(); }
   }
-  if (rp.get('start') === '1' && filteredPool().length) startQuiz();
+  if (rp.get('start') === '1' && filteredPool().length) startQuiz(); else __tnHideLoading();
   fetch('exam.html').then(function (res) {
     return res.ok ? res.text() : '';
   }).catch(function () { return ''; }).then(function (text) {
