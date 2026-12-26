@@ -47,6 +47,9 @@ h1{font-size:clamp(34px,10vw,48px);line-height:1.05;text-align:center;margin:12p
 label{display:block;font-size:16px;font-weight:900;margin:16px 0 8px}
 input{width:100%;font-size:28px;font-weight:900;padding:16px;border:3px solid #111827;border-radius:16px;text-align:right;background:#fffdf5;color:#111827}
 input:focus{outline:4px solid #ffd23f;outline-offset:2px}
+.coin-input{position:relative}
+.coin-input input{padding-right:66px}
+.coin-input .unit{position:absolute;right:18px;top:50%;transform:translateY(-50%);font-size:25px;font-weight:1000;color:#d81b60;pointer-events:none}
 .btn{display:block;width:100%;border:3px solid #111827;border-radius:18px;padding:19px;font-size:21px;font-weight:1000;background:linear-gradient(180deg,#ff4d6d,#e11d48);color:#fff;margin-top:18px;cursor:pointer;box-shadow:0 7px 0 #111827;text-shadow:1px 2px 0 rgba(0,0,0,.35)}
 .btn:active{transform:translateY(4px);box-shadow:0 3px 0 #111827}
 .today{text-align:center;font-size:19px;font-weight:900}
@@ -109,7 +112,7 @@ function render(){
     return;
   }
   if(!s){
-    $('app').innerHTML=header()+'<div class="card"><label>三が日までの目標総コイン（万コイン）</label><input id="goal" type="number" inputmode="numeric" min="0" step="1" placeholder="例 200"><label>今の所持コイン（万コイン）</label><input id="now" type="number" inputmode="numeric" min="0" step="1" placeholder="例 120"><button class="btn" id="start">目標を立てる</button></div>';
+    $('app').innerHTML=header()+'<div class="card"><label for="goal">三が日までの目標総コイン</label><div class="coin-input"><input id="goal" type="number" inputmode="numeric" min="0" step="1" placeholder="例 200" aria-label="三が日までの目標総コイン（万コイン）"><span class="unit" aria-hidden="true">万</span></div><label for="now">今の所持コイン</label><div class="coin-input"><input id="now" type="number" inputmode="numeric" min="0" step="1" placeholder="例 120" aria-label="今の所持コイン（万コイン）"><span class="unit" aria-hidden="true">万</span></div><button class="btn" id="start">目標を立てる</button></div>';
     $('start').onclick=()=>{
       const goal=+$('goal').value,now=+$('now').value;
       if(!Number.isInteger(goal)||!Number.isInteger(now)||now<0||goal<=now){showMsg('目標と今のコインは0以上の整数（万単位）で、目標を今より多く入れてね。');return}
@@ -129,7 +132,7 @@ function render(){
   $('app').innerHTML=header()
     +'<div class="card"><div class="today">'+goalLabel+goalBody+'</div>'
     +(done?'<p style="text-align:center;font-weight:700;color:#3bb273">今日の分は記録済み。おつかれさま！</p>':'')
-    +'<label>今の所持総コイン（万コイン）</label><input id="cur" type="number" inputmode="numeric" min="0" step="1" placeholder="例 300"'+(done?' value="'+s.last+'"':'')+'><button class="btn" id="ok">今のコイン数を記録／訂正</button><p class="hint">稼げた日も稼げなかった日も、今のコイン数を入れるだけ。記録した後に増減したら、同じボタンで直せるよ。遅れが10万以上なら、明日の目標は通常ペースに繰り越し+10万を反映するよ。</p><button class="btn sub" id="ocrBtn">スクショからコイン数を読み取る</button><input id="ocrFile" type="file" accept="image/*" hidden><p class="hint">ツムツムの画面スクショを選ぶか、この画面に貼り付けてもOK。画像はこの端末の中だけで処理するよ。</p><div id="ocrStatus" class="hint" role="status"></div><img id="ocrPreview" alt="選んだスクショ" style="display:none;max-width:100%;border-radius:12px;margin-top:8px">'
+    +'<label for="cur">今の所持総コイン</label><div class="coin-input"><input id="cur" type="number" inputmode="numeric" min="0" step="1" placeholder="例 300" aria-label="今の所持総コイン（万コイン）"'+(done?' value="'+s.last+'"':'')+'><span class="unit" aria-hidden="true">万</span></div><button class="btn" id="ok">今のコイン数を記録／訂正</button><p class="hint">稼げた日も稼げなかった日も、今のコイン数を入れるだけ。記録した後に増減したら、同じボタンで直せるよ。遅れが10万以上なら、明日の目標は通常ペースに繰り越し+10万を反映するよ。</p><button class="btn sub" id="ocrBtn">スクショからコイン数を読み取る</button><input id="ocrFile" type="file" accept="image/*" hidden><p class="hint">ツムツムの画面スクショを選ぶか、この画面に貼り付けてもOK。画像はこの端末の中だけで処理するよ。</p><div id="ocrStatus" class="hint" role="status"></div><img id="ocrPreview" alt="選んだスクショ" style="display:none;max-width:100%;border-radius:12px;margin-top:8px">'
     +'</div>'
     +'<div class="card"><div class="stats"><div>今のコイン<b>'+fmt(s.last)+' 万</b></div><div>目標<b>'+fmt(s.goal)+' 万</b></div><div>あと<b>'+fmt(Math.max(0,s.goal-s.last))+' 万</b></div><div>貯めた合計<b>'+fmt(s.totalSaved)+' 万</b></div></div></div>';
   const applyCoins=(cur,correction)=>{
