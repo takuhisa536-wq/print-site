@@ -45,11 +45,7 @@ input{width:100%;font-size:22px;padding:14px;border:2px solid #f3c6d3;border-rad
 .btn:active{transform:scale(.98)}
 .today{text-align:center;font-size:16px}
 .today b{display:block;font-size:40px;color:#e75480;margin:6px 0}
-.ox{display:flex;gap:16px;margin-top:18px}
-.ox button{flex:1;border:0;border-radius:24px;padding:34px 0;font-size:64px;font-weight:800;cursor:pointer;color:#fff}
-.ox button:active{transform:scale(.96)}
-.maru{background:#3bb273}
-.batsu{background:#e75480}
+.btn.sub{background:#fff;color:#e75480;border:2px solid #f3c6d3;font-size:17px;padding:14px}
 .msg{background:#fff8e6;border:2px solid #ffd98a;border-radius:14px;padding:14px;font-size:15px;line-height:1.7;margin-bottom:16px;display:none}
 .stats{display:grid;grid-template-columns:1fr 1fr;gap:10px;font-size:13px;color:#666;text-align:center}
 .stats b{display:block;font-size:19px;color:#333;margin-top:2px}
@@ -110,35 +106,29 @@ function render(){
   const goalLabel=done?(remainDays>0?'明日の目標':'三が日まであと少し'):'今日の目標';
   $('app').innerHTML=header()
     +'<div class="card"><div class="today">'+goalLabel+(remainDays>0?'<b>'+fmt(todayGoal)+' 万コイン</b>'+(s.carry?'（うち繰り越し +'+fmt(s.carry)+' 万）':''):'<b>明日は三が日！</b>')+'</div>'
-    +(done?'<p style="text-align:center;font-weight:700;color:#3bb273">今日の分は記録済み。おつかれさま！</p>'
-      :'<div class="ox"><button class="maru" id="maru">○</button><button class="batsu" id="batsu">×</button></div><p class="hint">稼げたら○、稼げなかったら×</p>')
-    +'<div id="form"></div></div>'
+    +(done?'<p style="text-align:center;font-weight:700;color:#3bb273">今日の分は記録済み。おつかれさま！</p>':'')
+    +'<label>今の所持総コイン（万コイン）</label><input id="cur" type="number" inputmode="numeric" placeholder="例 300"'+(done?' value="'+s.last+'"':'')+'><button class="btn" id="ok">今のコイン数を記録／訂正</button><p class="hint">稼げた日も稼げなかった日も、今のコイン数を入れるだけ。記録した後に増減したら、同じボタンで直せるよ。遅れが10万以上なら明日の目標に自動で+10万するよ。</p>'
+    +'</div>'
     +'<div class="card"><div class="stats"><div>今のコイン<b>'+fmt(s.last)+' 万</b></div><div>目標<b>'+fmt(s.goal)+' 万</b></div><div>あと<b>'+fmt(Math.max(0,s.goal-s.last))+' 万</b></div><div>貯めた合計<b>'+fmt(s.totalSaved)+' 万</b></div></div></div>';
-  if(done)return;
-  const ask=(label,fn)=>{
-    $('form').innerHTML='<label>'+label+'</label><input id="cur" type="number" inputmode="numeric" placeholder="例 300"><button class="btn" id="ok">記録する</button>';
-    $('cur').focus();
-    $('ok').onclick=()=>{const cur=+$('cur').value;if(!cur){showMsg('コイン数を入れてね。');return}fn(cur)};
-  };
-  $('maru').onclick=()=>ask('今の所持総コインは？（万コイン）',cur=>{
+  const applyCoins=(cur,correction)=>{
     const diff=cur-s.last;
-    s.totalSaved+=diff;s.last=cur;s.carry=0;s.doneDate=dateKey(today());save();
-    const diffMsg=diff>0?'前回から <b>'+fmt(diff)+' 万コイン</b> 増えたね。':diff<0?'前回から <b>'+fmt(-diff)+' 万コイン</b> 減ってるね。':'前回と同じコイン数だね。';
-    showMsg(diffMsg+'貯めた合計は <b>'+fmt(s.totalSaved)+' 万コイン</b>。');render();
-  });
-  $('batsu').onclick=()=>ask('今あるコイン数は？（万コイン）',cur=>{
+    s.last=cur;s.totalSaved=cur-s.start;s.doneDate=dateKey(today());
     const startDay=parseDay(s.startDate);
     const totalDays=Math.max(1,Math.round((targetJan1()-startDay)/864e5));
     const elapsed=Math.min(totalDays,Math.max(1,Math.round((today()-startDay)/864e5)+1));
     const shouldBe=s.start+(s.goal-s.start)*elapsed/totalDays;
     const shortage=shouldBe-cur;
-    s.last=cur;s.doneDate=dateKey(today());
-    const remainDays=Math.max(0,daysLeft()-1);
-    if(shortage>=10){s.carry=10;save();const tomorrow=remainDays>0?Math.ceil(Math.max(0,s.goal-cur)/remainDays)+10:0;showMsg('今日の分まで含めると、本来は今ごろ <b>'+fmt(shouldBe)+' 万コイン</b> のはずで、<b>'+fmt(shortage)+' 万コイン</b> 足りてないね。'+(remainDays>0?'明日の目標は残りから計算し直して <b>'+fmt(tomorrow)+' 万コイン</b>（繰り越し +10 万込み）だよ。':'明日は三が日だよ。'));}
-    else if(shortage>0){s.carry=0;save();showMsg('今日の分まで含めると、本来は今ごろ <b>'+fmt(shouldBe)+' 万コイン</b> で、<b>'+fmt(shortage)+' 万コイン</b> だけ遅れてるね。明日少し多めに稼げば取り返せるよ。');}
-    else{s.carry=0;save();showMsg('今日の分まで含めても、本来の <b>'+fmt(shouldBe)+' 万コイン</b> に届いてるね。遅れてないから、明日も通常ペースで大丈夫。');}
-    render();
-  });
+    s.carry=shortage>=10?10:0;save();
+    const rd=Math.max(0,daysLeft()-1);
+    const tomorrow=rd>0?Math.ceil(Math.max(0,s.goal-cur)/rd)+s.carry:0;
+    let m=correction?'コイン数を <b>'+fmt(cur)+' 万コイン</b> に訂正したよ。貯めた合計は <b>'+fmt(s.totalSaved)+' 万コイン</b>。'
+      :(diff>0?'前回から <b>'+fmt(diff)+' 万コイン</b> 増えたね。':diff<0?'前回から <b>'+fmt(-diff)+' 万コイン</b> 減ってるね。':'前回と同じコイン数だね。')+'貯めた合計は <b>'+fmt(s.totalSaved)+' 万コイン</b>。';
+    if(shortage>=10)m+='<br>今日の分まで含めると本来は今ごろ <b>'+fmt(shouldBe)+' 万コイン</b> のはずで、<b>'+fmt(shortage)+' 万コイン</b> 足りてないね。'+(rd>0?'明日の目標は <b>'+fmt(tomorrow)+' 万コイン</b>（繰り越し +10 万込み）だよ。':'');
+    else if(shortage>0)m+='<br>本来の <b>'+fmt(shouldBe)+' 万コイン</b> より <b>'+fmt(shortage)+' 万コイン</b> だけ遅れてるね。明日少し多めに稼げば取り返せるよ。';
+    else m+='<br>本来の <b>'+fmt(shouldBe)+' 万コイン</b> に届いてるね。遅れてないから、明日も通常ペースで大丈夫。';
+    showMsg(m);render();
+  };
+  $('ok').onclick=()=>{const cur=+$('cur').value;if(!cur){showMsg('コイン数を入れてね。');return}applyCoins(cur,done)};
 }
 const NKEY='tsum_notify_v1';
 let ns={enabled:false,last:''};try{ns=Object.assign(ns,JSON.parse(localStorage.getItem(NKEY)))}catch(e){}
