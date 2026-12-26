@@ -7,7 +7,7 @@ var script=document.currentScript;
 var root=(script&&script.getAttribute("data-root"))||"";
 var section=(script&&script.getAttribute("data-section"))||"";
 var isPortal=script&&script.getAttribute("data-portal")==="1";
-var INDEX_URL=root+"assets/search-index.json?v=20261226-cert-seo";
+var INDEX_URL=root+"assets/search-index.json?v=20261226-youji";
 var cache=null,loading=null;
 function loadIndex(){
 if(cache)return Promise.resolve(cache);
@@ -63,7 +63,7 @@ var ALIASES={
 "えいせいかんり":["衛生管理"],"ちょうりし":["調理"],"しゃろうし":["社労士"],
 "たくけん":["宅建"],"ぎょうせいしょし":["行政書士"],"うんこうかんり":["運行管理"],
 "しょうぼうせつび":["消防設備"],"ちんたいかんり":["賃貸管理"],"こくないりょこう":["国内旅行"],
-"ぼき":["簿記"],"えふぴー":["お金の資格"],"あいてぃーぱすぽーと":["IT基礎"],
+"みしゅうがくじ":["未就学児"],"ねんちょう":["年長"],"にゅうがくじゅんび":["入学準備"],"なぞりがき":["なぞり書き"],"かきじゅん":["書き順"],"うんぴつ":["運筆","なぞり書き"],"ようじ":["未就学児","年長"],"ぼき":["簿記"],"えふぴー":["お金の資格"],"あいてぃーぱすぽーと":["IT基礎"],
 "危険物取扱者":["危険物"],"調理師":["調理"],"介護福祉士":["介護福祉"],
 "衛生管理者":["衛生管理"],"電気工事士":["電気工事"],"運行管理者":["運行管理"],
 "消防設備士":["消防設備"],"賃貸不動産経営管理士":["賃貸管理"],
@@ -441,7 +441,7 @@ Array.prototype.forEach.call(header.children,function(el){
 if(el!==hs.wrap&&el!==btn)el.classList.add("tn-hide-mobile","tn-hide-pc");
 });
 var dept={"elementary":["小学生プリント","elementary/"],"junior":["中学生プリント","junior/"],
-"shikaku":["資格・就職対策プリント","shikaku/"],"kentei":["中学生プリント","junior/"]}[section]||["トクナビ",""];
+"shikaku":["資格・就職対策プリント","shikaku/"],"youji":["未就学児プリント","youji/"],"kentei":["中学生プリント","junior/"]}[section]||["トクナビ",""];
 var brand=document.createElement("span");brand.className="tn-mobile-brand";
 brand.innerHTML='<a href="'+root+'" aria-label="トクナビ総合トップ"><img src="'+root+'assets/tokunavi-logo.svg" alt="トクナビ"></a>'
 +'<a href="'+root+dept[1]+'">'+dept[0]+'</a>';
@@ -458,7 +458,7 @@ outer.querySelectorAll(".top-quick,.nav a").forEach(function(a){
 var key=a.href+"|"+a.textContent.trim();
 if(!harvested.some(function(x){return x.key===key;}))harvested.push({key:key,href:a.href,text:a.textContent.trim(),target:a.target||"",rel:a.rel||""});
 });
-[["トクナビ総合トップ",""],["小学生プリント","elementary/"],["中学生プリント","junior/"],
+[["トクナビ総合トップ",""],["未就学児プリント","youji/"],["小学生プリント","elementary/"],["中学生プリント","junior/"],
 ["資格・就職対策プリント","shikaku/"],["プリント一覧","assets/units.html"],["印刷カゴ","cart/"],
 ["まとめ特集","matome/"],["ポスター","poster/"],["長期休み特集","holiday.html"]].forEach(function(pair){
 var href=new URL((root+pair[1])||"./",location.href).href;
@@ -483,6 +483,7 @@ path.indexOf("/matome/")>=0||path.indexOf("/poster/")>=0||path.indexOf("holiday"
 text.indexOf("電卓")>=0||text.indexOf("暗記カード")>=0||text.indexOf("ポモドーロ")>=0||
 text.indexOf("集中サポート")>=0||text.indexOf("印刷方法")>=0||text.indexOf("まとめ特集")>=0||
 text.indexOf("ポスター")>=0||text.indexOf("長期休み")>=0)return "便利機能";
+if(path.indexOf("/youji/")>=0||text.indexOf("未就学児")>=0)return "未就学児";
 if(path.indexOf("/elementary/")>=0||text.indexOf("小学生")>=0||search.indexOf("grade=")>=0)return "小学生";
 if(path.indexOf("/shikaku/")>=0||search.indexOf("cert=")>=0||text.indexOf("資格")>=0||text.indexOf("就活")>=0)return "資格・就職対策";
 if(path.indexOf("/junior/")>=0||/assets\/(units|exam|eiken|kanken|suuken)/.test(path)||
@@ -491,7 +492,7 @@ text.indexOf("中学生")>=0||text==="受験対策"||text==="英語対策"||text
 return "その他";
 }
 function buildGroupedMenu(container,links,groupClass){
-var order=["よく使う","小学生","中学生","資格・就職対策","便利機能","このサイトについて","その他"];
+var order=["よく使う","未就学児","小学生","中学生","資格・就職対策","便利機能","このサイトについて","その他"];
 var freqRank={"トクナビ総合トップ":0,"印刷カゴ":1,"ランダム問題":2,"プリント一覧":3,"単元一覧":4,"分野一覧":5,"プリントを探す":6};
 var seen={},uniq=[];
 links.forEach(function(x){
