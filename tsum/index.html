@@ -56,8 +56,10 @@ function today(){const d=new Date();d.setHours(0,0,0,0);return d}
 function targetJan1(){const t=today();const y=t.getFullYear();if(t>new Date(y,0,3))return new Date(y+1,0,1);return new Date(y,0,1)}
 function daysLeft(){return Math.round((targetJan1()-today())/864e5)}
 function inSanganichi(){const t=today();return t.getMonth()===0&&t.getDate()<=3}
+function dateKey(d){return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0')}
+function parseDay(v){if(!v)return today();const d=new Date(v);d.setHours(0,0,0,0);return d}
 let s=null;try{s=JSON.parse(localStorage.getItem(KEY))}catch(e){}
-if(s&&s.unit!=='man'){['goal','start','last','totalSaved','carry'].forEach(k=>{if(s[k])s[k]=Math.round(s[k]/10000)});s.unit='man';localStorage.setItem(KEY,JSON.stringify(s))}
+if(s&&s.unit!=='man'){if(s.goal>=10000)['goal','start','last','totalSaved','carry'].forEach(k=>{if(s[k])s[k]=Math.round(s[k]/10000)});s.unit='man';localStorage.setItem(KEY,JSON.stringify(s))}
 function save(){localStorage.setItem(KEY,JSON.stringify(s))}
 function showMsg(t){const m=$('msg');m.innerHTML=t;m.style.display='block'}
 function header(){
@@ -73,17 +75,19 @@ function render(){
       const goal=+$('goal').value,now=+$('now').value;
       if(!goal||goal<=now){showMsg('目標は今のコインより多く入れてね。');return}
       const d=Math.max(1,daysLeft());
-      s={unit:'man',goal:goal,start:now,last:now,startDate:today().toISOString(),totalSaved:0,carry:0,doneDate:''};
-      save();showMsg('1日あたり <b>'+fmt((goal-now)/d)+' 万コイン</b> 稼げば届くよ。');render();
+      s={unit:'man',goal:goal,start:now,last:now,startDate:dateKey(today()),totalSaved:0,carry:0,doneDate:''};
+      save();const perDay=(goal-now)/d;showMsg('目標 <b>'+fmt(goal)+' 万コイン</b>、1日あたり <b>'+fmt(perDay)+' 万コイン</b> 稼げば届くよ。'+(perDay>=100?'<br>かなりきついペースだよ。目標の桁が合ってるか確認してね。':''));render();
     };
     return;
   }
   const d=Math.max(1,daysLeft());
-  const base=Math.ceil((s.goal-s.last)/d);
+  const done=s.doneDate===dateKey(today())||s.doneDate===today().toISOString();
+  const remainDays=done?Math.max(0,d-1):d;
+  const base=remainDays>0?Math.ceil(Math.max(0,s.goal-s.last)/remainDays):0;
   const todayGoal=base+(s.carry||0);
-  const done=s.doneDate===today().toISOString();
+  const goalLabel=done?(remainDays>0?'明日の目標':'三が日まであと少し'):'今日の目標';
   $('app').innerHTML=header()
-    +'<div class="card"><div class="today">今日の目標<b>'+fmt(todayGoal)+' 万コイン</b>'+(s.carry?'（うち繰り越し +'+fmt(s.carry)+' 万）':'')+'</div>'
+    +'<div class="card"><div class="today">'+goalLabel+(remainDays>0?'<b>'+fmt(todayGoal)+' 万コイン</b>'+(s.carry?'（うち繰り越し +'+fmt(s.carry)+' 万）':''):'<b>明日は三が日！</b>')+'</div>'
     +(done?'<p style="text-align:center;font-weight:700;color:#3bb273">今日の分は記録済み。おつかれさま！</p>'
       :'<div class="ox"><button class="maru" id="maru">○</button><button class="batsu" id="batsu">×</button></div><p class="hint">稼げたら○、稼げなかったら×</p>')
     +'<div id="form"></div></div>'
@@ -96,17 +100,21 @@ function render(){
   };
   $('maru').onclick=()=>ask('今の所持総コインは？（万コイン）',cur=>{
     const diff=cur-s.last;
-    s.totalSaved+=diff;s.last=cur;s.carry=0;s.doneDate=today().toISOString();save();
-    showMsg('昨日から <b>'+fmt(diff)+' 万コイン</b> 増えたね。貯めた合計は <b>'+fmt(s.totalSaved)+' 万コイン</b>。');render();
+    s.totalSaved+=diff;s.last=cur;s.carry=0;s.doneDate=dateKey(today());save();
+    const diffMsg=diff>0?'前回から <b>'+fmt(diff)+' 万コイン</b> 増えたね。':diff<0?'前回から <b>'+fmt(-diff)+' 万コイン</b> 減ってるね。':'前回と同じコイン数だね。';
+    showMsg(diffMsg+'貯めた合計は <b>'+fmt(s.totalSaved)+' 万コイン</b>。');render();
   });
   $('batsu').onclick=()=>ask('今あるコイン数は？（万コイン）',cur=>{
-    const elapsed=Math.max(0,Math.round((today()-new Date(s.startDate))/864e5));
-    const totalDays=Math.max(1,Math.round((targetJan1()-new Date(s.startDate))/864e5));
+    const startDay=parseDay(s.startDate);
+    const totalDays=Math.max(1,Math.round((targetJan1()-startDay)/864e5));
+    const elapsed=Math.min(totalDays,Math.max(1,Math.round((today()-startDay)/864e5)+1));
     const shouldBe=s.start+(s.goal-s.start)*elapsed/totalDays;
     const shortage=shouldBe-cur;
-    s.last=cur;s.doneDate=today().toISOString();
-    if(shortage>=10){s.carry=10;save();showMsg('本来なら今ごろ <b>'+fmt(shouldBe)+' 万コイン</b> のはずで、<b>'+fmt(shortage)+' 万コイン</b> 足りてないね。明日は <b>+10 万コイン</b> 上乗せして取り返そう。');}
-    else{s.carry=0;save();showMsg('本来なら今ごろ <b>'+fmt(shouldBe)+' 万コイン</b>。大きな遅れはないから、明日も通常ペースで大丈夫。');}
+    s.last=cur;s.doneDate=dateKey(today());
+    const remainDays=Math.max(0,daysLeft()-1);
+    if(shortage>=10){s.carry=10;save();const tomorrow=remainDays>0?Math.ceil(Math.max(0,s.goal-cur)/remainDays)+10:0;showMsg('今日の分まで含めると、本来は今ごろ <b>'+fmt(shouldBe)+' 万コイン</b> のはずで、<b>'+fmt(shortage)+' 万コイン</b> 足りてないね。'+(remainDays>0?'明日の目標は残りから計算し直して <b>'+fmt(tomorrow)+' 万コイン</b>（繰り越し +10 万込み）だよ。':'明日は三が日だよ。'));}
+    else if(shortage>0){s.carry=0;save();showMsg('今日の分まで含めると、本来は今ごろ <b>'+fmt(shouldBe)+' 万コイン</b> で、<b>'+fmt(shortage)+' 万コイン</b> だけ遅れてるね。明日少し多めに稼げば取り返せるよ。');}
+    else{s.carry=0;save();showMsg('今日の分まで含めても、本来の <b>'+fmt(shouldBe)+' 万コイン</b> に届いてるね。遅れてないから、明日も通常ペースで大丈夫。');}
     render();
   });
 }
