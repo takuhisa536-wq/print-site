@@ -75,3 +75,4 @@
 - [お問い合わせ](https://tokunavi.work/assets/contact.html)
 
 - [未就学児・年長さんの入学準備プリント](https://tokunavi.work/youji/): ひらがな・カタカナ書き順なぞり書き全20枚（画ごと色分けおてほん、薄い色分け・薄灰色なぞり、自分で書く欄、A4無料PDF）
+- [未就学児 数字・足し算・引き算・時計](https://tokunavi.work/youji/): 数字なぞり書き2枚・数える2枚・足し算2枚・引き算2枚・時計の読み2枚（答えPDFつき、A4無料）
