@@ -6,9 +6,9 @@
 <meta name="robots" content="noindex,nofollow">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="default">
-<meta name="apple-mobile-web-app-title" content="三が日コイン">
+<meta name="apple-mobile-web-app-title" content="三が日攻略">
 <meta name="theme-color" content="#ff8fab">
-<title>ツムツム三が日サポート</title>
+<title>ツムツム三が日攻略</title>
 <style>
 *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
 body{margin:0;font-family:-apple-system,"Hiragino Sans","Noto Sans JP",sans-serif;background:linear-gradient(180deg,#fff5f7,#ffe9ef);color:#333;min-height:100dvh;padding:20px 16px 40px}
@@ -41,7 +41,7 @@ input{width:100%;font-size:22px;padding:14px;border:2px solid #f3c6d3;border-rad
 </head>
 <body>
 <div class="wrap">
-<h1>ツムツム三が日サポート</h1>
+<h1>ツムツム三が日攻略</h1>
 <div class="sub">三が日までガチャ封印、コインを貯めよう</div>
 <div class="msg" id="msg"></div>
 <div id="app"></div>
@@ -57,6 +57,7 @@ function targetJan1(){const t=today();const y=t.getFullYear();if(t>new Date(y,0,
 function daysLeft(){return Math.round((targetJan1()-today())/864e5)}
 function inSanganichi(){const t=today();return t.getMonth()===0&&t.getDate()<=3}
 let s=null;try{s=JSON.parse(localStorage.getItem(KEY))}catch(e){}
+if(s&&s.unit!=='man'){['goal','start','last','totalSaved','carry'].forEach(k=>{if(s[k])s[k]=Math.round(s[k]/10000)});s.unit='man';localStorage.setItem(KEY,JSON.stringify(s))}
 function save(){localStorage.setItem(KEY,JSON.stringify(s))}
 function showMsg(t){const m=$('msg');m.innerHTML=t;m.style.display='block'}
 function header(){
@@ -67,13 +68,13 @@ function header(){
 }
 function render(){
   if(!s){
-    $('app').innerHTML=header()+'<div class="card"><label>三が日までの目標総コイン</label><input id="goal" type="number" inputmode="numeric" placeholder="例 2000000"><label>今の所持コイン</label><input id="now" type="number" inputmode="numeric" placeholder="例 1200000"><button class="btn" id="start">目標を立てる</button></div>';
+    $('app').innerHTML=header()+'<div class="card"><label>三が日までの目標総コイン（万コイン）</label><input id="goal" type="number" inputmode="numeric" placeholder="例 200"><label>今の所持コイン（万コイン）</label><input id="now" type="number" inputmode="numeric" placeholder="例 120"><button class="btn" id="start">目標を立てる</button></div>';
     $('start').onclick=()=>{
       const goal=+$('goal').value,now=+$('now').value;
       if(!goal||goal<=now){showMsg('目標は今のコインより多く入れてね。');return}
       const d=Math.max(1,daysLeft());
-      s={goal:goal,start:now,last:now,startDate:today().toISOString(),totalSaved:0,carry:0,doneDate:''};
-      save();showMsg('1日あたり <b>'+fmt((goal-now)/d)+' コイン</b> 稼げば届くよ。');render();
+      s={unit:'man',goal:goal,start:now,last:now,startDate:today().toISOString(),totalSaved:0,carry:0,doneDate:''};
+      save();showMsg('1日あたり <b>'+fmt((goal-now)/d)+' 万コイン</b> 稼げば届くよ。');render();
     };
     return;
   }
@@ -82,30 +83,30 @@ function render(){
   const todayGoal=base+(s.carry||0);
   const done=s.doneDate===today().toISOString();
   $('app').innerHTML=header()
-    +'<div class="card"><div class="today">今日の目標<b>'+fmt(todayGoal)+' コイン</b>'+(s.carry?'（うち繰り越し +'+fmt(s.carry)+'）':'')+'</div>'
+    +'<div class="card"><div class="today">今日の目標<b>'+fmt(todayGoal)+' 万コイン</b>'+(s.carry?'（うち繰り越し +'+fmt(s.carry)+' 万）':'')+'</div>'
     +(done?'<p style="text-align:center;font-weight:700;color:#3bb273">今日の分は記録済み。おつかれさま！</p>'
       :'<div class="ox"><button class="maru" id="maru">○</button><button class="batsu" id="batsu">×</button></div><p class="hint">稼げたら○、稼げなかったら×</p>')
     +'<div id="form"></div></div>'
-    +'<div class="card"><div class="stats"><div>今のコイン<b>'+fmt(s.last)+'</b></div><div>目標<b>'+fmt(s.goal)+'</b></div><div>あと<b>'+fmt(Math.max(0,s.goal-s.last))+'</b></div><div>貯めた合計<b>'+fmt(s.totalSaved)+'</b></div></div></div>';
+    +'<div class="card"><div class="stats"><div>今のコイン<b>'+fmt(s.last)+' 万</b></div><div>目標<b>'+fmt(s.goal)+' 万</b></div><div>あと<b>'+fmt(Math.max(0,s.goal-s.last))+' 万</b></div><div>貯めた合計<b>'+fmt(s.totalSaved)+' 万</b></div></div></div>';
   if(done)return;
   const ask=(label,fn)=>{
-    $('form').innerHTML='<label>'+label+'</label><input id="cur" type="number" inputmode="numeric" placeholder="例 3000000"><button class="btn" id="ok">記録する</button>';
+    $('form').innerHTML='<label>'+label+'</label><input id="cur" type="number" inputmode="numeric" placeholder="例 300"><button class="btn" id="ok">記録する</button>';
     $('cur').focus();
     $('ok').onclick=()=>{const cur=+$('cur').value;if(!cur){showMsg('コイン数を入れてね。');return}fn(cur)};
   };
-  $('maru').onclick=()=>ask('今の所持総コインは？',cur=>{
+  $('maru').onclick=()=>ask('今の所持総コインは？（万コイン）',cur=>{
     const diff=cur-s.last;
     s.totalSaved+=diff;s.last=cur;s.carry=0;s.doneDate=today().toISOString();save();
-    showMsg('昨日から <b>'+fmt(diff)+' コイン</b> 増えたね。貯めた合計は <b>'+fmt(s.totalSaved)+' コイン</b>。');render();
+    showMsg('昨日から <b>'+fmt(diff)+' 万コイン</b> 増えたね。貯めた合計は <b>'+fmt(s.totalSaved)+' 万コイン</b>。');render();
   });
-  $('batsu').onclick=()=>ask('今あるコイン数は？',cur=>{
+  $('batsu').onclick=()=>ask('今あるコイン数は？（万コイン）',cur=>{
     const elapsed=Math.max(0,Math.round((today()-new Date(s.startDate))/864e5));
     const totalDays=Math.max(1,Math.round((targetJan1()-new Date(s.startDate))/864e5));
     const shouldBe=s.start+(s.goal-s.start)*elapsed/totalDays;
     const shortage=shouldBe-cur;
     s.last=cur;s.doneDate=today().toISOString();
-    if(shortage>=100000){s.carry=100000;save();showMsg('本来なら今ごろ <b>'+fmt(shouldBe)+' コイン</b> のはずで、<b>'+fmt(shortage)+' コイン</b> 足りてないね。明日は <b>+100,000 コイン</b> 上乗せして取り返そう。');}
-    else{s.carry=0;save();showMsg('本来なら今ごろ <b>'+fmt(shouldBe)+' コイン</b>。大きな遅れはないから、明日も通常ペースで大丈夫。');}
+    if(shortage>=10){s.carry=10;save();showMsg('本来なら今ごろ <b>'+fmt(shouldBe)+' 万コイン</b> のはずで、<b>'+fmt(shortage)+' 万コイン</b> 足りてないね。明日は <b>+10 万コイン</b> 上乗せして取り返そう。');}
+    else{s.carry=0;save();showMsg('本来なら今ごろ <b>'+fmt(shouldBe)+' 万コイン</b>。大きな遅れはないから、明日も通常ペースで大丈夫。');}
     render();
   });
 }
