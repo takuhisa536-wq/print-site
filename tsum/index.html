@@ -145,7 +145,7 @@ function render(){
   $('app').innerHTML=header()
     +'<div class="card"><div class="today">'+goalLabel+goalBody+'</div>'
     +(done?'<p style="text-align:center;font-weight:700;color:#3bb273">今日の分は記録済み。おつかれさま！</p>':'')
-    +'<label for="cur">今の所持総コイン</label><div class="coin-input"><input id="cur" type="number" inputmode="numeric" min="0" step="1" placeholder="例 300" aria-label="今の所持総コイン（万コイン）"'+(done?' value="'+s.last+'"':'')+'><span class="unit" aria-hidden="true">万</span></div><button class="btn" id="ok">今のコイン数を記録／訂正</button><p class="hint">稼げた日も稼げなかった日も、今のコイン数を入れるだけ。記録した後に増減したら、同じボタンで直せるよ。遅れが10万以上なら、明日の目標は通常ペースに繰り越し+10万を反映するよ。</p><button class="btn sub" id="ocrBtn">スクショからコイン数を読み取る</button><input id="ocrFile" type="file" accept="image/*" hidden><p class="hint">ツムツムの画面スクショを選ぶか、この画面に貼り付けてもOK。画像はこの端末の中だけで処理するよ。</p><div id="ocrStatus" class="hint" role="status"></div><img id="ocrPreview" alt="選んだスクショ" style="display:none;max-width:100%;border-radius:12px;margin-top:8px">'
+    +'<label for="cur">今の所持総コイン</label><div class="coin-input"><input id="cur" type="number" inputmode="numeric" min="0" step="1" placeholder="例 300" aria-label="今の所持総コイン（万コイン）"'+(done?' value="'+s.last+'"':'')+'><span class="unit" aria-hidden="true">万</span></div><button class="btn" id="ok">今のコイン数を記録／訂正</button><p class="hint">稼げた日も稼げなかった日も、今のコイン数を入れるだけ。記録した後に増減したら、同じボタンで直せるよ。遅れが10万以上なら、明日の目標は通常ペースに繰り越し+10万を反映するよ。</p><button class="btn sub" id="ocrBtn">スクショからコイン数を読み取る</button><input id="ocrFile" type="file" accept="image/*" hidden><p class="hint">ツムツムの画面スクショを選ぶか、この画面に貼り付けてもOK。画像はこの端末の中だけで処理するよ。</p><div id="ocrStatus" class="hint" role="status"></div><div id="ocrCandidates" style="display:flex;flex-wrap:wrap;gap:8px;justify-content:center;margin-top:8px"></div><img id="ocrPreview" alt="選んだスクショ" style="display:none;max-width:100%;border-radius:12px;margin-top:8px">'
     +'</div>'
     +'<div class="card"><div class="stats"><div>今のコイン<b>'+fmt(s.last)+' 万</b></div><div>目標<b>'+fmt(s.goal)+' 万</b></div><div>あと<b>'+fmt(Math.max(0,s.goal-s.last))+' 万</b></div><div>貯めた合計<b>'+fmt(s.totalSaved)+' 万</b></div></div></div>';
   const applyCoins=(cur,correction)=>{
@@ -181,11 +181,16 @@ function loadTesseract(){
     sc.onload=resolve;sc.onerror=reject;document.head.appendChild(sc);
   });
 }
-function parseCoinText(text){
-  const nums=(text.match(/[0-9][0-9,]{2,}|[0-9]+/g)||[]).map(v=>parseInt(v.replace(/,/g,''),10)).filter(v=>v>0);
-  if(!nums.length)return null;
-  const raw=Math.max.apply(null,nums);
-  return{raw:raw,man:Math.round(raw/10000)};
+function coinCandidates(texts){
+  const map={};
+  texts.forEach(text=>{
+    (text.match(/[0-9][0-9,]{2,}|[0-9]+/g)||[]).forEach(v=>{
+      const raw=parseInt(v.replace(/,/g,''),10);
+      if(raw>0)map[raw]=(map[raw]||0)+1;
+    });
+  });
+  return Object.keys(map).map(k=>({raw:+k,count:map[k],digits:String(+k).length,man:Math.round(+k/10000)}))
+    .sort((a,b)=>b.digits-a.digits||b.count-a.count||b.raw-a.raw);
 }
 async function processScreenshot(file){
   const status=$('ocrStatus'),preview=$('ocrPreview'),input=$('cur');
@@ -196,23 +201,53 @@ async function processScreenshot(file){
   try{
     await loadTesseract();
     const bmp=await createImageBitmap(file);
-    const cropH=Math.max(1,Math.round(bmp.height*0.15));
-    const scale=Math.min(3,1600/bmp.width);
-    const canvas=document.createElement('canvas');
-    canvas.width=Math.round(bmp.width*scale);canvas.height=Math.round(cropH*scale);
-    const ctx=canvas.getContext('2d');
-    ctx.drawImage(bmp,0,0,bmp.width,cropH,0,0,canvas.width,canvas.height);
-    const img=ctx.getImageData(0,0,canvas.width,canvas.height),px=img.data;
-    for(let i=0;i<px.length;i+=4){const lum=0.299*px[i]+0.587*px[i+1]+0.114*px[i+2];const v=lum>150?0:255;px[i]=px[i+1]=px[i+2]=v}
-    ctx.putImageData(img,0,0);
+    const makeCanvas=(x0,y0,w,h,invert)=>{
+      const scale=Math.min(3,2000/w);
+      const canvas=document.createElement('canvas');
+      canvas.width=Math.round(w*scale);canvas.height=Math.round(h*scale);
+      const ctx=canvas.getContext('2d');
+      ctx.drawImage(bmp,x0,y0,w,h,0,0,canvas.width,canvas.height);
+      const img=ctx.getImageData(0,0,canvas.width,canvas.height),px=img.data;
+      for(let i=0;i<px.length;i+=4){const lum=0.299*px[i]+0.587*px[i+1]+0.114*px[i+2];let v=lum>150?0:255;if(invert)v=255-v;px[i]=px[i+1]=px[i+2]=v}
+      ctx.putImageData(img,0,0);
+      return canvas;
+    };
+    const topH=Math.max(1,Math.round(bmp.height*0.15));
+    const barH=Math.max(1,Math.round(bmp.height*0.09));
+    const variants=[
+      makeCanvas(0,0,bmp.width,topH,false),
+      makeCanvas(Math.round(bmp.width*0.3),0,Math.round(bmp.width*0.7),barH,false),
+      makeCanvas(Math.round(bmp.width*0.3),0,Math.round(bmp.width*0.7),barH,true),
+      makeCanvas(0,0,bmp.width,barH,true)
+    ];
     const worker=await Tesseract.createWorker('eng');
-    await worker.setParameters({tessedit_char_whitelist:'0123456789,',tessedit_pageseg_mode:'6'});
-    const result=await worker.recognize(canvas);
+    const texts=[];
+    for(const canvas of variants){
+      await worker.setParameters({tessedit_char_whitelist:'0123456789,',tessedit_pageseg_mode:'11'});
+      const result=await worker.recognize(canvas);
+      texts.push(result.data.text||'');
+    }
     await worker.terminate();
-    const found=parseCoinText(result.data.text||'');
-    if(!found){status.textContent='コイン数を読み取れなかったよ。手入力してね。';return}
+    const cands=coinCandidates(texts);
+    const box=$('ocrCandidates');box.innerHTML='';
+    const showCands=list=>{
+      list.slice(0,4).forEach(c=>{
+        const b=document.createElement('button');
+        b.type='button';b.textContent=fmt(c.raw)+' コイン（約'+fmt(c.man)+' 万）';
+        b.style.cssText='border:3px solid #111827;border-radius:999px;background:#ffd23f;color:#111827;font-weight:900;font-size:15px;padding:10px 16px;cursor:pointer';
+        b.onclick=()=>{input.value=c.man;status.innerHTML='候補から <b>'+fmt(c.raw)+' コイン</b>（約 <b>'+fmt(c.man)+' 万</b>）を選んだよ。合ってるか確認してから記録してね。';input.focus();input.select()};
+        box.appendChild(b);
+      });
+    };
+    if(!cands.length){status.textContent='コイン数を読み取れなかったよ。手入力してね。';return}
+    const found=cands[0];
+    if(found.man<=0){
+      status.innerHTML='読み取れた数字が小さくて <b>0 万</b> になっちゃうよ（最大で '+fmt(found.raw)+' コイン）。コインの数字を読み違えてる可能性が高いから、候補から選ぶか手入力してね。';
+      showCands(cands);return;
+    }
     input.value=found.man;
-    status.innerHTML='スクショの上部から <b>'+fmt(found.raw)+' コイン</b> と読み取って、入力欄に <b>'+fmt(found.man)+' 万</b> と入れたよ。合ってるか確認してから「今のコイン数を記録／訂正」を押してね。';
+    status.innerHTML='スクショの上部から <b>'+fmt(found.raw)+' コイン</b> と読み取って、入力欄に <b>'+fmt(found.man)+' 万</b> と入れたよ。違う数字だったら下の候補から選んでね。合ってるか確認してから「今のコイン数を記録／訂正」を押してね。';
+    showCands(cands.filter(c=>c.raw>=1000));
     input.focus();input.select();
   }catch(e){
     status.textContent='読み取りに失敗したよ。ネット接続を確認するか、手入力してね。';
