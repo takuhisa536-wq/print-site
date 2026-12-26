@@ -107,7 +107,7 @@ function render(){
   $('app').innerHTML=header()
     +'<div class="card"><div class="today">'+goalLabel+(remainDays>0?'<b>'+fmt(todayGoal)+' 万コイン</b>'+(s.carry?'（うち繰り越し +'+fmt(s.carry)+' 万）':''):'<b>明日は三が日！</b>')+'</div>'
     +(done?'<p style="text-align:center;font-weight:700;color:#3bb273">今日の分は記録済み。おつかれさま！</p>':'')
-    +'<label>今の所持総コイン（万コイン）</label><input id="cur" type="number" inputmode="numeric" placeholder="例 300"'+(done?' value="'+s.last+'"':'')+'><button class="btn" id="ok">今のコイン数を記録／訂正</button><p class="hint">稼げた日も稼げなかった日も、今のコイン数を入れるだけ。記録した後に増減したら、同じボタンで直せるよ。遅れが10万以上なら明日の目標に自動で+10万するよ。</p>'
+    +'<label>今の所持総コイン（万コイン）</label><input id="cur" type="number" inputmode="numeric" placeholder="例 300"'+(done?' value="'+s.last+'"':'')+'><button class="btn" id="ok">今のコイン数を記録／訂正</button><p class="hint">稼げた日も稼げなかった日も、今のコイン数を入れるだけ。記録した後に増減したら、同じボタンで直せるよ。遅れが10万以上なら明日の目標に自動で+10万するよ。</p><button class="btn sub" id="ocrBtn">スクショからコイン数を読み取る</button><input id="ocrFile" type="file" accept="image/*" hidden><p class="hint">ツムツムの画面スクショを選ぶか、この画面に貼り付けてもOK。画像はこの端末の中だけで処理するよ。</p><div id="ocrStatus" class="hint" role="status"></div><img id="ocrPreview" alt="選んだスクショ" style="display:none;max-width:100%;border-radius:12px;margin-top:8px">'
     +'</div>'
     +'<div class="card"><div class="stats"><div>今のコイン<b>'+fmt(s.last)+' 万</b></div><div>目標<b>'+fmt(s.goal)+' 万</b></div><div>あと<b>'+fmt(Math.max(0,s.goal-s.last))+' 万</b></div><div>貯めた合計<b>'+fmt(s.totalSaved)+' 万</b></div></div></div>';
   const applyCoins=(cur,correction)=>{
@@ -129,7 +129,59 @@ function render(){
     showMsg(m);render();
   };
   $('ok').onclick=()=>{const cur=+$('cur').value;if(!cur){showMsg('コイン数を入れてね。');return}applyCoins(cur,done)};
+  $('ocrBtn').onclick=()=>$('ocrFile').click();
+  $('ocrFile').onchange=e=>{const f=e.target.files[0];if(f)processScreenshot(f)};
 }
+
+function loadTesseract(){
+  if(window.Tesseract)return Promise.resolve();
+  return new Promise((resolve,reject)=>{
+    const sc=document.createElement('script');
+    sc.src='https://cdn.jsdelivr.net/npm/tesseract.js@5/dist/tesseract.min.js';
+    sc.onload=resolve;sc.onerror=reject;document.head.appendChild(sc);
+  });
+}
+function parseCoinText(text){
+  const nums=(text.match(/[0-9][0-9,]{2,}|[0-9]+/g)||[]).map(v=>parseInt(v.replace(/,/g,''),10)).filter(v=>v>0);
+  if(!nums.length)return null;
+  const raw=Math.max.apply(null,nums);
+  return{raw:raw,man:raw>=10000?Math.round(raw/10000):raw};
+}
+async function processScreenshot(file){
+  const status=$('ocrStatus'),preview=$('ocrPreview'),input=$('cur');
+  if(!status||!input)return;
+  status.textContent='スクショを読み取り中…少し待ってね。';
+  const url=URL.createObjectURL(file);
+  preview.src=url;preview.style.display='block';
+  try{
+    await loadTesseract();
+    const bmp=await createImageBitmap(file);
+    const cropH=Math.max(1,Math.round(bmp.height*0.15));
+    const scale=Math.min(3,1600/bmp.width);
+    const canvas=document.createElement('canvas');
+    canvas.width=Math.round(bmp.width*scale);canvas.height=Math.round(cropH*scale);
+    const ctx=canvas.getContext('2d');
+    ctx.drawImage(bmp,0,0,bmp.width,cropH,0,0,canvas.width,canvas.height);
+    const img=ctx.getImageData(0,0,canvas.width,canvas.height),px=img.data;
+    for(let i=0;i<px.length;i+=4){const lum=0.299*px[i]+0.587*px[i+1]+0.114*px[i+2];const v=lum>150?0:255;px[i]=px[i+1]=px[i+2]=v}
+    ctx.putImageData(img,0,0);
+    const worker=await Tesseract.createWorker('eng');
+    await worker.setParameters({tessedit_char_whitelist:'0123456789,',tessedit_pageseg_mode:'6'});
+    const result=await worker.recognize(canvas);
+    await worker.terminate();
+    const found=parseCoinText(result.data.text||'');
+    if(!found){status.textContent='コイン数を読み取れなかったよ。手入力してね。';return}
+    input.value=found.man;
+    status.innerHTML='スクショの上部から <b>'+fmt(found.raw)+' コイン</b> と読み取って、入力欄に <b>'+fmt(found.man)+' 万</b> と入れたよ。合ってるか確認してから「今のコイン数を記録／訂正」を押してね。';
+    input.focus();input.select();
+  }catch(e){
+    status.textContent='読み取りに失敗したよ。ネット接続を確認するか、手入力してね。';
+  }
+}
+document.addEventListener('paste',e=>{
+  const item=Array.from(e.clipboardData?e.clipboardData.items:[]).find(i=>i.type.indexOf('image/')===0);
+  if(item&&$('cur')){e.preventDefault();processScreenshot(item.getAsFile())}
+});
 const NKEY='tsum_notify_v1';
 let ns={enabled:false,last:''};try{ns=Object.assign(ns,JSON.parse(localStorage.getItem(NKEY)))}catch(e){}
 function saveNotify(){localStorage.setItem(NKEY,JSON.stringify(ns))}
