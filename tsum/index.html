@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex,nofollow">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<meta name="apple-mobile-web-app-title" content="三が日コイン">
+<meta name="theme-color" content="#ff8fab">
+<title>ツムツム三が日サポート</title>
+<style>
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+body{margin:0;font-family:-apple-system,"Hiragino Sans","Noto Sans JP",sans-serif;background:linear-gradient(180deg,#fff5f7,#ffe9ef);color:#333;min-height:100dvh;padding:20px 16px 40px}
+.wrap{max-width:480px;margin:0 auto}
+h1{font-size:24px;text-align:center;margin:8px 0 4px}
+.sub{text-align:center;color:#888;font-size:13px;margin-bottom:18px}
+.card{background:#fff;border-radius:20px;padding:20px;box-shadow:0 4px 20px rgba(255,120,150,.15);margin-bottom:16px}
+.count{text-align:center;font-size:18px}
+.count b{font-size:44px;color:#e75480}
+.bar{height:18px;background:#f3d9e0;border-radius:999px;overflow:hidden;margin:10px 0 6px}
+.bar>div{height:100%;background:linear-gradient(90deg,#ff8fab,#e75480);width:0;transition:width .5s}
+.pct{text-align:center;font-weight:700;color:#e75480}
+label{display:block;font-size:14px;font-weight:700;margin:14px 0 6px}
+input{width:100%;font-size:22px;padding:14px;border:2px solid #f3c6d3;border-radius:14px;text-align:right}
+.btn{display:block;width:100%;border:0;border-radius:16px;padding:18px;font-size:20px;font-weight:800;background:#e75480;color:#fff;margin-top:18px;cursor:pointer}
+.btn:active{transform:scale(.98)}
+.today{text-align:center;font-size:16px}
+.today b{display:block;font-size:40px;color:#e75480;margin:6px 0}
+.ox{display:flex;gap:16px;margin-top:18px}
+.ox button{flex:1;border:0;border-radius:24px;padding:34px 0;font-size:64px;font-weight:800;cursor:pointer;color:#fff}
+.ox button:active{transform:scale(.96)}
+.maru{background:#3bb273}
+.batsu{background:#e75480}
+.msg{background:#fff8e6;border:2px solid #ffd98a;border-radius:14px;padding:14px;font-size:15px;line-height:1.7;margin-bottom:16px;display:none}
+.stats{display:grid;grid-template-columns:1fr 1fr;gap:10px;font-size:13px;color:#666;text-align:center}
+.stats b{display:block;font-size:19px;color:#333;margin-top:2px}
+.reset{display:block;margin:24px auto 0;background:none;border:0;color:#aaa;font-size:13px;text-decoration:underline;cursor:pointer}
+.hint{font-size:12px;color:#999;text-align:center;line-height:1.7}
+</style>
+</head>
+<body>
+<div class="wrap">
+<h1>ツムツム三が日サポート</h1>
+<div class="sub">三が日までガチャ封印、コインを貯めよう</div>
+<div class="msg" id="msg"></div>
+<div id="app"></div>
+<div class="hint">iPhoneは共有ボタン →「ホーム画面に追加」でアプリみたいに使えるよ。<br>データはこの端末の中だけに保存されるよ。</div>
+<button class="reset" id="reset">最初からやり直す</button>
+</div>
+<script>
+const KEY='tsum_sanganichi_v1';
+const $=id=>document.getElementById(id);
+const fmt=n=>Math.round(n).toLocaleString('ja-JP');
+function today(){const d=new Date();d.setHours(0,0,0,0);return d}
+function targetJan1(){const t=today();const y=t.getFullYear();if(t>new Date(y,0,3))return new Date(y+1,0,1);return new Date(y,0,1)}
+function daysLeft(){return Math.round((targetJan1()-today())/864e5)}
+function inSanganichi(){const t=today();return t.getMonth()===0&&t.getDate()<=3}
+let s=null;try{s=JSON.parse(localStorage.getItem(KEY))}catch(e){}
+function save(){localStorage.setItem(KEY,JSON.stringify(s))}
+function showMsg(t){const m=$('msg');m.innerHTML=t;m.style.display='block'}
+function header(){
+  const d=daysLeft();let pct=0;
+  if(s&&s.goal>s.start)pct=Math.max(0,Math.min(100,(s.last-s.start)/(s.goal-s.start)*100));
+  const count=inSanganichi()?'<div class="count"><b>三が日！</b><br>ガチャ引けるよ</div>':'<div class="count">三が日まであと<br><b>'+d+'</b> 日</div>';
+  return '<div class="card">'+count+(s?'<div class="bar"><div style="width:'+pct+'%"></div></div><div class="pct">目標達成 '+pct.toFixed(1)+'%</div>':'')+'</div>';
+}
+function render(){
+  if(!s){
+    $('app').innerHTML=header()+'<div class="card"><label>三が日までの目標総コイン</label><input id="goal" type="number" inputmode="numeric" placeholder="例 2000000"><label>今の所持コイン</label><input id="now" type="number" inputmode="numeric" placeholder="例 1200000"><button class="btn" id="start">目標を立てる</button></div>';
+    $('start').onclick=()=>{
+      const goal=+$('goal').value,now=+$('now').value;
+      if(!goal||goal<=now){showMsg('目標は今のコインより多く入れてね。');return}
+      const d=Math.max(1,daysLeft());
+      s={goal:goal,start:now,last:now,startDate:today().toISOString(),totalSaved:0,carry:0,doneDate:''};
+      save();showMsg('1日あたり <b>'+fmt((goal-now)/d)+' コイン</b> 稼げば届くよ。');render();
+    };
+    return;
+  }
+  const d=Math.max(1,daysLeft());
+  const base=Math.ceil((s.goal-s.last)/d);
+  const todayGoal=base+(s.carry||0);
+  const done=s.doneDate===today().toISOString();
+  $('app').innerHTML=header()
+    +'<div class="card"><div class="today">今日の目標<b>'+fmt(todayGoal)+' コイン</b>'+(s.carry?'（うち繰り越し +'+fmt(s.carry)+'）':'')+'</div>'
+    +(done?'<p style="text-align:center;font-weight:700;color:#3bb273">今日の分は記録済み。おつかれさま！</p>'
+      :'<div class="ox"><button class="maru" id="maru">○</button><button class="batsu" id="batsu">×</button></div><p class="hint">稼げたら○、稼げなかったら×</p>')
+    +'<div id="form"></div></div>'
+    +'<div class="card"><div class="stats"><div>今のコイン<b>'+fmt(s.last)+'</b></div><div>目標<b>'+fmt(s.goal)+'</b></div><div>あと<b>'+fmt(Math.max(0,s.goal-s.last))+'</b></div><div>貯めた合計<b>'+fmt(s.totalSaved)+'</b></div></div></div>';
+  if(done)return;
+  const ask=(label,fn)=>{
+    $('form').innerHTML='<label>'+label+'</label><input id="cur" type="number" inputmode="numeric" placeholder="例 3000000"><button class="btn" id="ok">記録する</button>';
+    $('cur').focus();
+    $('ok').onclick=()=>{const cur=+$('cur').value;if(!cur){showMsg('コイン数を入れてね。');return}fn(cur)};
+  };
+  $('maru').onclick=()=>ask('今の所持総コインは？',cur=>{
+    const diff=cur-s.last;
+    s.totalSaved+=diff;s.last=cur;s.carry=0;s.doneDate=today().toISOString();save();
+    showMsg('昨日から <b>'+fmt(diff)+' コイン</b> 増えたね。貯めた合計は <b>'+fmt(s.totalSaved)+' コイン</b>。');render();
+  });
+  $('batsu').onclick=()=>ask('今あるコイン数は？',cur=>{
+    const elapsed=Math.max(0,Math.round((today()-new Date(s.startDate))/864e5));
+    const totalDays=Math.max(1,Math.round((targetJan1()-new Date(s.startDate))/864e5));
+    const shouldBe=s.start+(s.goal-s.start)*elapsed/totalDays;
+    const shortage=shouldBe-cur;
+    s.last=cur;s.doneDate=today().toISOString();
+    if(shortage>=100000){s.carry=100000;save();showMsg('本来なら今ごろ <b>'+fmt(shouldBe)+' コイン</b> のはずで、<b>'+fmt(shortage)+' コイン</b> 足りてないね。明日は <b>+100,000 コイン</b> 上乗せして取り返そう。');}
+    else{s.carry=0;save();showMsg('本来なら今ごろ <b>'+fmt(shouldBe)+' コイン</b>。大きな遅れはないから、明日も通常ペースで大丈夫。');}
+    render();
+  });
+}
+$('reset').onclick=()=>{if(confirm('記録を消して最初からにする？')){localStorage.removeItem(KEY);s=null;$('msg').style.display='none';render()}};
+render();
+</script>
+</body>
+</html>
