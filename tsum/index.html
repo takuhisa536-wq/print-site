@@ -8,12 +8,30 @@
 <meta name="apple-mobile-web-app-status-bar-style" content="default">
 <meta name="apple-mobile-web-app-title" content="三が日攻略">
 <meta name="theme-color" content="#ff8fab">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="apple-touch-icon" href="icon-512.png">
 <title>ツムツム三が日攻略</title>
 <style>
 *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
 body{margin:0;font-family:-apple-system,"Hiragino Sans","Noto Sans JP",sans-serif;background:linear-gradient(180deg,#fff5f7,#ffe9ef);color:#333;min-height:100dvh;padding:20px 16px 40px}
-.wrap{max-width:480px;margin:0 auto}
-h1{font-size:24px;text-align:center;margin:8px 0 4px}
+.wrap{max-width:480px;margin:0 auto;position:relative}
+h1{font-size:24px;text-align:center;margin:8px 0 4px;padding:0 52px}
+.bell{position:absolute;top:0;right:0;width:46px;height:46px;border:0;border-radius:50%;background:#fff;color:#999;box-shadow:0 4px 16px rgba(255,120,150,.25);cursor:pointer;display:flex;align-items:center;justify-content:center}
+.bell svg{width:25px;height:25px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.bell .dot{position:absolute;top:5px;right:5px;width:12px;height:12px;border-radius:50%;background:#ccc;border:2px solid #fff;display:none}
+.bell.on{color:#e75480;background:#ffe3ec}.bell.on .dot{display:block;background:#3bb273}
+.bell.denied{color:#d33}.bell.denied .dot{display:block;background:#d33}
+.bell:active{transform:scale(.95)}
+.overlay{position:fixed;inset:0;background:rgba(60,20,35,.45);display:none;align-items:flex-end;justify-content:center;z-index:10;padding:16px}
+.overlay.open{display:flex}
+.sheet{background:#fff;border-radius:22px;padding:22px;max-width:480px;width:100%;max-height:88dvh;overflow:auto;box-shadow:0 10px 40px rgba(0,0,0,.2)}
+.sheet h2{margin:0 40px 10px 0;font-size:20px}
+.sheet p,.sheet li{font-size:15px;line-height:1.75}
+.sheet ol{padding-left:22px;margin:8px 0}
+.sheet .note{background:#fff8e6;border:2px solid #ffd98a;border-radius:14px;padding:12px;font-size:13px;line-height:1.7}
+.sheet .btn{font-size:17px;padding:15px}
+.sheet .btn.sub{background:#fff;color:#e75480;border:2px solid #f3c6d3}
+.close{float:right;width:38px;height:38px;border:0;border-radius:50%;background:#fff0f4;color:#e75480;font-size:20px;cursor:pointer}
 .sub{text-align:center;color:#888;font-size:13px;margin-bottom:18px}
 .card{background:#fff;border-radius:20px;padding:20px;box-shadow:0 4px 20px rgba(255,120,150,.15);margin-bottom:16px}
 .count{text-align:center;font-size:18px}
@@ -41,12 +59,16 @@ input{width:100%;font-size:22px;padding:14px;border:2px solid #f3c6d3;border-rad
 </head>
 <body>
 <div class="wrap">
+<button class="bell" id="bell" aria-label="通知設定"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M18 8a6 6 0 0 0-12 0c0 7-3 8-3 8h18s-3-1-3-8"/><path d="M13.7 20a2 2 0 0 1-3.4 0"/></svg><span class="dot"></span></button>
 <h1>ツムツム三が日攻略</h1>
 <div class="sub">三が日までガチャ封印、コインを貯めよう</div>
 <div class="msg" id="msg"></div>
 <div id="app"></div>
 <div class="hint">iPhoneは共有ボタン →「ホーム画面に追加」でアプリみたいに使えるよ。<br>データはこの端末の中だけに保存されるよ。</div>
 <button class="reset" id="reset">最初からやり直す</button>
+</div>
+<div class="overlay" id="notifyOverlay" role="dialog" aria-modal="true" aria-labelledby="notifyTitle">
+<div class="sheet"><button class="close" id="notifyClose" aria-label="閉じる">×</button><div id="notifyBody"></div></div>
 </div>
 <script>
 const KEY='tsum_sanganichi_v1';
@@ -118,6 +140,51 @@ function render(){
     render();
   });
 }
+const NKEY='tsum_notify_v1';
+let ns={enabled:false,last:''};try{ns=Object.assign(ns,JSON.parse(localStorage.getItem(NKEY)))}catch(e){}
+function saveNotify(){localStorage.setItem(NKEY,JSON.stringify(ns))}
+function detectOS(){const ua=navigator.userAgent;if(/iPhone|iPad|iPod/.test(ua)||(/Macintosh/.test(ua)&&navigator.maxTouchPoints>1))return'iOS';if(/Android/.test(ua))return'Android';return'その他'}
+function isStandalone(){return matchMedia('(display-mode: standalone)').matches||navigator.standalone===true}
+function notifyPermission(){return'Notification'in window?Notification.permission:'unsupported'}
+let swReg=null;
+async function registerSW(){if(!('serviceWorker'in navigator))return null;try{swReg=await navigator.serviceWorker.register('sw.js');return swReg}catch(e){return null}}
+async function showNotify(title,body){const opt={body:body,icon:'icon-512.png',badge:'icon-512.png',tag:'tsum-daily',data:{url:'./'}};const reg=swReg||await registerSW();if(reg&&reg.showNotification){await reg.showNotification(title,opt);return}new Notification(title,opt)}
+function updateBell(){const b=$('bell'),p=notifyPermission();b.classList.toggle('on',!!(ns.enabled&&p==='granted'));b.classList.toggle('denied',p==='denied');b.setAttribute('aria-label','通知設定（'+(p==='granted'&&ns.enabled?'オン':p==='denied'?'ブロック中':p==='unsupported'?'このブラウザでは使えない':'オフ')+'）');b.title=b.getAttribute('aria-label')}
+function notifyNote(){return'<p class="note">通知は毎日21時ごろ「今日の目標を記録しよう」と知らせるよ。ただしサーバーなしの仕組みなので、アプリを完全に閉じている間の21時ぴったりの通知は保証できないよ。開いている間は21時に通知し、21時を過ぎてから開いたときは、その日の分が未記録なら開いたときに知らせるよ。</p>'}
+function openNotify(){
+  const os=detectOS(),p=notifyPermission();let h='<h2 id="notifyTitle">通知設定</h2><p>使っている端末: <b>'+os+'</b>'+(os==='iOS'?(isStandalone()?'（ホーム画面のアプリ）':'（Safariのタブ）'):'')+'</p>';
+  if(os==='iOS'&&!isStandalone()){
+    h+='<p>iPhone・iPadでは、Safariのタブのままでは通知できないよ。先にホーム画面に追加してね。</p><ol><li>Safariの下（または上）の共有ボタンを押す</li><li>「ホーム画面に追加」を選ぶ</li><li>ホーム画面の「三が日攻略」アイコンから開く</li><li>右上のベルを押して通知をオンにする</li></ol>';
+  }else if(p==='unsupported'){
+    h+='<p>このブラウザではWeb通知が使えないよ。'+(os==='iOS'?'iOSを新しくして、ホーム画面に追加したアプリから開いてみてね。':'Chromeなど通知に対応したブラウザで開いてみてね。')+'</p>';
+  }else if(p==='denied'){
+    h+='<p>通知がブロックされているよ。端末の設定でこのサイト／アプリの通知を許可してから、もう一度ベルを押してね。</p>'+(os==='Android'?'<p>AndroidはChromeのサイト設定 → 通知、または設定アプリ → アプリ → Chrome → 通知から変更できるよ。</p>':'<p>iPhoneは設定アプリ → 通知 → 三が日攻略から変更できるよ。</p>');
+  }else if(p==='granted'&&ns.enabled){
+    h+='<p><b>通知はオン</b>だよ。毎日21時ごろに知らせるね。</p><button class="btn" id="notifyTest">テスト通知を送る</button><button class="btn sub" id="notifyOff">通知をオフにする</button>';
+  }else{
+    h+='<p>毎日21時ごろ、今日の目標を記録するよう通知するよ。</p><button class="btn" id="notifyOn">通知をオンにする</button>';
+  }
+  h+=notifyNote();
+  $('notifyBody').innerHTML=h;$('notifyOverlay').classList.add('open');
+  const on=$('notifyOn'),test=$('notifyTest'),off=$('notifyOff');
+  if(on)on.onclick=async()=>{const r=await Notification.requestPermission();if(r==='granted'){ns.enabled=true;if(new Date().getHours()>=21)ns.last=dateKey(today());saveNotify();await registerSW();await showNotify('通知をオンにしたよ','毎日21時ごろ、今日の目標を記録するよう知らせるね。')}updateBell();openNotify()};
+  if(test)test.onclick=()=>showNotify('テスト通知だよ','今日の目標を記録しよう。ガチャは三が日まで封印！');
+  if(off)off.onclick=()=>{ns.enabled=false;saveNotify();updateBell();openNotify()};
+}
+function closeNotify(){$('notifyOverlay').classList.remove('open')}
+$('bell').onclick=openNotify;
+$('notifyClose').onclick=closeNotify;
+$('notifyOverlay').onclick=e=>{if(e.target===$('notifyOverlay'))closeNotify()};
+async function checkNotify(){
+  if(!ns.enabled||notifyPermission()!=='granted')return;
+  const now=new Date();if(now.getHours()<21)return;
+  const key=dateKey(today());if(ns.last===key)return;
+  if(s&&s.doneDate===key){ns.last=key;saveNotify();return}
+  ns.last=key;saveNotify();
+  await showNotify('今日の目標を記録しよう','ツムツム三が日攻略を開いて、今日稼いだコインを記録してね。');
+}
+registerSW();updateBell();checkNotify();setInterval(checkNotify,60000);
+document.addEventListener('visibilitychange',()=>{if(!document.hidden){updateBell();checkNotify()}});
 $('reset').onclick=()=>{if(confirm('記録を消して最初からにする？')){localStorage.removeItem(KEY);s=null;$('msg').style.display='none';render()}};
 render();
 </script>
