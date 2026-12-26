@@ -55,12 +55,12 @@ input{width:100%;font-size:22px;padding:14px;border:2px solid #f3c6d3;border-rad
 </head>
 <body>
 <div class="wrap">
-<button class="bell" id="bell" aria-label="通知設定"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M18 8a6 6 0 0 0-12 0c0 7-3 8-3 8h18s-3-1-3-8"/><path d="M13.7 20a2 2 0 0 1-3.4 0"/></svg><span class="dot"></span></button>
+<button class="bell" id="bell" aria-label="通知設定（任意）"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M18 8a6 6 0 0 0-12 0c0 7-3 8-3 8h18s-3-1-3-8"/><path d="M13.7 20a2 2 0 0 1-3.4 0"/></svg><span class="dot"></span></button>
 <h1>ツムツム三が日攻略</h1>
 <div class="sub">三が日までガチャ封印、コインを貯めよう</div>
 <div class="msg" id="msg"></div>
 <div id="app"></div>
-<div class="hint">iPhoneは共有ボタン →「ホーム画面に追加」でアプリみたいに使えるよ。<br>データはこの端末の中だけに保存されるよ。</div>
+<div class="hint">iPhoneは共有ボタン →「ホーム画面に追加」でアプリみたいに使えるよ（任意）。<br>データはこの端末の中だけに保存されるよ。</div>
 <button class="reset" id="reset">最初からやり直す</button>
 </div>
 <div class="overlay" id="notifyOverlay" role="dialog" aria-modal="true" aria-labelledby="notifyTitle">
@@ -70,6 +70,7 @@ input{width:100%;font-size:22px;padding:14px;border:2px solid #f3c6d3;border-rad
 const KEY='tsum_sanganichi_v1';
 const $=id=>document.getElementById(id);
 const fmt=n=>Math.round(n).toLocaleString('ja-JP');
+const fmtDec=n=>n.toLocaleString('ja-JP',{maximumFractionDigits:1});
 function today(){const d=new Date();d.setHours(0,0,0,0);return d}
 function targetJan1(){const t=today();const y=t.getFullYear();if(t>new Date(y,0,3))return new Date(y+1,0,1);return new Date(y,0,1)}
 function daysLeft(){return Math.round((targetJan1()-today())/864e5)}
@@ -79,6 +80,9 @@ function parseDay(v){if(!v)return today();const d=new Date(v);d.setHours(0,0,0,0
 let s=null;try{s=JSON.parse(localStorage.getItem(KEY))}catch(e){}
 if(s&&s.unit!=='man'){if(s.goal>=10000)['goal','start','last','totalSaved','carry'].forEach(k=>{if(s[k])s[k]=Math.round(s[k]/10000)});s.unit='man';localStorage.setItem(KEY,JSON.stringify(s))}
 function save(){localStorage.setItem(KEY,JSON.stringify(s))}
+function plannedDaily(){if(!s)return 0;const total=Math.max(1,Math.round((targetJan1()-parseDay(s.startDate))/864e5));return Math.ceil((s.goal-s.start)/total)}
+function goalFor(remaining,days){if(remaining<=0||days<=0)return 0;return Math.min(remaining,Math.max(Math.ceil(remaining/days),plannedDaily()+(s.carry||0)))}
+function isExpired(){if(!s||inSanganichi())return false;const t=today();return t>new Date(t.getFullYear(),0,3)&&parseDay(s.startDate)<=new Date(t.getFullYear(),0,3)}
 function showMsg(t){const m=$('msg');m.innerHTML=t;m.style.display='block'}
 function header(){
   const d=daysLeft();let pct=0;
@@ -87,27 +91,37 @@ function header(){
   return '<div class="card">'+count+(s?'<div class="bar"><div style="width:'+pct+'%"></div></div><div class="pct">目標達成 '+pct.toFixed(1)+'%</div>':'')+'</div>';
 }
 function render(){
+  if(!s&&inSanganichi()){
+    $('app').innerHTML=header()+'<div class="card"><p style="text-align:center;font-weight:700">三が日中だよ。ガチャ引けるよ！</p><p class="hint">次の目標は1月4日以降に立てられるよ。</p></div>';
+    return;
+  }
+  if(isExpired()){
+    $('app').innerHTML=header()+'<div class="card"><p style="text-align:center;font-weight:700">前回の三が日は終わったよ。</p><p class="hint">次の三が日に向けて、新しく目標を立てよう。</p><button class="btn" id="startOver">新しい目標を立てる</button></div>';
+    $('startOver').onclick=()=>{localStorage.removeItem(KEY);s=null;$('msg').style.display='none';render()};
+    return;
+  }
   if(!s){
-    $('app').innerHTML=header()+'<div class="card"><label>三が日までの目標総コイン（万コイン）</label><input id="goal" type="number" inputmode="numeric" placeholder="例 200"><label>今の所持コイン（万コイン）</label><input id="now" type="number" inputmode="numeric" placeholder="例 120"><button class="btn" id="start">目標を立てる</button></div>';
+    $('app').innerHTML=header()+'<div class="card"><label>三が日までの目標総コイン（万コイン）</label><input id="goal" type="number" inputmode="numeric" min="0" step="1" placeholder="例 200"><label>今の所持コイン（万コイン）</label><input id="now" type="number" inputmode="numeric" min="0" step="1" placeholder="例 120"><button class="btn" id="start">目標を立てる</button></div>';
     $('start').onclick=()=>{
       const goal=+$('goal').value,now=+$('now').value;
-      if(!goal||goal<=now){showMsg('目標は今のコインより多く入れてね。');return}
+      if(!Number.isInteger(goal)||!Number.isInteger(now)||now<0||goal<=now){showMsg('目標と今のコインは0以上の整数（万単位）で、目標を今より多く入れてね。');return}
       const d=Math.max(1,daysLeft());
       s={unit:'man',goal:goal,start:now,last:now,startDate:dateKey(today()),totalSaved:0,carry:0,doneDate:''};
-      save();const perDay=(goal-now)/d;showMsg('目標 <b>'+fmt(goal)+' 万コイン</b>、1日あたり <b>'+fmt(perDay)+' 万コイン</b> 稼げば届くよ。'+(perDay>=100?'<br>かなりきついペースだよ。目標の桁が合ってるか確認してね。':''));render();
+      save();const perDay=Math.ceil((goal-now)/d);showMsg('目標 <b>'+fmt(goal)+' 万コイン</b>、1日あたり <b>'+fmt(perDay)+' 万コイン</b> 稼げば届くよ。'+(perDay>=100?'<br>かなりきついペースだよ。目標の桁が合ってるか確認してね。':''));render();
     };
     return;
   }
-  const d=Math.max(1,daysLeft());
+  const d=daysLeft();
   const done=s.doneDate===dateKey(today())||s.doneDate===today().toISOString();
-  const remainDays=done?Math.max(0,d-1):d;
-  const base=remainDays>0?Math.ceil(Math.max(0,s.goal-s.last)/remainDays):0;
-  const todayGoal=base+(s.carry||0);
-  const goalLabel=done?(remainDays>0?'明日の目標':'三が日まであと少し'):'今日の目標';
+  const remainDays=inSanganichi()?0:(done?Math.max(0,d-1):Math.max(0,d));
+  const remaining=Math.max(0,s.goal-s.last);
+  const todayGoal=goalFor(remaining,remainDays);
+  const goalLabel=inSanganichi()?'三が日':remaining<=0?'目標達成':done?(remainDays>0?'明日の目標':'三が日まであと少し'):'今日の目標';
+  const goalBody=inSanganichi()?'<b>ガチャ引けるよ！</b>':remaining<=0?'<b>達成！</b>':remainDays>0?'<b>'+fmt(todayGoal)+' 万コイン</b>'+(s.carry?'（繰り越し +'+fmt(s.carry)+' 万込み）':''):'<b>明日は三が日！</b>';
   $('app').innerHTML=header()
-    +'<div class="card"><div class="today">'+goalLabel+(remainDays>0?'<b>'+fmt(todayGoal)+' 万コイン</b>'+(s.carry?'（うち繰り越し +'+fmt(s.carry)+' 万）':''):'<b>明日は三が日！</b>')+'</div>'
+    +'<div class="card"><div class="today">'+goalLabel+goalBody+'</div>'
     +(done?'<p style="text-align:center;font-weight:700;color:#3bb273">今日の分は記録済み。おつかれさま！</p>':'')
-    +'<label>今の所持総コイン（万コイン）</label><input id="cur" type="number" inputmode="numeric" placeholder="例 300"'+(done?' value="'+s.last+'"':'')+'><button class="btn" id="ok">今のコイン数を記録／訂正</button><p class="hint">稼げた日も稼げなかった日も、今のコイン数を入れるだけ。記録した後に増減したら、同じボタンで直せるよ。遅れが10万以上なら明日の目標に自動で+10万するよ。</p><button class="btn sub" id="ocrBtn">スクショからコイン数を読み取る</button><input id="ocrFile" type="file" accept="image/*" hidden><p class="hint">ツムツムの画面スクショを選ぶか、この画面に貼り付けてもOK。画像はこの端末の中だけで処理するよ。</p><div id="ocrStatus" class="hint" role="status"></div><img id="ocrPreview" alt="選んだスクショ" style="display:none;max-width:100%;border-radius:12px;margin-top:8px">'
+    +'<label>今の所持総コイン（万コイン）</label><input id="cur" type="number" inputmode="numeric" min="0" step="1" placeholder="例 300"'+(done?' value="'+s.last+'"':'')+'><button class="btn" id="ok">今のコイン数を記録／訂正</button><p class="hint">稼げた日も稼げなかった日も、今のコイン数を入れるだけ。記録した後に増減したら、同じボタンで直せるよ。遅れが10万以上なら、明日の目標は通常ペースに繰り越し+10万を反映するよ。</p><button class="btn sub" id="ocrBtn">スクショからコイン数を読み取る</button><input id="ocrFile" type="file" accept="image/*" hidden><p class="hint">ツムツムの画面スクショを選ぶか、この画面に貼り付けてもOK。画像はこの端末の中だけで処理するよ。</p><div id="ocrStatus" class="hint" role="status"></div><img id="ocrPreview" alt="選んだスクショ" style="display:none;max-width:100%;border-radius:12px;margin-top:8px">'
     +'</div>'
     +'<div class="card"><div class="stats"><div>今のコイン<b>'+fmt(s.last)+' 万</b></div><div>目標<b>'+fmt(s.goal)+' 万</b></div><div>あと<b>'+fmt(Math.max(0,s.goal-s.last))+' 万</b></div><div>貯めた合計<b>'+fmt(s.totalSaved)+' 万</b></div></div></div>';
   const applyCoins=(cur,correction)=>{
@@ -118,17 +132,19 @@ function render(){
     const elapsed=Math.min(totalDays,Math.max(1,Math.round((today()-startDay)/864e5)+1));
     const shouldBe=s.start+(s.goal-s.start)*elapsed/totalDays;
     const shortage=shouldBe-cur;
-    s.carry=shortage>=10?10:0;save();
-    const rd=Math.max(0,daysLeft()-1);
-    const tomorrow=rd>0?Math.ceil(Math.max(0,s.goal-cur)/rd)+s.carry:0;
+    s.carry=!inSanganichi()&&shortage>=10?10:0;save();
+    const rd=inSanganichi()?0:Math.max(0,daysLeft()-1);
+    const tomorrow=goalFor(Math.max(0,s.goal-cur),rd);
     let m=correction?'コイン数を <b>'+fmt(cur)+' 万コイン</b> に訂正したよ。貯めた合計は <b>'+fmt(s.totalSaved)+' 万コイン</b>。'
       :(diff>0?'前回から <b>'+fmt(diff)+' 万コイン</b> 増えたね。':diff<0?'前回から <b>'+fmt(-diff)+' 万コイン</b> 減ってるね。':'前回と同じコイン数だね。')+'貯めた合計は <b>'+fmt(s.totalSaved)+' 万コイン</b>。';
-    if(shortage>=10)m+='<br>今日の分まで含めると本来は今ごろ <b>'+fmt(shouldBe)+' 万コイン</b> のはずで、<b>'+fmt(shortage)+' 万コイン</b> 足りてないね。'+(rd>0?'明日の目標は <b>'+fmt(tomorrow)+' 万コイン</b>（繰り越し +10 万込み）だよ。':'');
-    else if(shortage>0)m+='<br>本来の <b>'+fmt(shouldBe)+' 万コイン</b> より <b>'+fmt(shortage)+' 万コイン</b> だけ遅れてるね。明日少し多めに稼げば取り返せるよ。';
-    else m+='<br>本来の <b>'+fmt(shouldBe)+' 万コイン</b> に届いてるね。遅れてないから、明日も通常ペースで大丈夫。';
+    if(inSanganichi())m+='<br>'+(cur>=s.goal?'目標に届いたね。三が日を楽しんでね！':'三が日だよ。ガチャ引けるよ！');
+    else if(cur>=s.goal)m+='<br>目標達成！三が日までこのままキープしよう。';
+    else if(shortage>=10)m+='<br>今日の分まで含めると本来は今ごろ <b>'+fmtDec(shouldBe)+' 万コイン</b> のはずで、<b>'+fmtDec(shortage)+' 万コイン</b> 足りてないね。'+(rd>0?'明日の目標は <b>'+fmt(tomorrow)+' 万コイン</b>（繰り越し +10 万込み）だよ。':'明日は三が日だよ。');
+    else if(shortage>0)m+='<br>本来の <b>'+fmtDec(shouldBe)+' 万コイン</b> より <b>'+fmtDec(shortage)+' 万コイン</b> だけ遅れてるね。'+(rd>0?'明日の目標は <b>'+fmt(tomorrow)+' 万コイン</b> だよ。':'明日は三が日だよ。');
+    else m+='<br>本来の <b>'+fmtDec(shouldBe)+' 万コイン</b> に届いてるね。'+(rd>0?'明日の目標は <b>'+fmt(tomorrow)+' 万コイン</b> だよ。':'明日は三が日だよ。');
     showMsg(m);render();
   };
-  $('ok').onclick=()=>{const cur=+$('cur').value;if(!cur){showMsg('コイン数を入れてね。');return}applyCoins(cur,done)};
+  $('ok').onclick=()=>{const v=$('cur').value,cur=+v;if(v===''||!Number.isInteger(cur)||cur<0){showMsg('コイン数は0以上の整数（万単位）で入れてね。');return}applyCoins(cur,done)};
   $('ocrBtn').onclick=()=>$('ocrFile').click();
   $('ocrFile').onchange=e=>{const f=e.target.files[0];if(f)processScreenshot(f)};
 }
@@ -145,7 +161,7 @@ function parseCoinText(text){
   const nums=(text.match(/[0-9][0-9,]{2,}|[0-9]+/g)||[]).map(v=>parseInt(v.replace(/,/g,''),10)).filter(v=>v>0);
   if(!nums.length)return null;
   const raw=Math.max.apply(null,nums);
-  return{raw:raw,man:raw>=10000?Math.round(raw/10000):raw};
+  return{raw:raw,man:Math.round(raw/10000)};
 }
 async function processScreenshot(file){
   const status=$('ocrStatus'),preview=$('ocrPreview'),input=$('cur');
@@ -191,12 +207,12 @@ function notifyPermission(){return'Notification'in window?Notification.permissio
 let swReg=null;
 async function registerSW(){if(!('serviceWorker'in navigator))return null;try{swReg=await navigator.serviceWorker.register('sw.js');return swReg}catch(e){return null}}
 async function showNotify(title,body){const opt={body:body,icon:'icon-512.png',badge:'icon-512.png',tag:'tsum-daily',data:{url:'./'}};const reg=swReg||await registerSW();if(reg&&reg.showNotification){await reg.showNotification(title,opt);return}new Notification(title,opt)}
-function updateBell(){const b=$('bell'),p=notifyPermission();b.classList.toggle('on',!!(ns.enabled&&p==='granted'));b.classList.toggle('denied',p==='denied');b.setAttribute('aria-label','通知設定（'+(p==='granted'&&ns.enabled?'オン':p==='denied'?'ブロック中':p==='unsupported'?'このブラウザでは使えない':'オフ')+'）');b.title=b.getAttribute('aria-label')}
-function notifyNote(){return'<p class="note">通知は毎日21時ごろ「今日の目標を記録しよう」と知らせるよ。ただしサーバーなしの仕組みなので、アプリを完全に閉じている間の21時ぴったりの通知は保証できないよ。開いている間は21時に通知し、21時を過ぎてから開いたときは、その日の分が未記録なら開いたときに知らせるよ。</p>'}
+function updateBell(){const b=$('bell'),p=notifyPermission();b.classList.toggle('on',!!(ns.enabled&&p==='granted'));b.classList.toggle('denied',p==='denied');b.setAttribute('aria-label','通知設定（任意・'+(p==='granted'&&ns.enabled?'オン':p==='denied'?'ブロック中':p==='unsupported'?'このブラウザでは使えない':'オフ')+'）');b.title=b.getAttribute('aria-label')}
+function notifyNote(){return'<p class="note">通知は任意だよ。オンにしなくても、記録や目標の機能は全部使えるよ。オンにすると毎日21時ごろ「今日の目標を記録しよう」と知らせるよ。ただしサーバーなしの仕組みなので、アプリを完全に閉じている間の21時ぴったりの通知は保証できないよ。開いている間は21時に通知し、21時を過ぎてから開いたときは、その日の分が未記録なら開いたときに知らせるよ。</p>'}
 function openNotify(){
-  const os=detectOS(),p=notifyPermission();let h='<h2 id="notifyTitle">通知設定</h2><p>使っている端末: <b>'+os+'</b>'+(os==='iOS'?(isStandalone()?'（ホーム画面のアプリ）':'（Safariのタブ）'):'')+'</p>';
+  const os=detectOS(),p=notifyPermission();let h='<h2 id="notifyTitle">通知設定（任意）</h2><p>通知は任意だよ。使わなくても記録や目標の機能は全部使えるよ。</p><p>使っている端末: <b>'+os+'</b>'+(os==='iOS'?(isStandalone()?'（ホーム画面のアプリ）':'（Safariのタブ）'):'')+'</p>';
   if(os==='iOS'&&!isStandalone()){
-    h+='<p>iPhone・iPadでは、Safariのタブのままでは通知できないよ。先にホーム画面に追加してね。</p><ol><li>Safariの下（または上）の共有ボタンを押す</li><li>「ホーム画面に追加」を選ぶ</li><li>ホーム画面の「三が日攻略」アイコンから開く</li><li>右上のベルを押して通知をオンにする</li></ol>';
+    h+='<p>通知を使いたい場合だけ読んでね。iPhone・iPadでは、Safariのタブのままでは通知できないよ。</p><ol><li>Safariの下（または上）の共有ボタンを押す</li><li>「ホーム画面に追加」を選ぶ</li><li>ホーム画面の「三が日攻略」アイコンから開く</li><li>右上のベルを押して通知をオンにする</li></ol>';
   }else if(p==='unsupported'){
     h+='<p>このブラウザではWeb通知が使えないよ。'+(os==='iOS'?'iOSを新しくして、ホーム画面に追加したアプリから開いてみてね。':'Chromeなど通知に対応したブラウザで開いてみてね。')+'</p>';
   }else if(p==='denied'){
@@ -204,7 +220,7 @@ function openNotify(){
   }else if(p==='granted'&&ns.enabled){
     h+='<p><b>通知はオン</b>だよ。毎日21時ごろに知らせるね。</p><button class="btn" id="notifyTest">テスト通知を送る</button><button class="btn sub" id="notifyOff">通知をオフにする</button>';
   }else{
-    h+='<p>毎日21時ごろ、今日の目標を記録するよう通知するよ。</p><button class="btn" id="notifyOn">通知をオンにする</button>';
+    h+='<p>使いたい場合だけオンにしてね。毎日21時ごろ、今日の目標を記録するよう通知するよ。</p><button class="btn" id="notifyOn">通知をオンにする（任意）</button>';
   }
   h+=notifyNote();
   $('notifyBody').innerHTML=h;$('notifyOverlay').classList.add('open');
