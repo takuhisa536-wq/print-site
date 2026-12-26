@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="ja">
 <head>
-<meta charset="utf-8"><link rel="icon" href="icon-512.png" type="image/png">
+<meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="robots" content="noindex,nofollow">
 <meta name="apple-mobile-web-app-capable" content="yes">
@@ -57,10 +57,10 @@ body{padding:36px 32px 48px;background-image:radial-gradient(circle at 8% 0%,rgb
 h1{font-size:68px;margin:16px 0 14px}
 h1 br{display:none}
 .sub{font-size:19px;max-width:520px;padding:10px 18px}
-#app{display:grid;grid-template-columns:1fr 1.15fr;gap:0 24px;align-items:start}
+#app{display:grid;grid-template-columns:1fr 1.15fr;grid-template-rows:auto 1fr;gap:0 24px;align-items:stretch}
 #app>.card:nth-child(1){grid-column:1;grid-row:1}
 #app>.card:nth-child(2){grid-column:2;grid-row:1/span 2}
-#app>.card:nth-child(3){grid-column:1;grid-row:2}
+#app>.card:nth-child(3){grid-column:1;grid-row:2;display:flex}
 .card{padding:26px;margin-bottom:24px}
 .count{font-size:24px}
 .count b{font-size:110px}
@@ -75,9 +75,9 @@ input{font-size:34px;padding:20px}
 .btn{font-size:24px;padding:22px}
 .btn.sub{font-size:20px;padding:18px}
 .msg{font-size:18px;padding:20px;margin-bottom:24px}
-.stats{font-size:16px;gap:16px}
-.stats>div{padding:18px 8px}
-.stats b{font-size:32px}
+.stats{flex:1;font-size:19px;gap:18px;grid-template-rows:1fr 1fr}
+.stats>div{padding:24px 8px;display:flex;flex-direction:column;align-items:center;justify-content:center}
+.stats b{font-size:44px;margin-top:8px}
 .hint{font-size:14px}
 }
 </style>
