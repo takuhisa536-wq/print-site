@@ -77,7 +77,20 @@ function sectionName(){
  var p=location.pathname;
  if(p.indexOf("/elementary/")>=0)return"小学部";
  if(p.indexOf("/shikaku/")>=0)return"資格・就職対策";
+ if(p.indexOf("/youji/")>=0)return"未就学児";
+ if(p.indexOf("/poster/")>=0)return"ポスター・一覧表";
  return"中学部";
+}
+function pageLabel(qHref){
+ var p=location.pathname;
+ if(/\/assets\/exam\.html$/.test(p))return"高校入試ミニ模試 ";
+ if(/\/assets\/kanken\.html$/.test(p)){var m=/kanken-(\d)-/.exec(qHref||"");return"漢字対策プリント"+(m?m[1]+"級 ":"")}
+ if(/\/assets\/suuken\.html$/.test(p))return"数学対策プリント3級 ";
+ if(/\/assets\/suuken-4\.html$/.test(p))return"数学対策プリント4級 ";
+ if(/\/assets\/suuken-5\.html$/.test(p))return"数学対策プリント5級 ";
+ if(p.indexOf("/youji/")>=0)return"未就学児 ";
+ if(p.indexOf("/poster/")>=0)return"ポスター ";
+ return"";
 }
 function makeAddButton(box,item,afterEl){
  if(box.querySelector('[data-tk-add-id="'+item.id+'"]'))return;
@@ -90,12 +103,17 @@ function makeAddButton(box,item,afterEl){
 }
 function addButtons(){
  var p=location.pathname;
- var target=/\/(elementary\/units|assets\/units|assets\/eiken|shikaku\/bunya)\//.test(p);
- document.querySelectorAll(".card-btns,.btns").forEach(function(box){
+ var target=/\/(elementary\/units|assets\/units|assets\/eiken|shikaku\/bunya)\//.test(p)||/\/assets\/(exam|kanken|suuken(-\d)?)\.html$/.test(p)||/\/(youji|poster)\//.test(p);
+ document.querySelectorAll(".card-btns,.btns,.pdf-dl-row,.dl,.card").forEach(function(box){
+  if(box.classList.contains("card")&&box.querySelector(".card-btns,.btns,.pdf-dl-row"))return;
   var anchors=Array.prototype.slice.call(box.querySelectorAll('a[href$=".pdf"]'));
   if(!anchors.length)return;
   var card=box.closest("article,.card")||box.parentElement;
-  var title=cleanText(card&&card.querySelector("h3"))||document.title;
+  var nameEl=box.querySelector(".pdf-dl-name");
+  var prev=box.previousElementSibling;
+  var title=cleanText(nameEl)||cleanText(card&&card.querySelector("h3"))||cleanText(prev&&/^H[23]$/.test(prev.tagName)?prev:null)||cleanText(document.querySelector("h1"))||document.title;
+  var label=pageLabel(anchors[0]&&anchors[0].href);
+  if(label&&title.indexOf(label.trim())!==0)title=label+title;
   /* 解説プリント：ファイル名に kaisetsu を含むPDF。全部門でカゴ対象にする */
   anchors.filter(function(a){return /kaisetsu/i.test(a.getAttribute("href").split("/").pop())}).forEach(function(k){
    makeAddButton(box,{id:new URL(k.href).pathname,title:title,cat:sectionName(),kind:"kaisetsu",q:k.href,a:""},k);

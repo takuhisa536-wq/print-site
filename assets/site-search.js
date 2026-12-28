@@ -652,9 +652,9 @@ else initLegacySearch();
 var s=document.currentScript;
 var root=(s&&s.getAttribute("data-root"))||"";
 if(!document.querySelector('link[href*="print-cart.css"]')){
- var l=document.createElement("link");l.rel="stylesheet";l.href=root+"assets/print-cart.css?v=20261224-mobile-fix";document.head.appendChild(l);
+ var l=document.createElement("link");l.rel="stylesheet";l.href=root+"assets/print-cart.css?v=20261228-dl-list";document.head.appendChild(l);
 }
 if(!window.__tkCartLoaded&&!document.querySelector('script[src*="print-cart.js"]')){
- var j=document.createElement("script");j.src=root+"assets/print-cart.js?v=20261224-mobile-fix";j.setAttribute("data-root",root);document.head.appendChild(j);
+ var j=document.createElement("script");j.src=root+"assets/print-cart.js?v=20261228-dl-list";j.setAttribute("data-root",root);document.head.appendChild(j);
 }
 })();
