@@ -658,3 +658,34 @@ if(!window.__tkCartLoaded&&!document.querySelector('script[src*="print-cart.js"]
  var j=document.createElement("script");j.src=root+"assets/print-cart.js?v=20261228-dl-list";j.setAttribute("data-root",root);document.head.appendChild(j);
 }
 })();
+
+/* ===== 下バー補完（2026-12-28）単元ページ生成時に下バーが入っておらず、部門トップから入ると消えていた ===== */
+(function(){
+"use strict";
+var s=document.currentScript;
+var root=(s&&s.getAttribute("data-root"))||"";
+var section=(s&&s.getAttribute("data-section"))||"";
+function init(){
+if(document.querySelector(".mobile-bottom-nav"))return;
+var p=location.pathname;
+if(!/\/(assets\/units|assets\/eiken|elementary\/units)\//.test(p))return;
+var random={"elementary":"elementary/random.html","shikaku":"shikaku/random.html"}[section]||"assets/random.html";
+var top={"elementary":"elementary/","junior":"junior/","kentei":"junior/","shikaku":"shikaku/"}[section]||"";
+var css=".mobile-bottom-nav{display:flex;position:fixed;left:50%;right:auto;transform:translateX(-50%);bottom:14px;width:min(620px,calc(100% - 32px));z-index:80;background:var(--paper,#fff);border:1px solid var(--line,#dde6ea);border-radius:999px;box-shadow:0 8px 28px rgba(15,59,77,.18);padding:4px}"
++".mobile-bottom-nav a,.mobile-bottom-nav button{flex:1 1 0;display:flex;flex-direction:row;align-items:center;justify-content:center;gap:8px;min-height:52px;padding:6px 18px;background:none;border:none;border-radius:999px;color:var(--muted,#5b6b6e);font-family:inherit;font-size:13.5px;font-weight:700;line-height:1.2;text-decoration:none;cursor:pointer}"
++".mobile-bottom-nav a:hover,.mobile-bottom-nav button:hover{color:var(--navy,#0f3b4d);background:var(--soft,#f2f7f5)}"
++".mobile-bottom-nav svg{width:22px;height:22px;flex:none;display:block}"
++".mobile-bottom-nav .mbn-top{color:var(--navy,#0f3b4d)}"
++"@media(max-width:767px){.mobile-bottom-nav{left:0;right:0;transform:none;bottom:0;width:auto;padding:3px 0 calc(3px + env(safe-area-inset-bottom));border:none;border-top:1px solid var(--line,#dde6ea);border-radius:0;box-shadow:0 -2px 12px rgba(15,59,77,.08)}"
++".mobile-bottom-nav a,.mobile-bottom-nav button{flex-direction:column;gap:2px;min-height:46px;padding:4px 10px;font-size:12.5px;text-align:center}"
++"body{padding-bottom:calc(72px + env(safe-area-inset-bottom))}}"
++"@media print{.mobile-bottom-nav{display:none!important}}";
+var st=document.createElement("style");st.textContent=css;document.head.appendChild(st);
+var nav=document.createElement("nav");nav.className="mobile-bottom-nav";nav.setAttribute("aria-label","下部メニュー");
+nav.innerHTML='<a href="'+root+random+'" aria-label="ランダム問題"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="16 3 21 3 21 8"/><line x1="4" y1="20" x2="21" y2="3"/><polyline points="21 16 21 21 16 21"/><line x1="15" y1="15" x2="21" y2="21"/><line x1="4" y1="4" x2="9" y2="9"/></svg><span>ランダム問題</span></a>'
++'<a href="'+root+top+'" class="mbn-top" aria-label="トップへ戻る"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m3 9 9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><path d="M9 22V12h6v10"/></svg><span>トップ</span></a>'
++'<button type="button" id="mbnSearchBtn" aria-label="プリントを検索" aria-expanded="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m21 21-4.35-4.35"/></svg><span>検索</span></button>';
+document.body.appendChild(nav);
+}
+if(document.readyState==="loading")document.addEventListener("DOMContentLoaded",init);else init();
+})();
