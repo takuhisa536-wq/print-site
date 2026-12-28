@@ -76,7 +76,7 @@
 - [利用規約・免責事項](https://tokunavi.work/assets/terms.html)
 - [お問い合わせ](https://tokunavi.work/assets/contact.html)
 
-- [本番形式テストプリント](https://tokunavi.work/shikaku/mock.html): 資格・就職対策23件の本番形式テスト（印刷可、答え・解説つき）
+- [本番形式テストプリント](https://tokunavi.work/shikaku/mock.html): 資格・就職対策24件の本番形式テスト（印刷可、答え・解説つき）
 
 - [危険物対策プリント乙4](https://tokunavi.work/shikaku/cert/otsu4.html): 危険物乙4対策、6分野・解説12枚・筆記120枚・ランダム600問（非公式）
 - [電気工事対策プリント2種](https://tokunavi.work/shikaku/cert/denki2.html): 第二種電気工事士 学科対策、6分野・解説12枚・筆記120枚・ランダム600問（技能は知識範囲、非公式）
@@ -96,3 +96,4 @@
 - [未就学児・年長さんの入学準備プリント](https://tokunavi.work/youji/): ひらがな・カタカナ書き順なぞり書き全20枚（画ごと色分けおてほん、薄い色分け・薄灰色なぞり、自分で書く欄、A4無料PDF）
 - [未就学児 数字・足し算・引き算・時計](https://tokunavi.work/youji/): 数字なぞり書き2枚・数える2枚・足し算2枚・引き算2枚・時計の読み2枚（答えPDFつき、A4無料）
 - [ケアマネ対策プリント](https://tokunavi.work/shikaku/cert/keamane.html): 介護支援専門員実務研修受講試験対策、6分野・解説12枚・筆記120枚・ランダム600問（介護保険制度・要介護認定・ケアプラン重点、非公式）
+- [社会福祉対策プリント](https://tokunavi.work/shikaku/cert/shakaifukushi.html): 社会福祉士国家試験対策、6分野・解説12枚・筆記120枚・ランダム600問（社会保障・地域福祉・ソーシャルワーク重点、非公式）
