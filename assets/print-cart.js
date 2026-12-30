@@ -90,6 +90,7 @@ function pageLabel(qHref){
  if(/\/assets\/suuken-5\.html$/.test(p))return"数学対策プリント5級 ";
  if(p.indexOf("/youji/")>=0)return"未就学児 ";
  if(p.indexOf("/poster/")>=0)return"ポスター ";
+ if(/\/holiday\.html$/.test(p))return"長期休み特集 ";
  return"";
 }
 function makeAddButton(box,item,afterEl){
@@ -103,7 +104,7 @@ function makeAddButton(box,item,afterEl){
 }
 function addButtons(){
  var p=location.pathname;
- var target=/\/(elementary\/units|assets\/units|assets\/eiken|shikaku\/bunya)\//.test(p)||/\/assets\/(exam|kanken|suuken(-\d)?)\.html$/.test(p)||/\/(youji|poster)\//.test(p);
+ var target=/\/(elementary\/units|assets\/units|assets\/eiken|shikaku\/bunya)\//.test(p)||/\/assets\/(exam|kanken|suuken(-\d)?)\.html$/.test(p)||/\/(youji|poster)\//.test(p)||/^\/(elementary|junior)\/$/.test(p)||/^\/holiday\.html$/.test(p);
  document.querySelectorAll(".card-btns,.btns,.pdf-dl-row,.dl,.card").forEach(function(box){
   if(box.classList.contains("card")&&box.querySelector(".card-btns,.btns,.pdf-dl-row"))return;
   var anchors=Array.prototype.slice.call(box.querySelectorAll('a[href$=".pdf"]'));
