@@ -7,7 +7,7 @@ var script=document.currentScript;
 var root=(script&&script.getAttribute("data-root"))||"";
 var section=(script&&script.getAttribute("data-section"))||"";
 var isPortal=script&&script.getAttribute("data-portal")==="1";
-var INDEX_URL=root+"assets/search-index.json?v=20261228-shakaifukushi";
+var INDEX_URL=root+"assets/search-index.json?v=20270101-gakunen";
 var cache=null,loading=null;
 function loadIndex(){
 if(cache)return Promise.resolve(cache);
@@ -63,7 +63,7 @@ var ALIASES={
 "えいせいかんり":["衛生管理"],"ちょうりし":["調理"],"しゃろうし":["社労士"],
 "たくけん":["宅建"],"ぎょうせいしょし":["行政書士"],"うんこうかんり":["運行管理"],
 "しょうぼうせつび":["消防設備"],"ちんたいかんり":["賃貸管理"],"こくないりょこう":["国内旅行"],
-"みしゅうがくじ":["未就学児"],"ねんちょう":["年長"],"にゅうがくじゅんび":["入学準備"],"なぞりがき":["なぞり書き"],"かきじゅん":["書き順"],"うんぴつ":["運筆","なぞり書き"],"ようじ":["未就学児","年長"],"たしざん":["足し算","たし算"],"ひきざん":["引き算","ひき算"],"とけい":["時計"],"すうじ":["数字"],"かず":["数","かぞえる"],"かぞえる":["数える"],"ぼき":["簿記"],"えふぴー":["お金の資格"],"あいてぃーぱすぽーと":["IT基礎"],
+"みしゅうがくじ":["未就学児"],"ねんちょう":["年長"],"にゅうがくじゅんび":["入学準備"],"なぞりがき":["なぞり書き"],"かきじゅん":["書き順"],"うんぴつ":["運筆","なぞり書き"],"ようじ":["未就学児","年長"],"たしざん":["足し算","たし算"],"ひきざん":["引き算","ひき算"],"とけい":["時計"],"すうじ":["数字"],"かず":["数","かぞえる"],"かぞえる":["数える"],"がくねんまつ":["学年末"],"さんかっき":["3学期"],"そうふくしゅう":["総復習"],"いちねんのまとめ":["1年のまとめ"],"ぼき":["簿記"],"えふぴー":["お金の資格"],"あいてぃーぱすぽーと":["IT基礎"],
 "危険物取扱者":["危険物"],"調理師":["調理"],"介護福祉士":["介護福祉"],
 "衛生管理者":["衛生管理"],"電気工事士":["電気工事"],"運行管理者":["運行管理"],
 "消防設備士":["消防設備"],"賃貸不動産経営管理士":["賃貸管理"],
@@ -460,7 +460,7 @@ if(!harvested.some(function(x){return x.key===key;}))harvested.push({key:key,hre
 });
 [["トクナビ総合トップ",""],["未就学児プリント","youji/"],["小学生プリント","elementary/"],["中学生プリント","junior/"],
 ["資格・就職対策プリント","shikaku/"],["プリント一覧","assets/units.html"],["印刷カゴ","cart/"],
-["まとめ特集","matome/"],["ポスター","poster/"],["長期休み特集","holiday.html"]].forEach(function(pair){
+["まとめ特集","matome/"],["学年末・3学期まとめ","matome/gakunenmatsu.html"],["ポスター","poster/"],["長期休み特集","holiday.html"]].forEach(function(pair){
 var href=new URL((root+pair[1])||"./",location.href).href;
 if(!harvested.some(function(x){return x.href===href;}))harvested.push({key:href+"|"+pair[0],href:href,text:pair[0]});
 });
