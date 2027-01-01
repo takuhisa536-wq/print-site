@@ -688,4 +688,23 @@ nav.innerHTML='<a href="'+root+random+'" aria-label="ランダム問題"><svg vi
 document.body.appendChild(nav);
 }
 if(document.readyState==="loading")document.addEventListener("DOMContentLoaded",init);else init();
+
+/* 検索着地ページの広告1枠（2027-01-01） */
+(function(){
+var css=".tn-ad-slot{box-sizing:border-box;max-width:760px;margin:18px auto;padding:8px;text-align:center;overflow:hidden;clear:both;background:var(--soft,#f2f7f5);border:1px dashed #b7ccd1;border-radius:14px;min-height:118px;display:flex;flex-direction:column;align-items:center;justify-content:center}"
++".tn-ad-slot .tn-ad-label{display:block;font-size:11px;font-weight:800;letter-spacing:.1em;color:var(--muted,#5b6b6e);margin-bottom:4px}"
++".tn-ad-slot iframe,.tn-ad-slot img{max-width:100%}"
++"@media(max-width:700px){.tn-ad-slot{min-height:128px;margin:14px 0}}"
++"@media print{.tn-ad-slot{display:none!important}}";
+var st=document.createElement("style");st.textContent=css;(document.head||document.documentElement).appendChild(st);
+function collapseEmpty(){
+document.querySelectorAll(".tn-ad-slot").forEach(function(slot){
+var filled=false;
+slot.querySelectorAll("iframe,img").forEach(function(el){if(el.getBoundingClientRect().height>10)filled=true;});
+if(!filled)slot.style.display="none";
+});
+}
+if(document.readyState==="loading")document.addEventListener("DOMContentLoaded",function(){setTimeout(collapseEmpty,8000);});
+else setTimeout(collapseEmpty,8000);
+})();
 })();
